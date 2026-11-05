@@ -21,12 +21,20 @@ export default function Login(){
                 </Pressable>
             </View>
             <View style={estilo.login}>
+                <View style={estilo.viewTextoInput}>
                 <Text style={estilo.textoInput}>Email do Colaborador</Text>
+                </View>
+                <Image style={estilo.imagemEmail}
+                    source={require('../../../assets/imgs/arroba.png')}/>
                 <TextInput
                     style={estilo.Input}
                     placeholder='Digite seu email...'
                 />
+                <View style={estilo.viewTextoInput}>
                 <Text style={estilo.textoInput}>Senha de Acesso</Text>
+                </View>
+                <Image style={estilo.imagemSenha}
+                    source={require('../../../assets/imgs/cadeado.png')}/>
                 <TextInput
                     style={estilo.Input}
                     placeholder='Digite sua senha...'
@@ -60,7 +68,7 @@ export default function Login(){
 const estilo = StyleSheet.create({
     main: {
         flex: 1,
-        padding: 80,
+        padding: 29,
         backgroundColor: '#F8FAFB',
         alignItems: "center",
         justifyContent: "center",
@@ -68,185 +76,226 @@ const estilo = StyleSheet.create({
     },
 
     logo: {
-        width: 180,
-        height: 80,
-        marginBottom: 15,
+        width: 102,
+        height: 43,
+        marginBottom: 36,
     },
     
     titulo: {
-        fontSize: 26,
+        fontSize: 23,
         fontWeight: "bold",
-        color: "#0D263F"
+        color: "#0D263F",
+        marginBottom: 11
     },
 
     subtitulo: {
         fontSize: 15,
         color: "#0D263F",
-        opacity: 0.75
+        opacity: 0.75,
+        textAlign: "center",
+        marginBottom: 20
     },
 
     opcao: {
-        width: "100%",
-        height: 55,
+        width: 335,
+        height: 43,
         backgroundColor: "#EBF2FF",
         flexDirection: "row", 
-        borderRadius: 12,
+        borderRadius: 15,
         alignItems: "center",
-        justifyContent: "center" 
+        justifyContent: "center", 
+        marginBottom: 28
     },
 
     opcaoColaborador: {
-        width: 439,
-        height: 80,
+        width: 160,
+        height: 29,
+        borderRadius: 10,
         backgroundColor: "#FFFFFF",
         alignItems: "center",
         justifyContent: "center"
     },
 
     imagemColaborador: {
-        width: 48,
-        height: 48,
-        marginLeft: 10
+        width: 17,
+        height: 17,
+        marginLeft: 3
     }, 
 
     textoColaborador: {
-        fontSize: 32,
+        fontSize: 11,
         fontWeight: "bold",
         color: "#003F97"
     },
 
     opcaoTecnico: {
-        width: 439,
-        height: 80,
+        width: 160,
+        height: 29,
         backgroundColor: "transparent",
         alignItems: "center",
         justifyContent: "center"
     },
 
     imagemTecnico: {
-        width: 48,
-        height: 48,
-        marginLeft: 10
+        width: 17,
+        height: 17,
+        marginLeft: 3
     },
 
     textoTecnico: {
-        fontSize: 32,
+        fontSize: 11,
         fontWeight: "bold",
         color: "#003F97"
     },
 
     login: {
         backgroundColor: "#FFFFFF",
-        width: 920,
-        height: 955,
+        width: 335,
+        height: 348,
         justifyContent: "center",
         flexDirection: "column",
-        borderRadius: 35,
+        borderRadius: 12,
         borderColor: "rgba(13, 38, 63, 0.25)",
-        borderWidth: 1,
-        padding: 40
+        borderWidth: 0.3,
+        paddingLeft: 14,
+        paddingRight: 14,
+        paddingTop: 22,
+        boxShadow: "3px 3px 10px rgba(0, 63, 151, 0.1)"
     },
 
-
+    viewTextoInput: {
+        flexDirection: "row",
+        width: 306,
+        height: 14,
+        marginBottom: 7
+    },
 
     textoInput: {
-        width: 32,
+        fontSize: 11,
         fontWeight: "semibold",
         color: "#003F97",
     },
 
     Input: {
-        width: 840,
-        height: 81,
+        width: 306,
+        height: 29,
         borderWidth: 2,
         borderColor: "rgba(13, 38, 63, 0.15)",
-        borderRadius: 20
+        borderRadius: 7,
+        fontSize: 10,
+        paddingBottom: 0,
+        paddingTop: 0,
+        paddingLeft:25,
+        marginBottom: 11
+
     },
 
     viewEsqueceuSenha: {
-        width: 840,
-        height: 70,
+        width: 306,
+        height: 15,
         flexDirection: "row",
         justifyContent: "flex-end",
-        alignItems: "center"
+        alignItems: "center",
+        marginBottom: 46,
     },
 
     botaoEsqueceuSenha: {
-        width: 294,
-        height: 34,
-        borderEndWidth: 2,
+        width: 107,
+        height: 15,
+        borderBottomWidth: 1,
         borderColor: "rgba(0, 63, 151, 1)",
-        paddingBottom: 2
+        justifyContent: "center",
+        alignItems: "center"
     },
 
     textoEsqueceuSenha: {
-        width: 28,
+        fontSize: 10,
         fontWeight: "semibold",
-        color: "rgba(0, 63, 151, 1)"
+        color: "rgba(0, 63, 151, 1)",
     },
 
     botaoEntrar: {
         backgroundColor: "rgba(0, 63, 151, 1)",
-        width: 840,
-        height: 108,
-        borderRadius: 20,
+        width: 306,
+        height: 39,
+        borderRadius: 7,
         alignItems: "center",
         justifyContent: "center",
-        flexDirection: "row"
+        flexDirection: "row",
+        marginBottom: 14
     },
 
     imagemEntrar: {
-        width: 48,
-        height: 48,
-        marginRight: 20
+        width: 17,
+        height: 17,
+        marginRight: 8
     },
 
     textoEntrar: {
-        width:36,
+        fontSize: 13,
         color: "#ffffff"
     },
 
     separacao: {
-        width: 840,
-        height: 49,
+        width: 306,
+        height: 18,
         flexDirection: "row",
         alignItems: "center",
-        justifyContent: "center"
+        justifyContent: "center",
+        marginBottom: 14
     },
 
     linha: {
-        width: 280,
-        height: 5,
+        width: 102,
+        height: 2,
         backgroundColor: "rgba(13, 38, 63, 0.25)",
-        borderRadius: 15
+        borderRadius: 5
     },
 
     textoSeparacao: {
-        width: 24,
+        fontSize: 12,
         color: "rgba(13, 38, 63, 0.25)",
-        marginLeft: 38,
-        marginRight: 38
+        marginLeft: 9,
+        marginRight: 9
     },
 
     botaoGoogle: {
-        width: 840,
-        height: 108,
-        borderRadius: 20,
-        borderWidth: 2,
+        width: 306,
+        height: 39,
+        borderRadius: 7,
+        borderWidth: 1,
         borderColor: "rgba(13, 38, 63, 0.25)",
         alignItems: "center",
-        justifyContent: "center"
+        justifyContent: "center",
+        flexDirection: "row",
+        marginBottom: 21
     },
 
     imagemGoogle: {
-        width: 48,
-        height: 48,
-        marginRight: 20
+        width: 17,
+        height: 17,
+        marginRight: 8
     },
 
     textoGoogle: {
-        width: 36,
+        fontSize: 13,
         color: "#003F97",
         fontWeight: "semibold"
     },
+
+    imagemEmail: {
+        width: 14,
+        height: 14,
+        position: "absolute",
+        top: 49,
+        left: 22
+    },
+
+    imagemSenha: {
+        width: 10,
+        height: 14,
+        position: "absolute",
+        bottom: 224,
+        left: 23
+    }
 })
