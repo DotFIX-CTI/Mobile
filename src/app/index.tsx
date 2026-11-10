@@ -1,22 +1,26 @@
 import { useRoute } from '@react-navigation/native';
+import { useRouter } from 'expo-router';
 import { Image, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 export default function Login(){
+
+    const router = useRouter()  
+
     return(
         <View style={estilo.main}>
             <Image style={estilo.logo} 
-            source={require('../../../assets/imgs/LogoÍcone.png')}/>
+            source={require('@/assets/imgs/LogoÍcone.png')}/>
             <Text style={estilo.titulo}>Acesso ao Sistema</Text>
             <Text style={estilo.subtitulo}>Gestão Integrada de Campo e Agendamentos Técnicos CTI</Text>
             <View style={estilo.opcao}>
                 <Pressable style={estilo.opcaoColaborador}>
                     <Image style={estilo.imagemColaborador}
-                    source={require('../../../assets/imgs/iconeOpcaoColaborador.png')}/>
+                    source={require('@/assets/imgs/iconeOpcaoColaborador.png')}/>
                     <Text style={estilo.textoColaborador}>Colaborador / ADM</Text>
                 </Pressable>
                 <Pressable style={estilo.opcaoTecnico}>
                     <Image style={estilo.imagemTecnico}
-                    source={require('../../../assets/imgs/iconeOpcaoTecnico.png')}/>
+                    source={require('@/assets/imgs/iconeOpcaoTecnico.png')}/>
                     <Text style={estilo.textoTecnico}>Técnico de Campo</Text>
                 </Pressable>
             </View>
@@ -25,7 +29,7 @@ export default function Login(){
                 <Text style={estilo.textoInput}>Email do Colaborador</Text>
                 </View>
                 <Image style={estilo.imagemEmail}
-                    source={require('../../../assets/imgs/arroba.png')}/>
+                    source={require('@/assets/imgs/arroba.png')}/>
                 <TextInput
                     style={estilo.Input}
                     placeholder='Digite seu email...'
@@ -34,19 +38,19 @@ export default function Login(){
                 <Text style={estilo.textoInput}>Senha de Acesso</Text>
                 </View>
                 <Image style={estilo.imagemSenha}
-                    source={require('../../../assets/imgs/cadeado.png')}/>
+                    source={require('@/assets/imgs/cadeado.png')}/>
                 <TextInput
                     style={estilo.Input}
                     placeholder='Digite sua senha...'
                 />
                 <View style={estilo.viewEsqueceuSenha}>
-                    <Pressable style={estilo.botaoEsqueceuSenha}>
+                    <Pressable style={estilo.botaoEsqueceuSenha} onPress={() => router.push('/esqueciminhasenha')}>
                         <Text style={estilo.textoEsqueceuSenha}>Esqueceu sua senha?</Text>
                     </Pressable>
                 </View>
                 <Pressable style={estilo.botaoEntrar}>
                     <Image style={estilo.imagemEntrar}
-                    source={require('../../../assets/imgs/iconeBotaoEntrar.png')}/>
+                    source={require('@/assets/imgs/iconeBotaoEntrar.png')}/>
                     <Text style={estilo.textoEntrar}>Entrar no Sistema</Text>
                 </Pressable>
                 <View style={estilo.separacao}>
@@ -56,7 +60,7 @@ export default function Login(){
                 </View>
                 <Pressable style={estilo.botaoGoogle}>
                     <Image style={estilo.imagemGoogle}
-                    source={require('../../../assets/imgs/iconeGoogle.png')}/>
+                    source={require('@/assets/imgs/iconeGoogle.png')}/>
                     <Text style={estilo.textoGoogle}>Google Workspace CTI</Text>
                 </Pressable>
             </View>

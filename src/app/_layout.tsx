@@ -6,9 +6,16 @@ export default function RootLayout(){
         <SafeAreaProvider>
             <Stack>
         <Stack.Screen
-                    name="login/index"
+                    name="index"
                     options={{
                         title: "login",
+                        headerShown: false,
+                    }}
+                />
+                <Stack.Screen
+                    name="esqueciminhasenha/index"
+                    options={{
+                        title: "esqueciSenha",
                         headerShown: false,
                     }}
                 />
