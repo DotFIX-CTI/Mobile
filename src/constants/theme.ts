@@ -63,3 +63,17 @@ export const Spacing = {
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
+
+/**
+ * Cores da marca .FIX (fixas, não mudam entre tema claro e escuro).
+ */
+export const Brand = {
+  azulPrincipal: '#003C97',
+  azulEscuro: '#0D2740',
+  white: '#FFFFFF',
+  background: '#F8F8FD',
+  agendados: '#00B23B',
+  anteriores: '#003C97',
+  pendentes: '#B5A400',
+  atrasados: '#E0203F',
+} as const;
