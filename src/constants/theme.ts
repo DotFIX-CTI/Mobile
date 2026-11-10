@@ -76,4 +76,6 @@ export const Brand = {
   anteriores: '#003C97',
   pendentes: '#B5A400',
   atrasados: '#E0203F',
+  cinza: '#8A94A6',  // placeholder e ícones inativos
+  borda: '#D5D9E0',  // bordas claras de campos e cards
 } as const;

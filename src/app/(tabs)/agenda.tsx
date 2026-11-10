@@ -1,11 +1,20 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
+import SearchBar from '@/components/SearchBar';
 import { Brand } from '@/constants/theme';
 
 export default function AgendaScreen() {
+  // O texto da busca vive na tela, pois depois ele vai filtrar a lista.
+  const [search, setSearch] = useState('');
+
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Agenda</Text>
+      <SearchBar
+        value={search}
+        onChangeText={setSearch}
+        onFilterPress={() => console.log('Toquei nos filtros')}
+      />
     </View>
   );
 }
@@ -13,13 +22,8 @@ export default function AgendaScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
     backgroundColor: Brand.background,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: Brand.azulEscuro,
+    paddingHorizontal: 20, // margem lateral, como no design
+    paddingTop: 16,
   },
 });
