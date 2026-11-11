@@ -1,13 +1,13 @@
 import { useRoute } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
-import { Image, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, ImageBackground, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 export default function Login(){
 
     const router = useRouter()  
 
     return(
-        <View style={estilo.main}>
+        <ImageBackground style={estilo.main} source={require('@/assets/imgs/Fundo.png')}>
             <Image style={estilo.logo} 
             source={require('@/assets/imgs/LogoÍcone.png')}/>
             <Text style={estilo.titulo}>Acesso ao Sistema</Text>
@@ -64,7 +64,7 @@ export default function Login(){
                     <Text style={estilo.textoGoogle}>Google Workspace CTI</Text>
                 </Pressable>
             </View>
-        </View>
+        </ImageBackground>
 
     )
 }
