@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import SearchBar from '@/components/SearchBar';
+import OrderCounter from '@/components/OrderCounter';
 import { Brand } from '@/constants/theme';
 
 export default function AgendaScreen() {
@@ -13,8 +14,8 @@ export default function AgendaScreen() {
       <SearchBar
         value={search}
         onChangeText={setSearch}
-        onFilterPress={() => console.log('Toquei nos filtros')}
       />
+      <OrderCounter count={3} />
     </View>
   );
 }
@@ -25,5 +26,6 @@ const styles = StyleSheet.create({
     backgroundColor: Brand.background,
     paddingHorizontal: 20, // margem lateral, como no design
     paddingTop: 16,
+    gap: 10,
   },
 });

@@ -47,10 +47,6 @@ export default function Footer({ state, navigateToTab }: FooterProps) {
   );
 }
 
-// O bloco "const styles = StyleSheet.create({ ... })" continua exatamente igual.
-
-// O bloco "const styles = StyleSheet.create({ ... })" continua exatamente igual.
-
 const styles = StyleSheet.create({
   container: {
     backgroundColor: Brand.white,
@@ -66,12 +62,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     gap: 8,
-    paddingVertical: 10,
+    paddingVertical: 5,
     paddingHorizontal: 16,
   },
   item: {
     width: 96,            // largura fixa: o fundo azul não "pula" ao trocar de aba
-    height: 60,
+    height: 50,
     borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
