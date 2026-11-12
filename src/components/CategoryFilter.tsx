@@ -1,0 +1,110 @@
+import { useEffect } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+import Animated, {
+  interpolate,
+  interpolateColor,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
+
+import { Brand } from '@/constants/theme';
+
+export type Categoria = 'todos' | 'agendados' | 'anteriores' | 'pendentes' | 'atrasados';
+
+// color = cor sólida (ativo e borda); tint = tom claro do fundo (inativo).
+const CATEGORIAS: { key: Categoria; label: string; color: string; tint: string }[] = [
+  { key: 'todos', label: 'Todos', color: Brand.azulEscuro, tint: '#E6E8EC' },
+  { key: 'agendados', label: 'Agendados', color: Brand.agendados, tint: '#E4F6EA' },
+  { key: 'anteriores', label: 'Anteriores', color: Brand.anteriores, tint: '#E8F1FD' },
+  { key: 'pendentes', label: 'Pendentes', color: Brand.pendentes, tint: '#F6F4E4' },
+  { key: 'atrasados', label: 'Atrasados', color: Brand.atrasados, tint: '#FCE8EB' },
+];
+
+const SIZE = 44; // lado do chip fechado (também a área de toque mínima)
+
+type ChipProps = {
+  item: (typeof CATEGORIAS)[number];
+  active: boolean;
+  onPress: () => void;
+};
+
+function Chip({ item, active, onPress }: ChipProps) {
+  // progress: 0 = fechado, 1 = aberto. Tudo é calculado a partir dele.
+  const progress = useSharedValue(active ? 1 : 0);
+
+  // Quando "active" muda, anima o progress até o novo valor.
+  useEffect(() => {
+    progress.value = withTiming(active ? 1 : 0, { duration: 250 });
+  }, [active, progress]);
+
+  const chipStyle = useAnimatedStyle(() => ({
+    flexGrow: progress.value, // 0 = só o tamanho base, 1 = ocupa o espaço livre
+    backgroundColor: interpolateColor(progress.value, [0, 1], [item.tint, item.color]),
+  }));
+
+  // O texto só aparece na segunda metade da animação, quando já há espaço.
+  const labelStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(progress.value, [0.5, 1], [0, 1], 'clamp'),
+  }));
+
+  return (
+    <Animated.View style={[styles.chip, { borderColor: item.color }, chipStyle]}>
+      <Pressable
+        onPress={onPress}
+        style={styles.pressable}
+        accessibilityRole="button"
+        accessibilityState={{ selected: active }}
+        accessibilityLabel={item.label}>
+        <Animated.Text numberOfLines={1} style={[styles.label, labelStyle]}>
+          {item.label}
+        </Animated.Text>
+      </Pressable>
+    </Animated.View>
+  );
+}
+
+type CategoryFilterProps = {
+  selected: Categoria;
+  onSelect: (categoria: Categoria) => void;
+};
+
+export default function CategoryFilter({ selected, onSelect }: CategoryFilterProps) {
+  return (
+    <View style={styles.row}>
+      {CATEGORIAS.map((item) => (
+        <Chip
+          key={item.key}
+          item={item}
+          active={item.key === selected}
+          onPress={() => onSelect(item.key)}
+        />
+      ))}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: 'row', // chips lado a lado, sempre na mesma fileira
+    gap: 8,
+  },
+  chip: {
+    flexBasis: SIZE,  // tamanho mínimo (fechado)
+    flexShrink: 0,    // nunca encolhe abaixo do tamanho base
+    height: SIZE,
+    borderRadius: 16,
+    borderWidth: 2,
+    overflow: 'hidden', // corta o texto enquanto o chip ainda é estreito
+  },
+  pressable: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  label: {
+    color: Brand.white,
+    fontSize: 16,
+    fontWeight: '700',
+  },
+});

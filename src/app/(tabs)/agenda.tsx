@@ -1,21 +1,22 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import SearchBar from '@/components/SearchBar';
+import CategoryFilter, { type Categoria } from '@/components/CategoryFilter';
 import OrderCounter from '@/components/OrderCounter';
+import SearchBar from '@/components/SearchBar';
 import { Brand } from '@/constants/theme';
 
 export default function AgendaScreen() {
-  // O texto da busca vive na tela, pois depois ele vai filtrar a lista.
   const [search, setSearch] = useState('');
+  const [categoria, setCategoria] = useState<Categoria>('agendados');
 
   return (
     <View style={styles.container}>
-      <SearchBar
-        value={search}
-        onChangeText={setSearch}
-      />
-      <OrderCounter count={3} />
+      <SearchBar value={search} onChangeText={setSearch} />
+
+      <OrderCounter count={6} />
+
+      <CategoryFilter selected={categoria} onSelect={setCategoria} />
     </View>
   );
 }
@@ -24,8 +25,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Brand.background,
-    paddingHorizontal: 20, // margem lateral, como no design
+    paddingHorizontal: 20,
     paddingTop: 16,
-    gap: 10,
+    gap: 16,
   },
 });
