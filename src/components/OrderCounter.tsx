@@ -7,7 +7,7 @@ type OrderCounterProps = {
 };
 
 export default function OrderCounter({ count }: OrderCounterProps) {
-  // Singular só quando for exatamente 1, com qualquer outro valor (0, 2, 3...) é plural.
+  // Singular só quando for 1, com qualquer outro valor (0, 2, 3...) é plural.
   const label = count === 1 ? 'Ordem de Serviço' : 'Ordens de Serviço';
 
   return (

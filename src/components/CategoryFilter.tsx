@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { CircleAlert, CircleCheck, History, Hourglass, List, type LucideIcon } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   interpolate,
@@ -13,12 +14,18 @@ import { Brand } from '@/constants/theme';
 export type Categoria = 'todos' | 'agendados' | 'anteriores' | 'pendentes' | 'atrasados';
 
 // color = cor sólida (ativo e borda); tint = tom claro do fundo (inativo).
-const CATEGORIAS: { key: Categoria; label: string; color: string; tint: string }[] = [
-  { key: 'todos', label: 'Todos', color: Brand.azulEscuro, tint: '#E6E8EC' },
-  { key: 'agendados', label: 'Agendados', color: Brand.agendados, tint: '#E4F6EA' },
-  { key: 'anteriores', label: 'Anteriores', color: Brand.anteriores, tint: '#E8F1FD' },
-  { key: 'pendentes', label: 'Pendentes', color: Brand.pendentes, tint: '#F6F4E4' },
-  { key: 'atrasados', label: 'Atrasados', color: Brand.atrasados, tint: '#FCE8EB' },
+const CATEGORIAS: {
+  key: Categoria;
+  label: string;
+  color: string;
+  tint: string;
+  Icon: LucideIcon;
+}[] = [
+  { key: 'todos', label: 'Todos', color: Brand.azulEscuro, tint: '#E6E8EC', Icon: List },
+  { key: 'agendados', label: 'Agendados', color: Brand.agendados, tint: '#E4F6EA', Icon: CircleCheck },
+  { key: 'anteriores', label: 'Anteriores', color: Brand.anteriores, tint: '#E8F1FD', Icon: History },
+  { key: 'pendentes', label: 'Pendentes', color: Brand.pendentes, tint: '#F6F4E4', Icon: Hourglass },
+  { key: 'atrasados', label: 'Atrasados', color: Brand.atrasados, tint: '#FCE8EB', Icon: CircleAlert },
 ];
 
 const SIZE = 44; // lado do chip fechado (também a área de toque mínima)
@@ -44,22 +51,28 @@ function Chip({ item, active, onPress }: ChipProps) {
   }));
 
   // O texto só aparece na segunda metade da animação, quando já há espaço.
-  const labelStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(progress.value, [0.5, 1], [0, 1], 'clamp'),
-  }));
+const labelStyle = useAnimatedStyle(() => ({
+  opacity: interpolate(progress.value, [0.5, 1], [0, 1], 'clamp'),
+  // 0 quando fechado: o texto não ocupa espaço e o ícone fica no centro
+  maxWidth: interpolate(progress.value, [0, 1], [0, 140]),
+}));
+
+const iconColor = active ? Brand.white : item.color;
 
   return (
     <Animated.View style={[styles.chip, { borderColor: item.color }, chipStyle]}>
-      <Pressable
-        onPress={onPress}
-        style={styles.pressable}
-        accessibilityRole="button"
-        accessibilityState={{ selected: active }}
-        accessibilityLabel={item.label}>
-        <Animated.Text numberOfLines={1} style={[styles.label, labelStyle]}>
-          {item.label}
-        </Animated.Text>
-      </Pressable>
+    <Pressable
+      onPress={onPress}
+      style={styles.pressable}
+      accessibilityRole="button"
+      accessibilityState={{ selected: active }}
+      accessibilityLabel={item.label}>
+      <item.Icon color={iconColor} size={22} strokeWidth={2.2} />
+      {/* O texto fica sempre montado; só a opacidade e a largura mudam */}
+      <Animated.Text numberOfLines={1} style={[styles.label, labelStyle]}>
+        {item.label}
+      </Animated.Text>
+    </Pressable>
     </Animated.View>
   );
 }
@@ -95,12 +108,15 @@ const styles = StyleSheet.create({
     height: SIZE,
     borderRadius: 16,
     borderWidth: 2,
+    paddingLeft: 6,
     overflow: 'hidden', // corta o texto enquanto o chip ainda é estreito
   },
   pressable: {
     flex: 1,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 8,
   },
   label: {
     color: Brand.white,
