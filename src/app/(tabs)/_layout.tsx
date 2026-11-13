@@ -1,16 +1,18 @@
-import { Tabs } from 'expo-router';
+import { Tabs, useSegments } from 'expo-router';
 
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 
 export default function TabsLayout() {
+  // Ex.: ['(tabs)', 'agenda'] na lista e ['(tabs)', 'agenda', '[id]'] no detalhe.
+  const segments = useSegments() as string[];
+  const isDetail = segments.length > 2;
+
   return (
     <Tabs
-      // Troca a barra padrão pelo nosso Footer.
       tabBar={(props) => <Footer {...props} />}
       screenOptions={{
-        // Header fixo com o logo .FIX nas 3 abas.
-        header: () => <Header />,
+        header: () => <Header variant={isDetail ? 'back' : 'home'} />,
       }}>
       <Tabs.Screen name="agenda" />
       <Tabs.Screen name="equipe" />
