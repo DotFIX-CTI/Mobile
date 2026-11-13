@@ -70,7 +70,6 @@ export const MaxContentWidth = 800;
 export const Brand = {
   azulPrincipal: '#003C97',
   azulEscuro: '#0D2740',
-  white: '#FFFFFF',
   background: '#F8F8FD',
   agendados: '#00B23B',
   anteriores: '#003C97',
@@ -78,4 +77,7 @@ export const Brand = {
   atrasados: '#E0203F',
   cinza: '#8A94A6',  // placeholder e ícones inativos
   borda: '#D5D9E0',  // bordas claras de campos e cards
+  white: '#FFFFFF',
+  textoSecundario: '#4A5B70', // categoria e textos de apoio
+  azulClaro: '#E6EBF5',       // borda do box de horário
 } as const;
