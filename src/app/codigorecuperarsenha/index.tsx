@@ -19,14 +19,24 @@ export default function codigorecuperarsenha(){
             <View style={estilos.viewCodigo}>
                 <Text style={estilos.label}>Código</Text>
                 <View style={estilos.inputs}>
-                    <TextInput style={estilos.input} maxLength={1} keyboardType="numeric" onChangeText={() => input2.current?.focus()}/>
-                    <TextInput style={estilos.input} maxLength={1} keyboardType="numeric" ref={input2} onChangeText={() => input3.current?.focus()}/>
-                    <TextInput style={estilos.input} maxLength={1} keyboardType="numeric" ref={input3} onChangeText={() => input4.current?.focus()}/>
-                    <TextInput style={estilos.input} maxLength={1} keyboardType="numeric" ref={input4} onChangeText={() => input5.current?.focus()}/>
-                    <TextInput style={estilos.input} maxLength={1} keyboardType="numeric" ref={input5} onChangeText={() => input6.current?.focus()}/>
+                    <TextInput style={estilos.input} maxLength={1} keyboardType="numeric" onChangeText={(text) => {if(text.length == 1){
+                        input2.current?.focus()
+                    }}}/>
+                    <TextInput style={estilos.input} maxLength={1} keyboardType="numeric" ref={input2} onChangeText={(text) => {if(text.length == 1){
+                        input3.current?.focus()
+                    }}}/>
+                    <TextInput style={estilos.input} maxLength={1} keyboardType="numeric" ref={input3} onChangeText={(text) => {if(text.length == 1){
+                        input4.current?.focus()
+                    }}}/>
+                    <TextInput style={estilos.input} maxLength={1} keyboardType="numeric" ref={input4} onChangeText={(text) => {if(text.length == 1){
+                        input5.current?.focus()
+                    }}}/>
+                    <TextInput style={estilos.input} maxLength={1} keyboardType="numeric" ref={input5} onChangeText={(text) => {if(text.length == 1){
+                        input6.current?.focus()
+                    }}}/>
                     <TextInput style={estilos.input} maxLength={1} keyboardType="numeric" ref={input6}/>
                 </View>
-                <Pressable style={estilos.botaoValidar}>
+                <Pressable style={estilos.botaoValidar} onPress={() => router.push("/mudarsenha")}>
                     <Image style={estilos.imagemBotaoValidar} source={require('@/assets/imgs/botaoValidar.png')}/>
                     <Text style={estilos.textoBotaoValidar}>Validar Código</Text>
                 </Pressable>
@@ -56,21 +66,24 @@ const estilos = StyleSheet.create({
 
     logo:{
         width: 102,
-        height: 43
+        height: 43,
+        marginBottom: 36
     },
 
     titulo:{
         fontSize: 23,
         fontWeight: "bold",
         color: "rgba(13, 38, 63, 1)",
-        textAlign: "center"
+        textAlign: "center",
+        marginBottom: 11
     },
 
     subtitulo:{
         fontSize: 14,
         color: "#0D263F",
         opacity: 0.75,
-        textAlign: "center"
+        textAlign: "center",
+        marginBottom: 64
     },
 
     viewCodigo:{
@@ -82,20 +95,23 @@ const estilos = StyleSheet.create({
         borderWidth: 0.3,
         borderColor: "rgba(13, 38, 63, 0.25)",
         padding: 13,
-        justifyContent: "center"
+        justifyContent: "center",
+        marginBottom: 21
     },
 
     label:{
         color: "#003F97",
         fontSize: 11,
-        fontWeight: "semibold"
+        fontWeight: "semibold",
+        marginBottom: 7
     },
 
     inputs:{
         width: 306,
         height: 39,
         flexDirection:"row",
-        justifyContent: "space-between"
+        justifyContent: "space-between",
+        marginBottom: 22
     },
 
     input:{
@@ -121,7 +137,8 @@ const estilos = StyleSheet.create({
 
     imagemBotaoValidar:{
         width: 17,
-        height: 17
+        height: 17,
+        marginRight: 7
     },
 
     textoBotaoValidar:{
@@ -150,7 +167,8 @@ const estilos = StyleSheet.create({
 
     imagemBotaoVoltarLogin:{
         width: 17,
-        height: 17
+        height: 17,
+        marginRight: 3
     },
 
     textoBotaoVoltarLogin:{
@@ -171,7 +189,8 @@ const estilos = StyleSheet.create({
 
     imagemBotaoReenviarCodigo:{
         width: 17,
-        height: 17
+        height: 17,
+        marginRight: 3
     },
 
     textoBotaoReenviarCodigo:{

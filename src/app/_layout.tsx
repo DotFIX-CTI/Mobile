@@ -26,6 +26,13 @@ export default function RootLayout(){
                         headerShown: false,
                     }}
                 />
+                <Stack.Screen
+                    name="mudarsenha/index"
+                    options={{
+                        title: "mudarsenha",
+                        headerShown: false,
+                    }}
+                />
                 </Stack>
         </SafeAreaProvider>
     )
