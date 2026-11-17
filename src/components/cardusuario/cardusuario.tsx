@@ -66,9 +66,10 @@ const estilos = StyleSheet.create({
     },
 
     botaoEditar:{
-        width: 36,
+        width: 38,
         height: 36,
         borderBottomLeftRadius: 21,
+        borderTopRightRadius: 10,
         backgroundColor: "#003D9B",
         justifyContent: "center",
         alignItems: "center"
