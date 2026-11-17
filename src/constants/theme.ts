@@ -80,4 +80,5 @@ export const Brand = {
   white: '#FFFFFF',
   textoSecundario: '#4A5B70', // categoria e textos de apoio
   azulClaro: '#E6EBF5',       // borda do box de horário
+  corDeFundo: '#EEF1F8',      
 } as const;

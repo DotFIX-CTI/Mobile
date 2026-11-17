@@ -2,6 +2,8 @@ import { useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet } from 'react-native';
 
 import ServiceCard from '@/components/ServiceCard';
+import ClientCard from '@/components/ClientCard';
+import DescriptionCard from '@/components/DescriptionCard';
 
 import OrderStatusBar from '@/components/OrderStatusBar';
 import { Brand } from '@/constants/theme';
@@ -22,6 +24,14 @@ export default function OrdemDetalheScreen() {
         titulo="Link Dedicado 10Gbps"
         horaInicio="09:20"
         prazo="No Prazo"
+      />
+      <ClientCard
+        empresa="TechHub Soluções Corporativas"
+        endereco="Av. Paulista, 1000 - 12º andar - Datacenter B"
+        distancia="12Km"
+      />
+      <DescriptionCard
+        descricao="Executar a infraestrutura de rede, o lançamento de cabos e as fusões ópticas para homologação de um link de alta performance (10 Gbps), garantindo a menor taxa de atenuação possível e a máxima estabilidade do sinal. para entrega do serviço."
       />
     </ScrollView>
   );
