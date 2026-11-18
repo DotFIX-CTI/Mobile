@@ -1,18 +1,19 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
 
 SplashScreen.preventAutoHideAsync();
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    // O design só tem tema claro, então fixei o DefaultTheme
+    // (antes ele alternava para escuro conforme o sistema).
+    <ThemeProvider value={DefaultTheme}>
       <AnimatedSplashOverlay />
-      <AppTabs />
+      {/* Stack = pilha de telas. As abas ficam na base; telas como a
+          ordem de serviço serão empilhadas por cima, com o Header "Voltar". */}
+      <Stack screenOptions={{ headerShown: false }} />
     </ThemeProvider>
   );
 }
