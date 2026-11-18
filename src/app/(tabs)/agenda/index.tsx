@@ -1,13 +1,10 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-
 import CategoryFilter, { type Categoria } from '@/components/CategoryFilter';
 import OrderCounter from '@/components/OrderCounter';
 import SearchBar from '@/components/SearchBar';
 import { Brand } from '@/constants/theme';
-
-import { Link } from '../../../../.expo/types/router';
 
 export default function AgendaScreen() {
   const [search, setSearch] = useState('');

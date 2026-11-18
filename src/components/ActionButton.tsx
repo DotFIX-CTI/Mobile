@@ -7,10 +7,9 @@ type ActionButtonProps = {
   label: string;
   Icon: LucideIcon;
   onPress: () => void;
-  variant?: 'primary' | 'warning'; // primary = azul sólido, warning = amarelo claro
+  variant?: 'primary' | 'warning';
 };
 
-// Cada variante define fundo, borda e a cor do texto/ícone.
 const VARIANTS = {
   primary: { background: Brand.azulPrincipal, border: Brand.azulPrincipal, color: Brand.white },
   warning: { background: '#F6F4E4', border: Brand.pendentes, color: Brand.pendentes },
@@ -42,7 +41,7 @@ export default function ActionButton({
 
 const styles = StyleSheet.create({
   button: {
-    flex: 1, // dois botões lado a lado dividem a largura igualmente
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

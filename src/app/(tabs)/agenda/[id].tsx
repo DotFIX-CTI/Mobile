@@ -5,22 +5,18 @@ import ServiceCard from '@/components/ServiceCard';
 import ClientCard from '@/components/ClientCard';
 import DescriptionCard from '@/components/DescriptionCard';
 import ActionButton from '@/components/ActionButton';
-
 import OrderStatusBar from '@/components/OrderStatusBar';
 import { Brand } from '@/constants/theme';
 import { CalendarSync, CircleCheck } from 'lucide-react-native';
 
 export default function OrdemDetalheScreen() {
-  // Lê o "id" da URL (/agenda/9482 -> "9482").
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
 
   return (
-    // ScrollView porque a tela tem vários blocos e pode passar da altura
     <ScrollView
       style={styles.screen}
       contentContainerStyle={styles.content}>
-      {/* Dados de teste: depois virão da ordem de serviço real */}
       <OrderStatusBar protocolo={`FIX-${id}`} status="Em execução" />
       <ServiceCard
         categoria="Serviço Técnico Especializado"
@@ -40,7 +36,7 @@ export default function OrdemDetalheScreen() {
         <ActionButton
           label="Concluir"
           Icon={CircleCheck}
-          onPress={() => router.navigate('/agenda')} // por enquanto só volta à lista
+          onPress={() => router.navigate('/agenda')}
         />
         <ActionButton
           label="Reagendar"
@@ -60,11 +56,11 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: 20,
-    gap: 16, // espaço entre os blocos que vamos adicionar
+    gap: 16,
   },
   actions: {
-  flexDirection: 'row', // botões lado a lado
-  gap: 12,
-  marginTop: 8,
+    flexDirection: 'row',
+    gap: 12,
+    marginTop: 8,
   },
 });

@@ -5,10 +5,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Brand } from '@/constants/theme';
 
-// Define os "formatos" do Header e quais dados ele recebe.
 type HeaderProps = {
-  variant?: 'home' | 'back'; // 'home' mostra o logo, 'back' mostra "Voltar"
-  initials?: string;         // iniciais do usuário, ex.: "ER"
+  variant?: 'home' | 'back';
+  initials?: string;
   onBackPress?: () => void;
   onNotificationsPress?: () => void;
   onProfilePress?: () => void;
@@ -22,18 +21,12 @@ export default function Header({
   onProfilePress,
 }: HeaderProps) {
   const router = useRouter();
-
-  // Tamanho das áreas ocupadas pelo sistema (barra de status, notch).
   const insets = useSafeAreaInsets();
-
-  // Se ninguém passar onBackPress, o botão volta para a tela anterior.
   const handleBack = onBackPress ?? (() => router.back());
 
   return (
-    // paddingTop = área do sistema, para o conteúdo não ficar sob o relógio.
     <View style={[styles.container, { paddingTop: insets.top }]}>
       <View style={styles.content}>
-        {/* Lado esquerdo: depende da variante */}
         {variant === 'home' ? (
           <Text style={styles.logo}>.FIX</Text>
         ) : (
@@ -47,7 +40,6 @@ export default function Header({
           </Pressable>
         )}
 
-        {/* Lado direito: igual nas duas variantes */}
         <View style={styles.actions}>
           <Pressable
             onPress={onNotificationsPress}
@@ -77,9 +69,9 @@ const styles = StyleSheet.create({
   content: {
     height: 56,
     paddingHorizontal: 16,
-    flexDirection: 'row',            // itens lado a lado
-    alignItems: 'center',            // centraliza na vertical
-    justifyContent: 'space-between', // um item em cada ponta
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
   logo: {
     color: Brand.white,

@@ -4,8 +4,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Brand } from '@/constants/theme';
 
 type OrderStatusBarProps = {
-  protocolo: string; // ex.: "FIX-9482"
-  status: string;    // ex.: "Em execução"
+  protocolo: string;
+  status: string;
 };
 
 export default function OrderStatusBar({ protocolo, status }: OrderStatusBarProps) {
@@ -17,7 +17,6 @@ export default function OrderStatusBar({ protocolo, status }: OrderStatusBarProp
       </View>
 
       <View style={styles.statusPill}>
-        {/* toUpperCase: o design mostra "EM EXECUÇÃO" em maiúsculas */}
         <Text style={styles.statusText}>{status.toUpperCase()}</Text>
       </View>
     </View>
@@ -28,9 +27,9 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between', // protocolo à esquerda, status à direita
+    justifyContent: 'space-between',
     padding: 6,
-    borderRadius: 999,               // pílula
+    borderRadius: 999,
     backgroundColor: Brand.azulPrincipal,
   },
   left: {

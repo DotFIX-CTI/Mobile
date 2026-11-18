@@ -4,7 +4,6 @@ import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 
 export default function TabsLayout() {
-  // Ex.: ['(tabs)', 'agenda'] na lista e ['(tabs)', 'agenda', '[id]'] no detalhe.
   const segments = useSegments() as string[];
   const isDetail = segments.length > 2;
 

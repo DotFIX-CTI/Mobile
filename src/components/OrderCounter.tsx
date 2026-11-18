@@ -3,11 +3,10 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Brand } from '@/constants/theme';
 
 type OrderCounterProps = {
-  count: number; // quantidade de ordens de serviço exibidas
+  count: number;
 };
 
 export default function OrderCounter({ count }: OrderCounterProps) {
-  // Singular só quando for 1, com qualquer outro valor (0, 2, 3...) é plural.
   const label = count === 1 ? 'Ordem de Serviço' : 'Ordens de Serviço';
 
   return (
@@ -23,15 +22,15 @@ export default function OrderCounter({ count }: OrderCounterProps) {
 const styles = StyleSheet.create({
   container: {
     paddingLeft: 5,
-    flexDirection: 'row', // círculo e texto lado a lado
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
   },
   badge: {
-    minWidth: 30,       
+    minWidth: 30,
     height: 30,
-    paddingHorizontal: 8, // com 2+ dígitos (ex.: 12) ele se alonga sem cortar
-    borderRadius: 15,     // metade da altura = círculo
+    paddingHorizontal: 8,
+    borderRadius: 15,
     backgroundColor: Brand.azulPrincipal,
     alignItems: 'center',
     justifyContent: 'center',

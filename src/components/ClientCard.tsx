@@ -6,11 +6,11 @@ import Card from '@/components/Card';
 import { Brand } from '@/constants/theme';
 
 type ClientCardProps = {
-  empresa: string;   // ex.: "TechHub Soluções Corporativas"
-  endereco: string;  // ex.: "Av. Paulista, 1000 - 12º andar - Datacenter B"
-  distancia: string; // ex.: "12Km"
-  checkin?: string;  // ex.: "GPS Check-in: 09:28 (Precisão 4m)"
-  children?: ReactNode; // espaço do mapa: o que vier aqui é exibido na área reservada
+  empresa: string;
+  endereco: string;
+  distancia: string;
+  checkin?: string;
+  children?: ReactNode;
 };
 
 export default function ClientCard({
@@ -22,7 +22,6 @@ export default function ClientCard({
 }: ClientCardProps) {
   return (
     <Card>
-      {/* Título à esquerda, distância à direita */}
       <View style={styles.topRow}>
         <View style={styles.row}>
           <User color={Brand.azulEscuro} size={26} strokeWidth={2} />
@@ -41,7 +40,6 @@ export default function ClientCard({
         <Text style={styles.endereco}>{endereco}</Text>
       </View>
 
-      {/* Espaço reservado para o mapa */}
       <View style={styles.mapArea}>
         {children ?? <Text style={styles.mapHint}>Mapa</Text>}
       </View>
@@ -83,7 +81,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   endereco: {
-    flex: 1, // quebra de linha em vez de estourar o card
+    flex: 1,
     color: Brand.textoSecundario,
     fontSize: 12,
     fontWeight: '600',
@@ -95,7 +93,7 @@ const styles = StyleSheet.create({
     backgroundColor: Brand.corDeFundo,
     alignItems: 'center',
     justifyContent: 'center',
-    overflow: 'hidden', // quando o mapa real entrar, respeita os cantos
+    overflow: 'hidden',
   },
   mapHint: {
     color: Brand.cinza,

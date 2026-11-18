@@ -2,7 +2,6 @@ import { StyleSheet, View, type ViewProps } from 'react-native';
 
 import { Brand } from '@/constants/theme';
 
-// Caixa branca com borda clara e sombra suave, usada por todos os cards.
 export default function Card({ style, ...props }: ViewProps) {
   return <View style={[styles.card, style]} {...props} />;
 }

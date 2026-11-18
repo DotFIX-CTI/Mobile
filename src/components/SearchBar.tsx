@@ -1,12 +1,12 @@
-import { Search, SlidersHorizontal } from 'lucide-react-native';
+import { Search } from 'lucide-react-native';
 import { useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 
 import { Brand } from '@/constants/theme';
 
 type SearchBarProps = {
-  value: string;                       // texto atual da busca
-  onChangeText: (text: string) => void; // chamado a cada letra digitad
+  value: string;
+  onChangeText: (text: string) => void;
   placeholder?: string;
 };
 
@@ -15,10 +15,8 @@ export default function SearchBar({
   onChangeText,
   placeholder = 'Buscar cliente, empresa ou protocolo...',
 }: SearchBarProps) {
-  // Guarda se o campo está focado, para trocar a cor dos ícones.
   const [focused, setFocused] = useState(false);
 
-  // Ícones escuros normalmente; cinza no estado do segundo design.
   const iconColor = focused ? Brand.cinza : Brand.azulEscuro;
 
   return (
@@ -42,37 +40,26 @@ export default function SearchBar({
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',       // lupa, campo e filtro lado a lado
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
     height: 52,
     paddingLeft: 16,
     paddingRight: 4,
-    borderRadius: 26,           // metade da altura = formato de pílula
+    borderRadius: 26,
     borderWidth: 1,
     borderColor: Brand.borda,
     backgroundColor: Brand.white,
-    // sombra suave azulada
     shadowColor: Brand.azulPrincipal,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.08,
     shadowRadius: 10,
-    elevation: 3,               // sombra no Android
+    elevation: 3,
   },
   input: {
-    flex: 1,                    // ocupa todo o espaço entre os dois ícones
+    flex: 1,
     fontSize: 16,
     color: Brand.azulEscuro,
-    // remove o contorno azul que o navegador desenha ao focar
     ...({ outlineStyle: 'none' } as object),
-  },
-  filterButton: {
-    width: 44,                  // área de toque de 44x44, como no Header
-    height: 44,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  pressed: {
-    opacity: 0.6,
   },
 });

@@ -13,7 +13,6 @@ import { Brand } from '@/constants/theme';
 
 export type Categoria = 'todos' | 'agendados' | 'anteriores' | 'pendentes' | 'atrasados';
 
-// color = cor sólida (ativo e borda); tint = tom claro do fundo (inativo).
 const CATEGORIAS: {
   key: Categoria;
   label: string;
@@ -28,7 +27,7 @@ const CATEGORIAS: {
   { key: 'atrasados', label: 'Atrasados', color: Brand.atrasados, tint: '#FCE8EB', Icon: CircleAlert },
 ];
 
-const SIZE = 44; // lado do chip fechado (também a área de toque mínima)
+const SIZE = 44;
 
 type ChipProps = {
   item: (typeof CATEGORIAS)[number];
@@ -37,42 +36,37 @@ type ChipProps = {
 };
 
 function Chip({ item, active, onPress }: ChipProps) {
-  // progress: 0 = fechado, 1 = aberto. Tudo é calculado a partir dele.
   const progress = useSharedValue(active ? 1 : 0);
 
-  // Quando "active" muda, anima o progress até o novo valor.
   useEffect(() => {
     progress.value = withTiming(active ? 1 : 0, { duration: 250 });
   }, [active, progress]);
 
   const chipStyle = useAnimatedStyle(() => ({
-    flexGrow: progress.value, // 0 = só o tamanho base, 1 = ocupa o espaço livre
+    flexGrow: progress.value,
     backgroundColor: interpolateColor(progress.value, [0, 1], [item.tint, item.color]),
   }));
 
-  // O texto só aparece na segunda metade da animação, quando já há espaço.
-const labelStyle = useAnimatedStyle(() => ({
-  opacity: interpolate(progress.value, [0.5, 1], [0, 1], 'clamp'),
-  // 0 quando fechado: o texto não ocupa espaço e o ícone fica no centro
-  maxWidth: interpolate(progress.value, [0, 1], [0, 140]),
-}));
+  const labelStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(progress.value, [0.5, 1], [0, 1], 'clamp'),
+    maxWidth: interpolate(progress.value, [0, 1], [0, 140]),
+  }));
 
-const iconColor = active ? Brand.white : item.color;
+  const iconColor = active ? Brand.white : item.color;
 
   return (
     <Animated.View style={[styles.chip, { borderColor: item.color }, chipStyle]}>
-    <Pressable
-      onPress={onPress}
-      style={styles.pressable}
-      accessibilityRole="button"
-      accessibilityState={{ selected: active }}
-      accessibilityLabel={item.label}>
-      <item.Icon color={iconColor} size={22} strokeWidth={2.2} />
-      {/* O texto fica sempre montado; só a opacidade e a largura mudam */}
-      <Animated.Text numberOfLines={1} style={[styles.label, labelStyle]}>
-        {item.label}
-      </Animated.Text>
-    </Pressable>
+      <Pressable
+        onPress={onPress}
+        style={styles.pressable}
+        accessibilityRole="button"
+        accessibilityState={{ selected: active }}
+        accessibilityLabel={item.label}>
+        <item.Icon color={iconColor} size={22} strokeWidth={2.2} />
+        <Animated.Text numberOfLines={1} style={[styles.label, labelStyle]}>
+          {item.label}
+        </Animated.Text>
+      </Pressable>
     </Animated.View>
   );
 }
@@ -99,17 +93,17 @@ export default function CategoryFilter({ selected, onSelect }: CategoryFilterPro
 
 const styles = StyleSheet.create({
   row: {
-    flexDirection: 'row', // chips lado a lado, sempre na mesma fileira
+    flexDirection: 'row',
     gap: 8,
   },
   chip: {
-    flexBasis: SIZE,  // tamanho mínimo (fechado)
-    flexShrink: 0,    // nunca encolhe abaixo do tamanho base
+    flexBasis: SIZE,
+    flexShrink: 0,
     height: SIZE,
     borderRadius: 16,
     borderWidth: 2,
     paddingLeft: 6,
-    overflow: 'hidden', // corta o texto enquanto o chip ainda é estreito
+    overflow: 'hidden',
   },
   pressable: {
     flex: 1,

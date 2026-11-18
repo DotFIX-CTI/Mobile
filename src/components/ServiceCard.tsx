@@ -4,11 +4,11 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Brand } from '@/constants/theme';
 
 type ServiceCardProps = {
-  categoria: string;   // ex.: "Serviço Técnico Especializado"
-  titulo: string;      // ex.: "Link Dedicado 10Gbps"
-  horaInicio: string;  // ex.: "09:20"
-  prazo: string;       // texto do selo, ex.: "No Prazo"
-  prazoColor?: string; // cor do título e do selo (muda conforme o SLA)
+  categoria: string;
+  titulo: string;
+  horaInicio: string;
+  prazo: string;
+  prazoColor?: string;
 };
 
 export default function ServiceCard({
@@ -16,11 +16,10 @@ export default function ServiceCard({
   titulo,
   horaInicio,
   prazo,
-  prazoColor = Brand.pendentes, // amarelo, como no design
+  prazoColor = Brand.pendentes,
 }: ServiceCardProps) {
   return (
     <View style={styles.card}>
-      {/* Topo: categoria + título à esquerda, selo à direita */}
       <View style={styles.top}>
         <View style={styles.titles}>
           <Text style={styles.categoria}>{categoria.toUpperCase()}</Text>
@@ -34,11 +33,10 @@ export default function ServiceCard({
         </View>
       </View>
 
-      {/* Box com a hora de início */}
       <View style={styles.timeBox}>
         <Text style={styles.timeLabel}>Hora de Início do serviço:</Text>
-          <Text style={styles.time}>{horaInicio}</Text>
-          <Clock color={Brand.azulPrincipal} size={32} strokeWidth={2.2} />
+        <Text style={styles.time}>{horaInicio}</Text>
+        <Clock color={Brand.azulPrincipal} size={32} strokeWidth={2.2} />
       </View>
     </View>
   );
@@ -65,7 +63,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   titles: {
-    flex: 1, // ocupa o espaço que sobra ao lado do selo
+    flex: 1,
   },
   categoria: {
     color: Brand.textoSecundario,
@@ -101,11 +99,6 @@ const styles = StyleSheet.create({
     color: Brand.azulEscuro,
     fontSize: 15,
     fontWeight: '600',
-  },
-  timeRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
   },
   time: {
     color: Brand.azulPrincipal,
