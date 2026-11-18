@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
 
-import CategoryFilter, { type Categoria } from '@/components/CategoryFilter';
-import OrderCounter from '@/components/OrderCounter';
-import SearchBar from '@/components/SearchBar';
-import { Brand } from '@/constants/theme';
+import CategoryFilter, { type Categoria } from "@/components/CategoryFilter";
+import OrderCounter from "@/components/OrderCounter";
+import SearchBar from "@/components/SearchBar";
+import { Brand } from "@/constants/theme";
 
 export default function AgendaScreen() {
-  const [search, setSearch] = useState('');
-  const [categoria, setCategoria] = useState<Categoria>('agendados');
+  const [search, setSearch] = useState("");
+  const [categoria, setCategoria] = useState<Categoria>("agendados");
 
   return (
     <View style={styles.container}>

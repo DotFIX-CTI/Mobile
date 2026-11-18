@@ -1,10 +1,10 @@
-import type { Href } from 'expo-router';
-import { useRouter } from 'expo-router';
-import { Calendar, MapPin, Users, type LucideIcon } from 'lucide-react-native';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import type { Href } from "expo-router";
+import { useRouter } from "expo-router";
+import { Calendar, MapPin, Users, type LucideIcon } from "lucide-react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Brand } from '@/constants/theme';
+import { Brand } from "@/constants/theme";
 
 type FooterProps = {
   state: { index: number; routes: { key: string; name: string }[] };
@@ -12,15 +12,15 @@ type FooterProps = {
 };
 
 const TABS: Record<string, { label: string; Icon: LucideIcon }> = {
-  agenda: { label: 'Agenda', Icon: Calendar },
-  equipe: { label: 'Equipe', Icon: Users },
-  local: { label: 'Local', Icon: MapPin },
+  agenda: { label: "Agenda", Icon: Calendar },
+  equipe: { label: "Equipe", Icon: Users },
+  local: { label: "Local", Icon: MapPin },
 };
 
 const HOME_HREF: Record<string, Href> = {
-  agenda: '/agenda',
-  equipe: '/equipe',
-  local: '/local',
+  agenda: "/agenda",
+  equipe: "/equipe",
+  local: "/local",
 };
 
 export default function Footer({ state, navigateToTab }: FooterProps) {
@@ -40,11 +40,16 @@ export default function Footer({ state, navigateToTab }: FooterProps) {
           return (
             <Pressable
               key={route.key}
-              onPress={() => (focused ? router.navigate(HOME_HREF[route.name]) : navigateToTab(route.key))}
+              onPress={() =>
+                focused
+                  ? router.navigate(HOME_HREF[route.name])
+                  : navigateToTab(route.key)
+              }
               style={[styles.item, focused && styles.itemActive]}
               accessibilityRole="button"
               accessibilityState={{ selected: focused }}
-              accessibilityLabel={tab.label}>
+              accessibilityLabel={tab.label}
+            >
               <tab.Icon color={color} size={26} strokeWidth={2} />
               <Text style={[styles.label, { color }]}>{tab.label}</Text>
             </Pressable>
@@ -65,9 +70,9 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   content: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
     gap: 8,
     paddingVertical: 5,
     paddingHorizontal: 16,
@@ -76,16 +81,16 @@ const styles = StyleSheet.create({
     width: 96,
     height: 50,
     borderRadius: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     gap: 2,
-    backgroundColor: 'transparent',
+    backgroundColor: "transparent",
   },
   itemActive: {
     backgroundColor: Brand.azulPrincipal,
   },
   label: {
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: "700",
   },
 });

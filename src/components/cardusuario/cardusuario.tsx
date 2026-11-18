@@ -17,8 +17,14 @@ export default function Cardusuario({ nome, email, foto }: CardUsuarioProps) {
         <Text style={estilos.nomeFuncionario}>{nome}</Text>
         <Text style={estilos.emailFuncionario}>{email}</Text>
       </View>
-      <Pressable style={estilos.botaoEditar} onPress={() => router.push('/editarperfil')}>
-        <Image style={estilos.imagemEditar} source={require('@/assets/imgs/Editar.png')} />
+      <Pressable
+        style={estilos.botaoEditar}
+        onPress={() => router.push("/editarperfil")}
+      >
+        <Image
+          style={estilos.imagemEditar}
+          source={require("@/assets/imgs/Editar.png")}
+        />
       </Pressable>
     </View>
   );
@@ -34,7 +40,7 @@ const estilos = StyleSheet.create({
     paddingBottom: 14,
     paddingLeft: 14,
     flexDirection: "row",
-    marginBottom: 21
+    marginBottom: 21,
   },
 
   imagemFuncionario: {
@@ -42,25 +48,25 @@ const estilos = StyleSheet.create({
     borderRadius: 7,
     height: 87,
     marginTop: 14,
-    marginRight: 10
+    marginRight: 10,
   },
 
   informacaoFuncionario: {
     flexDirection: "column",
     marginTop: 14,
     width: 150,
-    marginRight: 35
+    marginRight: 35,
   },
 
   nomeFuncionario: {
     fontSize: 14,
-    color: "rgba(13, 38, 63, 1)"
+    color: "rgba(13, 38, 63, 1)",
   },
 
   emailFuncionario: {
     fontSize: 14,
     color: "rgba(13, 38, 63, 1)",
-    opacity: 0.75
+    opacity: 0.75,
   },
 
   botaoEditar: {
@@ -70,11 +76,11 @@ const estilos = StyleSheet.create({
     borderTopRightRadius: 10,
     backgroundColor: "#003D9B",
     justifyContent: "center",
-    alignItems: "center"
+    alignItems: "center",
   },
 
   imagemEditar: {
     width: 17,
-    height: 17
+    height: 17,
   },
 });

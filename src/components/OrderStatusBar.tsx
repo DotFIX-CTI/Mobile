@@ -1,14 +1,17 @@
-import { Info } from 'lucide-react-native';
-import { StyleSheet, Text, View } from 'react-native';
+import { Info } from "lucide-react-native";
+import { StyleSheet, Text, View } from "react-native";
 
-import { Brand } from '@/constants/theme';
+import { Brand } from "@/constants/theme";
 
 type OrderStatusBarProps = {
   protocolo: string;
   status: string;
 };
 
-export default function OrderStatusBar({ protocolo, status }: OrderStatusBarProps) {
+export default function OrderStatusBar({
+  protocolo,
+  status,
+}: OrderStatusBarProps) {
   return (
     <View style={styles.container}>
       <View style={styles.left}>
@@ -25,23 +28,23 @@ export default function OrderStatusBar({ protocolo, status }: OrderStatusBarProp
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     padding: 6,
     borderRadius: 999,
     backgroundColor: Brand.azulPrincipal,
   },
   left: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
     paddingLeft: 4,
   },
   protocolo: {
     color: Brand.white,
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   statusPill: {
     borderWidth: 2,
@@ -53,6 +56,6 @@ const styles = StyleSheet.create({
   statusText: {
     color: Brand.white,
     fontSize: 13,
-    fontWeight: '800',
+    fontWeight: "800",
   },
 });

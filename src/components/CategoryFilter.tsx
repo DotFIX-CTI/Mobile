@@ -1,17 +1,29 @@
-import { useEffect } from 'react';
-import { CircleAlert, CircleCheck, History, Hourglass, List, type LucideIcon } from 'lucide-react-native';
-import { Pressable, StyleSheet, View } from 'react-native';
+import {
+  CircleAlert,
+  CircleCheck,
+  History,
+  Hourglass,
+  List,
+  type LucideIcon,
+} from "lucide-react-native";
+import { useEffect } from "react";
+import { Pressable, StyleSheet, View } from "react-native";
 import Animated, {
   interpolate,
   interpolateColor,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
-} from 'react-native-reanimated';
+} from "react-native-reanimated";
 
-import { Brand } from '@/constants/theme';
+import { Brand } from "@/constants/theme";
 
-export type Categoria = 'todos' | 'agendados' | 'anteriores' | 'pendentes' | 'atrasados';
+export type Categoria =
+  | "todos"
+  | "agendados"
+  | "anteriores"
+  | "pendentes"
+  | "atrasados";
 
 const CATEGORIAS: {
   key: Categoria;
@@ -20,11 +32,41 @@ const CATEGORIAS: {
   tint: string;
   Icon: LucideIcon;
 }[] = [
-  { key: 'todos', label: 'Todos', color: Brand.azulEscuro, tint: '#E6E8EC', Icon: List },
-  { key: 'agendados', label: 'Agendados', color: Brand.agendados, tint: '#E4F6EA', Icon: CircleCheck },
-  { key: 'anteriores', label: 'Anteriores', color: Brand.anteriores, tint: '#E8F1FD', Icon: History },
-  { key: 'pendentes', label: 'Pendentes', color: Brand.pendentes, tint: '#F6F4E4', Icon: Hourglass },
-  { key: 'atrasados', label: 'Atrasados', color: Brand.atrasados, tint: '#FCE8EB', Icon: CircleAlert },
+  {
+    key: "todos",
+    label: "Todos",
+    color: Brand.azulEscuro,
+    tint: "#E6E8EC",
+    Icon: List,
+  },
+  {
+    key: "agendados",
+    label: "Agendados",
+    color: Brand.agendados,
+    tint: "#E4F6EA",
+    Icon: CircleCheck,
+  },
+  {
+    key: "anteriores",
+    label: "Anteriores",
+    color: Brand.anteriores,
+    tint: "#E8F1FD",
+    Icon: History,
+  },
+  {
+    key: "pendentes",
+    label: "Pendentes",
+    color: Brand.pendentes,
+    tint: "#F6F4E4",
+    Icon: Hourglass,
+  },
+  {
+    key: "atrasados",
+    label: "Atrasados",
+    color: Brand.atrasados,
+    tint: "#FCE8EB",
+    Icon: CircleAlert,
+  },
 ];
 
 const SIZE = 44;
@@ -44,24 +86,31 @@ function Chip({ item, active, onPress }: ChipProps) {
 
   const chipStyle = useAnimatedStyle(() => ({
     flexGrow: progress.value,
-    backgroundColor: interpolateColor(progress.value, [0, 1], [item.tint, item.color]),
+    backgroundColor: interpolateColor(
+      progress.value,
+      [0, 1],
+      [item.tint, item.color],
+    ),
   }));
 
   const labelStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(progress.value, [0.5, 1], [0, 1], 'clamp'),
+    opacity: interpolate(progress.value, [0.5, 1], [0, 1], "clamp"),
     maxWidth: interpolate(progress.value, [0, 1], [0, 140]),
   }));
 
   const iconColor = active ? Brand.white : item.color;
 
   return (
-    <Animated.View style={[styles.chip, { borderColor: item.color }, chipStyle]}>
+    <Animated.View
+      style={[styles.chip, { borderColor: item.color }, chipStyle]}
+    >
       <Pressable
         onPress={onPress}
         style={styles.pressable}
         accessibilityRole="button"
         accessibilityState={{ selected: active }}
-        accessibilityLabel={item.label}>
+        accessibilityLabel={item.label}
+      >
         <item.Icon color={iconColor} size={22} strokeWidth={2.2} />
         <Animated.Text numberOfLines={1} style={[styles.label, labelStyle]}>
           {item.label}
@@ -76,7 +125,10 @@ type CategoryFilterProps = {
   onSelect: (categoria: Categoria) => void;
 };
 
-export default function CategoryFilter({ selected, onSelect }: CategoryFilterProps) {
+export default function CategoryFilter({
+  selected,
+  onSelect,
+}: CategoryFilterProps) {
   return (
     <View style={styles.row}>
       {CATEGORIAS.map((item) => (
@@ -93,7 +145,7 @@ export default function CategoryFilter({ selected, onSelect }: CategoryFilterPro
 
 const styles = StyleSheet.create({
   row: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 8,
   },
   chip: {
@@ -103,18 +155,18 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 2,
     paddingLeft: 6,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
   pressable: {
     flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     gap: 8,
   },
   label: {
     color: Brand.white,
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: "700",
   },
 });

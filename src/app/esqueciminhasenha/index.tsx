@@ -1,26 +1,56 @@
 import { useRouter } from "expo-router";
-import { Image, ImageBackground, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import {
+  Image,
+  ImageBackground,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 
 export default function EsqueciMinhaSenha() {
   const router = useRouter();
 
   return (
-    <ImageBackground style={estilos.main} source={require('@/assets/imgs/Fundo.png')}>
-      <Image style={estilos.logo} source={require('@/assets/imgs/LogoÍcone.png')} />
+    <ImageBackground
+      style={estilos.main}
+      source={require("@/assets/imgs/Fundo.png")}
+    >
+      <Image
+        style={estilos.logo}
+        source={require("@/assets/imgs/LogoÍcone.png")}
+      />
       <Text style={estilos.titulo}>Esqueci minha senha</Text>
-      <Text style={estilos.subtitulo}>Informe seu email corporativo para receber um código de recuperação</Text>
+      <Text style={estilos.subtitulo}>
+        Informe seu email corporativo para receber um código de recuperação
+      </Text>
       <View style={estilos.viewDeRecuperar}>
         <Text style={estilos.label}>Email do Colaborador</Text>
-        <Image style={estilos.imagemTextInput} source={require('@/assets/imgs/arroba.png')} />
+        <Image
+          style={estilos.imagemTextInput}
+          source={require("@/assets/imgs/arroba.png")}
+        />
         <TextInput style={estilos.input} placeholder="Digite seu email..." />
-        <Pressable style={estilos.botaoEsqueceu} onPress={() => router.push("/codigorecuperarsenha")}>
-          <Image style={estilos.imagemBotaoEsqueceu} source={require('@/assets/imgs/botaoMudarSenha.png')} />
-          <Text style={estilos.textoBotaoEsqueceu}>Enviar código de recuperação</Text>
+        <Pressable
+          style={estilos.botaoEsqueceu}
+          onPress={() => router.push("/codigorecuperarsenha")}
+        >
+          <Image
+            style={estilos.imagemBotaoEsqueceu}
+            source={require("@/assets/imgs/botaoMudarSenha.png")}
+          />
+          <Text style={estilos.textoBotaoEsqueceu}>
+            Enviar código de recuperação
+          </Text>
         </Pressable>
       </View>
       <View style={estilos.viewBotaoVoltar}>
-        <Pressable style={estilos.botaoVoltar} onPress={() => router.push('/')}>
-          <Image style={estilos.imagemBotaoVoltar} source={require('@/assets/imgs/botaoSair.png')} />
+        <Pressable style={estilos.botaoVoltar} onPress={() => router.push("/")}>
+          <Image
+            style={estilos.imagemBotaoVoltar}
+            source={require("@/assets/imgs/botaoSair.png")}
+          />
           <Text style={estilos.textoBotaoVoltar}>Voltar ao Login</Text>
         </Pressable>
       </View>
@@ -34,20 +64,20 @@ const estilos = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     padding: 29,
-    flexDirection: "column"
+    flexDirection: "column",
   },
 
   logo: {
     width: 102,
     height: 43,
-    marginBottom: 36
+    marginBottom: 36,
   },
 
   titulo: {
     fontSize: 23,
     fontWeight: "bold",
     color: "rgba(13, 38, 63, 1)",
-    marginBottom: 11
+    marginBottom: 11,
   },
 
   subtitulo: {
@@ -55,7 +85,7 @@ const estilos = StyleSheet.create({
     textAlign: "center",
     color: "#0D263F",
     opacity: 0.75,
-    marginBottom: 92
+    marginBottom: 92,
   },
 
   viewDeRecuperar: {
@@ -68,20 +98,20 @@ const estilos = StyleSheet.create({
     borderColor: "rgba(13, 38, 63, 0.25)",
     flexDirection: "column",
     borderRadius: 12,
-    marginBottom: 21
+    marginBottom: 21,
   },
 
   label: {
     color: "#003F97",
     fontWeight: "semibold",
     fontSize: 11,
-    marginBottom: 7
+    marginBottom: 7,
   },
 
   imagemTextInput: {
     position: "absolute",
     left: 21,
-    top: 42
+    top: 42,
   },
 
   input: {
@@ -94,7 +124,7 @@ const estilos = StyleSheet.create({
     fontSize: 10,
     width: 306,
     height: 29,
-    marginBottom: 21
+    marginBottom: 21,
   },
 
   botaoEsqueceu: {
@@ -104,26 +134,26 @@ const estilos = StyleSheet.create({
     borderRadius: 7,
     justifyContent: "center",
     alignItems: "center",
-    flexDirection: "row"
+    flexDirection: "row",
   },
 
   imagemBotaoEsqueceu: {
     width: 17,
     height: 17,
-    marginRight: 7
+    marginRight: 7,
   },
 
   textoBotaoEsqueceu: {
     fontSize: 13,
     fontWeight: "semibold",
-    color: "#FFFFFF"
+    color: "#FFFFFF",
   },
 
   viewBotaoVoltar: {
     width: 335,
     height: 40,
     flexDirection: "row",
-    justifyContent: "flex-start"
+    justifyContent: "flex-start",
   },
 
   botaoVoltar: {
@@ -135,18 +165,18 @@ const estilos = StyleSheet.create({
     backgroundColor: "#FFFFFF",
     alignItems: "center",
     justifyContent: "center",
-    flexDirection: "row"
+    flexDirection: "row",
   },
 
   imagemBotaoVoltar: {
     width: 17,
     height: 17,
-    marginRight: 3
+    marginRight: 3,
   },
 
   textoBotaoVoltar: {
     fontSize: 11,
     fontWeight: "bold",
-    color: "#003F97"
+    color: "#003F97",
   },
 });

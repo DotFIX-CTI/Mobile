@@ -1,17 +1,25 @@
-import { Image, ImageBackground, Pressable, Text, TextInput, View } from "react-native";
-import { Picker } from '@react-native-picker/picker';
+import { Picker } from "@react-native-picker/picker";
 import { useState } from "react";
+import {
+  Image,
+  ImageBackground,
+  Pressable,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 
 export default function EditarPerfil() {
-  const [selectedEspecialidade, setSelectedEspecialidade] = useState<string>('Tecnico de Redes');
+  const [selectedEspecialidade, setSelectedEspecialidade] =
+    useState<string>("Tecnico de Redes");
 
   return (
-    <ImageBackground source={require('@/assets/imgs/FundoMobile.png')}>
+    <ImageBackground source={require("@/assets/imgs/FundoMobile.png")}>
       <Text>Arthur</Text>
       <Text>arthur@aluno.senai.br</Text>
-      <Image source={require('@/assets/imgs/Foto.png')} />
+      <Image source={require("@/assets/imgs/Foto.png")} />
       <View>
-        <Image source={require('@/assets/imgs/TrocarFoto.png')} />
+        <Image source={require("@/assets/imgs/TrocarFoto.png")} />
       </View>
       <View>
         <Text>Editar Perfil</Text>
@@ -22,7 +30,10 @@ export default function EditarPerfil() {
         <View>
           <Text>Especialidade</Text>
           <View>
-            <Picker selectedValue={selectedEspecialidade} onValueChange={(itemValue) => setSelectedEspecialidade(itemValue)}>
+            <Picker
+              selectedValue={selectedEspecialidade}
+              onValueChange={(itemValue) => setSelectedEspecialidade(itemValue)}
+            >
               <Picker.Item label="Tecnico de Redes" value="Tecnico de Redes" />
               <Picker.Item label="Instalador" value="Instalador" />
             </Picker>
@@ -36,16 +47,15 @@ export default function EditarPerfil() {
         <View>
           <Text>Equipe de Redes</Text>
           <View>
-            <Image source={require('@/assets/imgs/Mapa.png')} />
+            <Image source={require("@/assets/imgs/Mapa.png")} />
             <Text>Av. Paulista, 1000 - 12º andar - Datacenter B</Text>
           </View>
         </View>
       </View>
       <Pressable>
-        <Image source={require('@/assets/imgs/SalvarAlteracao.png')} />
+        <Image source={require("@/assets/imgs/SalvarAlteracao.png")} />
         <Text>Salvar alterações</Text>
       </Pressable>
     </ImageBackground>
   );
 }
-

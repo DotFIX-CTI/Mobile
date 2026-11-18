@@ -1,7 +1,7 @@
-import { Clock } from 'lucide-react-native';
-import { StyleSheet, Text, View } from 'react-native';
+import { Clock } from "lucide-react-native";
+import { StyleSheet, Text, View } from "react-native";
 
-import { Brand } from '@/constants/theme';
+import { Brand } from "@/constants/theme";
 
 type ServiceCardProps = {
   categoria: string;
@@ -57,9 +57,9 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   top: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "flex-start",
+    justifyContent: "space-between",
     gap: 8,
   },
   titles: {
@@ -68,12 +68,12 @@ const styles = StyleSheet.create({
   categoria: {
     color: Brand.textoSecundario,
     fontSize: 11,
-    fontWeight: '600',
+    fontWeight: "600",
     letterSpacing: 0.5,
   },
   titulo: {
     fontSize: 18,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   badge: {
     paddingHorizontal: 14,
@@ -83,11 +83,11 @@ const styles = StyleSheet.create({
   badgeText: {
     color: Brand.white,
     fontSize: 13,
-    fontWeight: '800',
+    fontWeight: "800",
   },
   timeBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 10,
     marginTop: 10,
     padding: 10,
@@ -98,11 +98,11 @@ const styles = StyleSheet.create({
   timeLabel: {
     color: Brand.azulEscuro,
     fontSize: 15,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   time: {
     color: Brand.azulPrincipal,
     fontSize: 25,
-    fontWeight: '600',
+    fontWeight: "600",
   },
 });

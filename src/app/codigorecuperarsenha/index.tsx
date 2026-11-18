@@ -1,6 +1,14 @@
 import { useRouter } from "expo-router";
 import React, { useRef } from "react";
-import { Image, ImageBackground, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import {
+  Image,
+  ImageBackground,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 
 export default function CodigoRecuperarSenha() {
   const router = useRouter();
@@ -11,32 +19,111 @@ export default function CodigoRecuperarSenha() {
   const input6 = useRef<React.ElementRef<typeof TextInput>>(null);
 
   return (
-    <ImageBackground style={estilos.main} source={require('@/assets/imgs/Fundo.png')}>
-      <Image style={estilos.logo} source={require('@/assets/imgs/LogoÍcone.png')} />
-      <Text style={estilos.titulo}>Insira o código de recuperação recebido</Text>
-      <Text style={estilos.subtitulo}>O envio pode demorar até dois minutos, verifique a caixa de spam</Text>
+    <ImageBackground
+      style={estilos.main}
+      source={require("@/assets/imgs/Fundo.png")}
+    >
+      <Image
+        style={estilos.logo}
+        source={require("@/assets/imgs/LogoÍcone.png")}
+      />
+      <Text style={estilos.titulo}>
+        Insira o código de recuperação recebido
+      </Text>
+      <Text style={estilos.subtitulo}>
+        O envio pode demorar até dois minutos, verifique a caixa de spam
+      </Text>
       <View style={estilos.viewCodigo}>
         <Text style={estilos.label}>Código</Text>
         <View style={estilos.inputs}>
-          <TextInput style={estilos.input} maxLength={1} keyboardType="numeric" onChangeText={(text) => { if (text.length === 1) { input2.current?.focus(); } }} />
-          <TextInput style={estilos.input} maxLength={1} keyboardType="numeric" ref={input2} onChangeText={(text) => { if (text.length === 1) { input3.current?.focus(); } }} />
-          <TextInput style={estilos.input} maxLength={1} keyboardType="numeric" ref={input3} onChangeText={(text) => { if (text.length === 1) { input4.current?.focus(); } }} />
-          <TextInput style={estilos.input} maxLength={1} keyboardType="numeric" ref={input4} onChangeText={(text) => { if (text.length === 1) { input5.current?.focus(); } }} />
-          <TextInput style={estilos.input} maxLength={1} keyboardType="numeric" ref={input5} onChangeText={(text) => { if (text.length === 1) { input6.current?.focus(); } }} />
-          <TextInput style={estilos.input} maxLength={1} keyboardType="numeric" ref={input6} />
+          <TextInput
+            style={estilos.input}
+            maxLength={1}
+            keyboardType="numeric"
+            onChangeText={(text) => {
+              if (text.length === 1) {
+                input2.current?.focus();
+              }
+            }}
+          />
+          <TextInput
+            style={estilos.input}
+            maxLength={1}
+            keyboardType="numeric"
+            ref={input2}
+            onChangeText={(text) => {
+              if (text.length === 1) {
+                input3.current?.focus();
+              }
+            }}
+          />
+          <TextInput
+            style={estilos.input}
+            maxLength={1}
+            keyboardType="numeric"
+            ref={input3}
+            onChangeText={(text) => {
+              if (text.length === 1) {
+                input4.current?.focus();
+              }
+            }}
+          />
+          <TextInput
+            style={estilos.input}
+            maxLength={1}
+            keyboardType="numeric"
+            ref={input4}
+            onChangeText={(text) => {
+              if (text.length === 1) {
+                input5.current?.focus();
+              }
+            }}
+          />
+          <TextInput
+            style={estilos.input}
+            maxLength={1}
+            keyboardType="numeric"
+            ref={input5}
+            onChangeText={(text) => {
+              if (text.length === 1) {
+                input6.current?.focus();
+              }
+            }}
+          />
+          <TextInput
+            style={estilos.input}
+            maxLength={1}
+            keyboardType="numeric"
+            ref={input6}
+          />
         </View>
-        <Pressable style={estilos.botaoValidar} onPress={() => router.push("/mudarsenha")}>
-          <Image style={estilos.imagemBotaoValidar} source={require('@/assets/imgs/botaoValidar.png')} />
+        <Pressable
+          style={estilos.botaoValidar}
+          onPress={() => router.push("/mudarsenha")}
+        >
+          <Image
+            style={estilos.imagemBotaoValidar}
+            source={require("@/assets/imgs/botaoValidar.png")}
+          />
           <Text style={estilos.textoBotaoValidar}>Validar Código</Text>
         </Pressable>
       </View>
       <View style={estilos.viewBotoes}>
-        <Pressable style={estilos.botaoVoltarLogin} onPress={() => router.push("/")}>
-          <Image style={estilos.imagemBotaoVoltarLogin} source={require('@/assets/imgs/botaoSair.png')} />
+        <Pressable
+          style={estilos.botaoVoltarLogin}
+          onPress={() => router.push("/")}
+        >
+          <Image
+            style={estilos.imagemBotaoVoltarLogin}
+            source={require("@/assets/imgs/botaoSair.png")}
+          />
           <Text style={estilos.textoBotaoVoltarLogin}>Voltar ao Login</Text>
         </Pressable>
         <Pressable style={estilos.botaoReenviarCodigo}>
-          <Image style={estilos.imagemBotaoReenviarCodigo} source={require('@/assets/imgs/botaoMudarSenha.png')} />
+          <Image
+            style={estilos.imagemBotaoReenviarCodigo}
+            source={require("@/assets/imgs/botaoMudarSenha.png")}
+          />
           <Text style={estilos.textoBotaoReenviarCodigo}>Reenviar Código</Text>
         </Pressable>
       </View>
@@ -50,13 +137,13 @@ const estilos = StyleSheet.create({
     padding: 29,
     flexDirection: "column",
     alignItems: "center",
-    justifyContent: "center"
+    justifyContent: "center",
   },
 
   logo: {
     width: 102,
     height: 43,
-    marginBottom: 36
+    marginBottom: 36,
   },
 
   titulo: {
@@ -64,7 +151,7 @@ const estilos = StyleSheet.create({
     fontWeight: "bold",
     color: "rgba(13, 38, 63, 1)",
     textAlign: "center",
-    marginBottom: 11
+    marginBottom: 11,
   },
 
   subtitulo: {
@@ -72,7 +159,7 @@ const estilos = StyleSheet.create({
     color: "#0D263F",
     opacity: 0.75,
     textAlign: "center",
-    marginBottom: 64
+    marginBottom: 64,
   },
 
   viewCodigo: {
@@ -85,14 +172,14 @@ const estilos = StyleSheet.create({
     borderColor: "rgba(13, 38, 63, 0.25)",
     padding: 13,
     justifyContent: "center",
-    marginBottom: 21
+    marginBottom: 21,
   },
 
   label: {
     color: "#003F97",
     fontSize: 11,
     fontWeight: "semibold",
-    marginBottom: 7
+    marginBottom: 7,
   },
 
   inputs: {
@@ -100,7 +187,7 @@ const estilos = StyleSheet.create({
     height: 39,
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: 22
+    marginBottom: 22,
   },
 
   input: {
@@ -111,7 +198,7 @@ const estilos = StyleSheet.create({
     borderColor: "rgba(13, 38, 63, 0.15)",
     paddingBottom: 0,
     paddingTop: 0,
-    paddingLeft: 15
+    paddingLeft: 15,
   },
 
   botaoValidar: {
@@ -121,25 +208,25 @@ const estilos = StyleSheet.create({
     backgroundColor: "rgba(0, 63, 151, 1)",
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center"
+    justifyContent: "center",
   },
 
   imagemBotaoValidar: {
     width: 17,
     height: 17,
-    marginRight: 7
+    marginRight: 7,
   },
 
   textoBotaoValidar: {
     fontSize: 13,
-    color: "#FFFFFF"
+    color: "#FFFFFF",
   },
 
   viewBotoes: {
     width: 335,
     height: 40,
     flexDirection: "row",
-    justifyContent: "space-between"
+    justifyContent: "space-between",
   },
 
   botaoVoltarLogin: {
@@ -151,19 +238,19 @@ const estilos = StyleSheet.create({
     flexDirection: "row",
     backgroundColor: "#FFFFFF",
     alignItems: "center",
-    justifyContent: "center"
+    justifyContent: "center",
   },
 
   imagemBotaoVoltarLogin: {
     width: 17,
     height: 17,
-    marginRight: 3
+    marginRight: 3,
   },
 
   textoBotaoVoltarLogin: {
     fontSize: 11,
     fontWeight: "bold",
-    color: "#003F97"
+    color: "#003F97",
   },
 
   botaoReenviarCodigo: {
@@ -173,13 +260,13 @@ const estilos = StyleSheet.create({
     borderRadius: 7,
     backgroundColor: "#003F97",
     alignItems: "center",
-    justifyContent: "center"
+    justifyContent: "center",
   },
 
   imagemBotaoReenviarCodigo: {
     width: 17,
     height: 17,
-    marginRight: 3
+    marginRight: 3,
   },
 
   textoBotaoReenviarCodigo: {

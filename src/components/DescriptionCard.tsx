@@ -1,7 +1,7 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from "react-native";
 
-import Card from '@/components/Card';
-import { Brand } from '@/constants/theme';
+import Card from "@/components/Card";
+import { Brand } from "@/constants/theme";
 
 type DescriptionCardProps = {
   descricao: string;
@@ -22,15 +22,15 @@ export default function DescriptionCard({ descricao }: DescriptionCardProps) {
 
 const styles = StyleSheet.create({
   row: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 6,
   },
   descricao: {
     color: Brand.textoSecundario,
     borderRadius: 8,
     fontSize: 15,
-    fontWeight: '600',
+    fontWeight: "600",
     borderWidth: 1,
     borderColor: Brand.borda,
     backgroundColor: Brand.corDeFundo,
@@ -39,6 +39,6 @@ const styles = StyleSheet.create({
   title: {
     color: Brand.azulEscuro,
     fontSize: 20,
-    fontWeight: '600',
-  }
+    fontWeight: "600",
+  },
 });

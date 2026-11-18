@@ -1,6 +1,6 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from "react-native";
 
-import { Brand } from '@/constants/theme';
+import { Brand } from "@/constants/theme";
 
 export default function LocalScreen() {
   return (
@@ -13,13 +13,13 @@ export default function LocalScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     backgroundColor: Brand.background,
   },
   title: {
     fontSize: 24,
-    fontWeight: '700',
+    fontWeight: "700",
     color: Brand.azulEscuro,
   },
 });

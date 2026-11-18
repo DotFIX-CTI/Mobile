@@ -1,5 +1,5 @@
-import { Stack } from 'expo-router';
-import { Brand } from '@/constants/theme';
+import { Brand } from "@/constants/theme";
+import { Stack } from "expo-router";
 
 export default function AgendaLayout() {
   return (

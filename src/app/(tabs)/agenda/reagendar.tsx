@@ -1,7 +1,7 @@
-import { useLocalSearchParams } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { useLocalSearchParams } from "expo-router";
+import { StyleSheet, Text, View } from "react-native";
 
-import { Brand } from '@/constants/theme';
+import { Brand } from "@/constants/theme";
 
 export default function ReagendarScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -16,13 +16,13 @@ export default function ReagendarScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     backgroundColor: Brand.background,
   },
   title: {
     fontSize: 20,
-    fontWeight: '700',
+    fontWeight: "700",
     color: Brand.azulEscuro,
   },
 });

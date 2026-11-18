@@ -1,24 +1,43 @@
-import { useRouter } from 'expo-router';
-import { Image, ImageBackground, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useRouter } from "expo-router";
+import {
+  Image,
+  ImageBackground,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 
 export default function Login() {
   const router = useRouter();
 
   return (
-    <ImageBackground style={estilo.main} source={require('@/assets/imgs/Fundo.png')}>
-      <Image style={estilo.logo}
-        source={require('@/assets/imgs/LogoÍcone.png')} />
+    <ImageBackground
+      style={estilo.main}
+      source={require("@/assets/imgs/Fundo.png")}
+    >
+      <Image
+        style={estilo.logo}
+        source={require("@/assets/imgs/LogoÍcone.png")}
+      />
       <Text style={estilo.titulo}>Acesso ao Sistema</Text>
-      <Text style={estilo.subtitulo}>Gestão Integrada de Campo e Agendamentos Técnicos CTI</Text>
+      <Text style={estilo.subtitulo}>
+        Gestão Integrada de Campo e Agendamentos Técnicos CTI
+      </Text>
       <View style={estilo.opcao}>
         <Pressable style={estilo.opcaoColaborador}>
-          <Image style={estilo.imagemColaborador}
-            source={require('@/assets/imgs/iconeOpcaoColaborador.png')} />
+          <Image
+            style={estilo.imagemColaborador}
+            source={require("@/assets/imgs/iconeOpcaoColaborador.png")}
+          />
           <Text style={estilo.textoColaborador}>Colaborador / ADM</Text>
         </Pressable>
         <Pressable style={estilo.opcaoTecnico}>
-          <Image style={estilo.imagemTecnico}
-            source={require('@/assets/imgs/iconeOpcaoTecnico.png')} />
+          <Image
+            style={estilo.imagemTecnico}
+            source={require("@/assets/imgs/iconeOpcaoTecnico.png")}
+          />
           <Text style={estilo.textoTecnico}>Técnico de Campo</Text>
         </Pressable>
       </View>
@@ -26,29 +45,32 @@ export default function Login() {
         <View style={estilo.viewTextoInput}>
           <Text style={estilo.textoInput}>Email do Colaborador</Text>
         </View>
-        <Image style={estilo.imagemEmail}
-          source={require('@/assets/imgs/arroba.png')} />
-        <TextInput
-          style={estilo.Input}
-          placeholder='Digite seu email...'
+        <Image
+          style={estilo.imagemEmail}
+          source={require("@/assets/imgs/arroba.png")}
         />
+        <TextInput style={estilo.Input} placeholder="Digite seu email..." />
         <View style={estilo.viewTextoInput}>
           <Text style={estilo.textoInput}>Senha de Acesso</Text>
         </View>
-        <Image style={estilo.imagemSenha}
-          source={require('@/assets/imgs/cadeado.png')} />
-        <TextInput
-          style={estilo.Input}
-          placeholder='Digite sua senha...'
+        <Image
+          style={estilo.imagemSenha}
+          source={require("@/assets/imgs/cadeado.png")}
         />
+        <TextInput style={estilo.Input} placeholder="Digite sua senha..." />
         <View style={estilo.viewEsqueceuSenha}>
-          <Pressable style={estilo.botaoEsqueceuSenha} onPress={() => router.push('/esqueciminhasenha')}>
+          <Pressable
+            style={estilo.botaoEsqueceuSenha}
+            onPress={() => router.push("/esqueciminhasenha")}
+          >
             <Text style={estilo.textoEsqueceuSenha}>Esqueceu sua senha?</Text>
           </Pressable>
         </View>
         <Pressable style={estilo.botaoEntrar}>
-          <Image style={estilo.imagemEntrar}
-            source={require('@/assets/imgs/iconeBotaoEntrar.png')} />
+          <Image
+            style={estilo.imagemEntrar}
+            source={require("@/assets/imgs/iconeBotaoEntrar.png")}
+          />
           <Text style={estilo.textoEntrar}>Entrar no Sistema</Text>
         </Pressable>
         <View style={estilo.separacao}>
@@ -57,8 +79,10 @@ export default function Login() {
           <View style={estilo.linha} />
         </View>
         <Pressable style={estilo.botaoGoogle}>
-          <Image style={estilo.imagemGoogle}
-            source={require('@/assets/imgs/iconeGoogle.png')} />
+          <Image
+            style={estilo.imagemGoogle}
+            source={require("@/assets/imgs/iconeGoogle.png")}
+          />
           <Text style={estilo.textoGoogle}>Google Workspace CTI</Text>
         </Pressable>
       </View>
@@ -70,10 +94,10 @@ const estilo = StyleSheet.create({
   main: {
     flex: 1,
     padding: 29,
-    backgroundColor: '#F8FAFB',
+    backgroundColor: "#F8FAFB",
     alignItems: "center",
     justifyContent: "center",
-    flexDirection: "column"
+    flexDirection: "column",
   },
 
   logo: {
@@ -86,7 +110,7 @@ const estilo = StyleSheet.create({
     fontSize: 23,
     fontWeight: "bold",
     color: "#0D263F",
-    marginBottom: 11
+    marginBottom: 11,
   },
 
   subtitulo: {
@@ -94,7 +118,7 @@ const estilo = StyleSheet.create({
     color: "#0D263F",
     opacity: 0.75,
     textAlign: "center",
-    marginBottom: 20
+    marginBottom: 20,
   },
 
   opcao: {
@@ -105,7 +129,7 @@ const estilo = StyleSheet.create({
     borderRadius: 15,
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 28
+    marginBottom: 28,
   },
 
   opcaoColaborador: {
@@ -114,19 +138,19 @@ const estilo = StyleSheet.create({
     borderRadius: 10,
     backgroundColor: "#FFFFFF",
     alignItems: "center",
-    justifyContent: "center"
+    justifyContent: "center",
   },
 
   imagemColaborador: {
     width: 17,
     height: 17,
-    marginLeft: 3
+    marginLeft: 3,
   },
 
   textoColaborador: {
     fontSize: 11,
     fontWeight: "bold",
-    color: "#003F97"
+    color: "#003F97",
   },
 
   opcaoTecnico: {
@@ -134,19 +158,19 @@ const estilo = StyleSheet.create({
     height: 29,
     backgroundColor: "transparent",
     alignItems: "center",
-    justifyContent: "center"
+    justifyContent: "center",
   },
 
   imagemTecnico: {
     width: 17,
     height: 17,
-    marginLeft: 3
+    marginLeft: 3,
   },
 
   textoTecnico: {
     fontSize: 11,
     fontWeight: "bold",
-    color: "#003F97"
+    color: "#003F97",
   },
 
   login: {
@@ -161,14 +185,14 @@ const estilo = StyleSheet.create({
     paddingLeft: 14,
     paddingRight: 14,
     paddingTop: 22,
-    boxShadow: "3px 3px 10px rgba(0, 63, 151, 0.1)"
+    boxShadow: "3px 3px 10px rgba(0, 63, 151, 0.1)",
   },
 
   viewTextoInput: {
     flexDirection: "row",
     width: 306,
     height: 14,
-    marginBottom: 7
+    marginBottom: 7,
   },
 
   textoInput: {
@@ -187,7 +211,7 @@ const estilo = StyleSheet.create({
     paddingBottom: 0,
     paddingTop: 0,
     paddingLeft: 25,
-    marginBottom: 11
+    marginBottom: 11,
   },
 
   viewEsqueceuSenha: {
@@ -205,7 +229,7 @@ const estilo = StyleSheet.create({
     borderBottomWidth: 1,
     borderColor: "rgba(0, 63, 151, 1)",
     justifyContent: "center",
-    alignItems: "center"
+    alignItems: "center",
   },
 
   textoEsqueceuSenha: {
@@ -222,18 +246,18 @@ const estilo = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     flexDirection: "row",
-    marginBottom: 14
+    marginBottom: 14,
   },
 
   imagemEntrar: {
     width: 17,
     height: 17,
-    marginRight: 8
+    marginRight: 8,
   },
 
   textoEntrar: {
     fontSize: 13,
-    color: "#ffffff"
+    color: "#ffffff",
   },
 
   separacao: {
@@ -242,21 +266,21 @@ const estilo = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 14
+    marginBottom: 14,
   },
 
   linha: {
     width: 102,
     height: 2,
     backgroundColor: "rgba(13, 38, 63, 0.25)",
-    borderRadius: 5
+    borderRadius: 5,
   },
 
   textoSeparacao: {
     fontSize: 12,
     color: "rgba(13, 38, 63, 0.25)",
     marginLeft: 9,
-    marginRight: 9
+    marginRight: 9,
   },
 
   botaoGoogle: {
@@ -268,19 +292,19 @@ const estilo = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     flexDirection: "row",
-    marginBottom: 21
+    marginBottom: 21,
   },
 
   imagemGoogle: {
     width: 17,
     height: 17,
-    marginRight: 8
+    marginRight: 8,
   },
 
   textoGoogle: {
     fontSize: 13,
     color: "#003F97",
-    fontWeight: "semibold"
+    fontWeight: "semibold",
   },
 
   imagemEmail: {
@@ -288,7 +312,7 @@ const estilo = StyleSheet.create({
     height: 14,
     position: "absolute",
     top: 49,
-    left: 22
+    left: 22,
   },
 
   imagemSenha: {
@@ -296,6 +320,6 @@ const estilo = StyleSheet.create({
     height: 14,
     position: "absolute",
     bottom: 224,
-    left: 23
-  }
+    left: 23,
+  },
 });

@@ -1,8 +1,8 @@
-import { Search } from 'lucide-react-native';
-import { useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { Search } from "lucide-react-native";
+import { useState } from "react";
+import { StyleSheet, TextInput, View } from "react-native";
 
-import { Brand } from '@/constants/theme';
+import { Brand } from "@/constants/theme";
 
 type SearchBarProps = {
   value: string;
@@ -13,7 +13,7 @@ type SearchBarProps = {
 export default function SearchBar({
   value,
   onChangeText,
-  placeholder = 'Buscar cliente, empresa ou protocolo...',
+  placeholder = "Buscar cliente, empresa ou protocolo...",
 }: SearchBarProps) {
   const [focused, setFocused] = useState(false);
 
@@ -40,8 +40,8 @@ export default function SearchBar({
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
     height: 52,
     paddingLeft: 16,
@@ -60,6 +60,6 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     color: Brand.azulEscuro,
-    ...({ outlineStyle: 'none' } as object),
+    ...({ outlineStyle: "none" } as object),
   },
 });
