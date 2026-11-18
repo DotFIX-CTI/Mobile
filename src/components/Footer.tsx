@@ -1,5 +1,6 @@
 import { Calendar, MapPin, Users, type LucideIcon } from 'lucide-react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Brand } from '@/constants/theme';
@@ -16,8 +17,17 @@ const TABS: Record<string, { label: string; Icon: LucideIcon }> = {
   local: { label: 'Local', Icon: MapPin },
 };
 
+import type { Href } from 'expo-router';
+
+const HOME_HREF: Record<string, Href> = {
+  agenda: '/agenda',
+  equipe: '/equipe',
+  local: '/local',
+};
+
 export default function Footer({ state, navigateToTab }: FooterProps) {
   const insets = useSafeAreaInsets();
+  const router = useRouter();
 
   return (
     <View style={[styles.container, { paddingBottom: insets.bottom }]}>
@@ -32,7 +42,7 @@ export default function Footer({ state, navigateToTab }: FooterProps) {
           return (
             <Pressable
               key={route.key}
-              onPress={() => navigateToTab(route.key)}
+              onPress={() => (focused ? router.navigate(HOME_HREF[route.name]) : navigateToTab(route.key))}
               style={[styles.item, focused && styles.itemActive]}
               accessibilityRole="button"
               accessibilityState={{ selected: focused }}
