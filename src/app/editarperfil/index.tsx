@@ -64,13 +64,17 @@ const estilos = StyleSheet.create({
     nome:{
         fontSize: 23,
         fontWeight: "bold",
-        color: "#FFFFFF"
+        color: "#FFFFFF",
+        position: "absolute",
+        top: 150
     },
 
     email:{
         fontSize: 14,
         fontWeight: "semibold",
-        color: "#FFFFFF"
+        color: "#FFFFFF",
+        position: "absolute",
+        top: 180
     },
 
     foto:{
@@ -78,7 +82,9 @@ const estilos = StyleSheet.create({
         height: 145,
         borderRadius: 7,
         borderWidth: 0.3,
-        borderColor: "rgba(13, 38, 63, 0.25)"
+        borderColor: "rgba(13, 38, 63, 0.25)",
+        position: "absolute",
+        top: 200
     },
 
     botaoMudarFoto:{
@@ -87,7 +93,10 @@ const estilos = StyleSheet.create({
         height: 43,
         borderRadius: 50,
         alignItems: "center",
-        justifyContent: "center" 
+        justifyContent: "center",
+        position: "absolute",
+        top: 320,
+        left: 230
     },
 
     iconeMudarFoto:{
@@ -103,7 +112,8 @@ const estilos = StyleSheet.create({
         justifyContent: "flex-end",
         alignItems: "center",
         borderWidth: 0.3,
-        borderColor: "rgba(13, 38, 63, 0.25)"
+        borderColor: "rgba(13, 38, 63, 0.25)",
+        marginTop: 170
     },
 
     tituloMudarDados:{
@@ -130,7 +140,10 @@ const estilos = StyleSheet.create({
         borderColor: "rgba(13, 38, 63, 0.25)",
         borderRadius: 7,
         width: 306,
-        height: 29
+        height: 29,
+        paddingTop: 0,
+        paddingBottom: 0,
+        paddingLeft: 8
     },
 
     select:{
@@ -138,7 +151,8 @@ const estilos = StyleSheet.create({
         borderColor: "rgba(13, 38, 63, 0.25)",
         borderRadius: 7,
         width: 306,
-        height: 29
+        height: 29,
+        justifyContent: "center",
     },
 
     viewEquipe:{
@@ -149,7 +163,8 @@ const estilos = StyleSheet.create({
         height: 116,
         alignItems: "center",
         justifyContent: "center",
-        flexDirection: "row"
+        flexDirection: "row",
+        marginTop: 20
     },
 
     iconeEquipe:{
@@ -170,7 +185,8 @@ const estilos = StyleSheet.create({
     viewTextoEquipe:{
         width: 150,
         height: 50,
-        flexDirection: "column"
+        flexDirection: "column",
+        marginLeft: 20,
     },
 
     textoTituloEquipe:{
@@ -201,12 +217,14 @@ const estilos = StyleSheet.create({
         backgroundColor: "rgba(0, 63, 151, 1)",
         justifyContent: "center",
         alignItems: "center",
-        flexDirection: "row"
+        flexDirection: "row",
+        marginTop: 20
     },
 
     iconeBotaoSalvarAlteracao:{
         width: 17,
-        height: 17
+        height: 17,
+        marginRight: 5
     },
 
     textoBotaoSalvarAlteracao:{
@@ -215,3 +233,7 @@ const estilos = StyleSheet.create({
         fontWeight: "semibold"
     }
 })
+
+
+
+
