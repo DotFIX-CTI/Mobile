@@ -7,13 +7,14 @@ type ActionButtonProps = {
   label: string;
   Icon: LucideIcon;
   onPress: () => void;
-  variant?: 'primary' | 'warning'; // primary = azul sólido, warning = amarelo claro
+  variant?: 'primary' | 'warning' | 'outline'; // primary = azul sólido, warning = amarelo claro, outline = contorno
 };
 
 // Cada variante define fundo, borda e a cor do texto/ícone.
 const VARIANTS = {
   primary: { background: Brand.azulPrincipal, border: Brand.azulPrincipal, color: Brand.white },
-  warning: { background: '#F6F4E4', border: Brand.pendentes, color: Brand.pendentes },
+  warning: { background: '#F6F4E4', border: Brand.emExecucao, color: Brand.emExecucao },
+  outline: { background: 'transparent', border: Brand.azulPrincipal, color: Brand.azulPrincipal },
 } as const;
 
 export default function ActionButton({

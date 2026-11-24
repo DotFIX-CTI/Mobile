@@ -11,7 +11,7 @@ import Animated, {
 
 import { Brand } from '@/constants/theme';
 
-export type Categoria = 'todos' | 'agendados' | 'anteriores' | 'pendentes' | 'atrasados';
+export type Categoria = 'todos' | 'agendados' | 'anteriores' | 'em execucao' | 'atrasados';
 
 // color = cor sólida (ativo e borda); tint = tom claro do fundo (inativo).
 const CATEGORIAS: {
@@ -24,7 +24,7 @@ const CATEGORIAS: {
   { key: 'todos', label: 'Todos', color: Brand.azulEscuro, tint: '#E6E8EC', Icon: List },
   { key: 'agendados', label: 'Agendados', color: Brand.agendados, tint: '#E4F6EA', Icon: CircleCheck },
   { key: 'anteriores', label: 'Anteriores', color: Brand.anteriores, tint: '#E8F1FD', Icon: History },
-  { key: 'pendentes', label: 'Pendentes', color: Brand.pendentes, tint: '#F6F4E4', Icon: Hourglass },
+  { key: 'em execucao', label: 'Em Execução', color: Brand.emExecucao, tint: '#F6F4E4', Icon: Hourglass },
   { key: 'atrasados', label: 'Atrasados', color: Brand.atrasados, tint: '#FCE8EB', Icon: CircleAlert },
 ];
 
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 8,
+    gap: 5,
   },
   label: {
     color: Brand.white,

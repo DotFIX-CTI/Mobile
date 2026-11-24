@@ -1,17 +1,25 @@
-import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-
 
 import CategoryFilter, { type Categoria } from '@/components/CategoryFilter';
 import OrderCounter from '@/components/OrderCounter';
 import SearchBar from '@/components/SearchBar';
 import { Brand } from '@/constants/theme';
+import { useLocalSearchParams } from 'expo-router';
+import { useEffect, useState } from 'react';
 
 import { Link } from '../../../../.expo/types/router';
 
 export default function AgendaScreen() {
   const [search, setSearch] = useState('');
   const [categoria, setCategoria] = useState<Categoria>('agendados');
+  const params = useLocalSearchParams();
+
+  // Quando chega uma categoria pela navegação (ex.: depois de concluir uma OS), aplica.
+  useEffect(() => {
+    if (params.categoria === 'todos') {
+      setCategoria('todos');
+    }
+  }, [params.categoria, params.ts]);
 
   return (
     <View style={styles.container}>
