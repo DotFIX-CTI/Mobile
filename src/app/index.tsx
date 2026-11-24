@@ -323,3 +323,4 @@ const estilo = StyleSheet.create({
     left: 23,
   },
 });
+
