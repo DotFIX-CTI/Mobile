@@ -1,7 +1,7 @@
-import { Tabs, useSegments } from 'expo-router';
+import { Tabs, useSegments } from "expo-router";
 
-import Footer from '@/components/Footer';
-import Header from '@/components/Header';
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 
 export default function TabsLayout() {
   // Ex.: ['(tabs)', 'agenda'] na lista e ['(tabs)', 'agenda', '[id]'] no detalhe.
@@ -12,11 +12,13 @@ export default function TabsLayout() {
     <Tabs
       tabBar={(props) => <Footer {...props} />}
       screenOptions={{
-        header: () => <Header variant={isDetail ? 'back' : 'home'} />,
-      }}>
+        header: () => <Header variant={isDetail ? "back" : "home"} />,
+      }}
+    >
       <Tabs.Screen name="agenda" />
       <Tabs.Screen name="equipe" />
       <Tabs.Screen name="local" />
+      <Tabs.Screen name="solicitarAgendamento" options={{ href: null }} />
     </Tabs>
   );
 }

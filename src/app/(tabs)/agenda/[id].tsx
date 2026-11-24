@@ -1,23 +1,20 @@
-import { useLocalSearchParams } from 'expo-router';
-import { ScrollView, StyleSheet } from 'react-native';
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { CalendarClock } from "lucide-react-native";
+import { Pressable, ScrollView, StyleSheet, Text } from "react-native";
 
-import ServiceCard from '@/components/ServiceCard';
-import ClientCard from '@/components/ClientCard';
-import DescriptionCard from '@/components/DescriptionCard';
+import ClientCard from "@/components/ClientCard";
+import DescriptionCard from "@/components/DescriptionCard";
+import ServiceCard from "@/components/ServiceCard";
 
-import OrderStatusBar from '@/components/OrderStatusBar';
-import { Brand } from '@/constants/theme';
+import OrderStatusBar from "@/components/OrderStatusBar";
+import { Brand } from "@/constants/theme";
 
 export default function OrdemDetalheScreen() {
-  // Lê o "id" da URL (/agenda/9482 -> "9482").
   const { id } = useLocalSearchParams<{ id: string }>();
+  const router = useRouter();
 
   return (
-    // ScrollView porque a tela tem vários blocos e pode passar da altura
-    <ScrollView
-      style={styles.screen}
-      contentContainerStyle={styles.content}>
-      {/* Dados de teste: depois virão da ordem de serviço real */}
+    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <OrderStatusBar protocolo={`FIX-${id}`} status="Em execução" />
       <ServiceCard
         categoria="Serviço Técnico Especializado"
@@ -30,9 +27,20 @@ export default function OrdemDetalheScreen() {
         endereco="Av. Paulista, 1000 - 12º andar - Datacenter B"
         distancia="12Km"
       />
-      <DescriptionCard
-        descricao="Executar a infraestrutura de rede, o lançamento de cabos e as fusões ópticas para homologação de um link de alta performance (10 Gbps), garantindo a menor taxa de atenuação possível e a máxima estabilidade do sinal. para entrega do serviço."
-      />
+      <DescriptionCard descricao="Executar a infraestrutura de rede, o lançamento de cabos e as fusões ópticas para homologação de um link de alta performance (10 Gbps), garantindo a menor taxa de atenuação possível e a máxima estabilidade do sinal. para entrega do serviço." />
+
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Solicitar reagendamento"
+        onPress={() => router.push("../(tabs)/solicitarAgendamento/index")}
+        style={({ pressed }) => [
+          styles.button,
+          pressed && styles.buttonPressed,
+        ]}
+      >
+        <CalendarClock size={22} color={Brand.white} strokeWidth={2.2} />
+        <Text style={styles.buttonText}>Solicitar reagendamento</Text>
+      </Pressable>
     </ScrollView>
   );
 }
@@ -44,6 +52,23 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: 20,
-    gap: 16, // espaço entre os blocos que vamos adicionar
+    gap: 16,
+  },
+  button: {
+    minHeight: 52,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 10,
+    borderRadius: 14,
+    backgroundColor: Brand.azulPrincipal,
+  },
+  buttonPressed: {
+    opacity: 0.85,
+  },
+  buttonText: {
+    color: Brand.white,
+    fontSize: 16,
+    fontWeight: "700",
   },
 });
