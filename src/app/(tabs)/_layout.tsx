@@ -14,9 +14,9 @@ export default function TabsLayout() {
         header: () => <Header variant={isDetail ? "back" : "home"} />,
       }}
     >
-      <Tabs.Screen name="agenda" />
-      <Tabs.Screen name="equipe" />
-      <Tabs.Screen name="local" />
+      <Tabs.Screen name="perfil/index" />
+      <Tabs.Screen name="agenda/index" />
+      <Tabs.Screen name="localizacao/index" />
     </Tabs>
   );
 }
