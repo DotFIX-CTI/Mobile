@@ -14,7 +14,10 @@ import { useState } from 'react';
 
 export default function OrdemDetalheScreen() {
   // Lê o "id" da URL (/agenda/9482 -> "9482").
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, status } = useLocalSearchParams<{ id: string; status?: string }>();
+
+  // Ordens "anteriores" são histórico: só consulta, sem ações.
+  const isHistorico = status === 'anteriores';
   const router = useRouter();
 
   const [confirmandoConclusao, setConfirmandoConclusao] = useState(false);
@@ -50,19 +53,21 @@ export default function OrdemDetalheScreen() {
       <DescriptionCard
         descricao="Executar a infraestrutura de rede, o lançamento de cabos e as fusões ópticas para homologação de um link de alta performance (10 Gbps), garantindo a menor taxa de atenuação possível e a máxima estabilidade do sinal. para entrega do serviço."
       />
-      <View style={styles.actions}>
-        <ActionButton
-          label="Concluir"
-          Icon={CircleCheck}
-          onPress={() => setConfirmandoConclusao(true)}
-        />
-        <ActionButton
-          label="Reagendar"
-          Icon={CalendarSync}
-          variant="warning"
-          onPress={() => router.push({ pathname: '/agenda/reagendar', params: { id } })}
-        />
-      </View>
+      {!isHistorico && (
+        <View style={styles.actions}>
+          <ActionButton
+            label="Concluir"
+            Icon={CircleCheck}
+            onPress={() => setConfirmandoConclusao(true)}
+          />
+          <ActionButton
+            label="Reagendar"
+            Icon={CalendarSync}
+            variant="warning"
+            onPress={() => router.push({ pathname: '/agenda/reagendar', params: { id } })}
+          />
+        </View>
+      )}
       <ConfirmDialog
         visible={confirmandoConclusao}
         title={`Tem certeza que deseja concluir a OS ${id}?`}
