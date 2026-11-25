@@ -66,7 +66,7 @@ export default function Login() {
             <Text style={estilo.textoEsqueceuSenha}>Esqueceu sua senha?</Text>
           </Pressable>
         </View>
-        <Pressable style={estilo.botaoEntrar} onPress={() => router.push("/(tabs)/perfil")}>
+        <Pressable style={estilo.botaoEntrar} onPress={() => router.push("/(tabs)/agenda")}>
           <Image
             style={estilo.imagemEntrar}
             source={require("@/assets/imgs/iconeBotaoEntrar.png")}

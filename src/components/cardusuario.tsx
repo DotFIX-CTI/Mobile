@@ -19,7 +19,7 @@ export default function Cardusuario({ nome, email, foto }: CardUsuarioProps) {
       </View>
       <Pressable
         style={estilos.botaoEditar}
-        onPress={() => router.push("/editarperfil")}
+        onPress={() => router.push('/editarperfil')}
       >
         <Image
           style={estilos.imagemEditar}

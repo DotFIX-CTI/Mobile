@@ -1,32 +1,20 @@
 import { Stack } from "expo-router";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
-export default function RootLayout(){
-    return( 
-        <SafeAreaProvider>
-            <Stack>
-        <Stack.Screen
-                    name="index"
-                    options={{
-                        title: "login",
-                        headerShown: false,
-                    }}
-                />
-                <Stack.Screen
-                    name="esqueciminhasenha/index"
-                    options={{
-                        title: "esqueciSenha",
-                        headerShown: false,
-                    }}
-                />
-                <Stack.Screen
-                    name="codigorecuperarsenha/index"
-                    options={{
-                        title: "esqueciSenha",
-                        headerShown: false,
-                    }}
-                />
-                </Stack>
-        </SafeAreaProvider>
-    )
+export default function RootLayout() {
+  return (
+    <SafeAreaProvider>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="index" />
+
+        <Stack.Screen name="esqueciminhasenha/index" />
+
+        <Stack.Screen name="codigorecuperarsenha/index" />
+
+        <Stack.Screen name="(tabs)" />
+
+        <Stack.Screen name="editarperfil" />
+      </Stack>
+    </SafeAreaProvider>
+  );
 }

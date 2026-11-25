@@ -1,4 +1,4 @@
-import Cardusuario from "@/components/cardusuario/cardusuario";
+import Cardusuario from "@/components/cardusuario";
 import { useRouter } from "expo-router";
 import {
   Image,
@@ -54,7 +54,7 @@ export default function Perfil() {
       <Pressable style={estilos.botaoSair} onPress={() => router.push("/")}>
         <Image
           style={estilos.imagemBotaoSair}
-          source={require("@/assets/imgs/botaoSair.png")}
+          source={require("@/assets/imgs/iconeBotaoEntrar.png")}
         />
         <Text style={estilos.textoBotaoSair}>Sair do sistema</Text>
       </Pressable>

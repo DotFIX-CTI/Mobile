@@ -13,11 +13,11 @@ export default function editarperfil() {
         <ImageBackground style={estilos.main} source={require('@/assets/imgs/FundoMobile.png')}>
             <Text style={estilos.nome}>Arthur</Text>
             <Text style={estilos.email}>arthur@aluno.senai.br</Text>
-            <Image style={estilos.foto} source={require('@/assets/imgs/Foto.png')}/>
-            <Pressable style={estilos.botaoMudarFoto}>
-                <Image style={estilos.iconeMudarFoto} source={require('@/assets/imgs/TrocarFoto.png')}/>
-            </Pressable>
             <View style={estilos.viewMudarDados}>
+                <Image style={estilos.foto} source={require('@/assets/imgs/Foto.png')}/>
+                <Pressable style={estilos.botaoMudarFoto}>
+                <Image style={estilos.iconeMudarFoto} source={require('@/assets/imgs/TrocarFoto.png')}/>
+                </Pressable>
                 <Text style={estilos.tituloMudarDados}>Editar Perfil</Text>
                 <View style={estilos.ViewInput}>
                     <Text style={estilos.label}>Nome do tecnico</Text>
@@ -46,7 +46,7 @@ export default function editarperfil() {
                     </View>
                 </View>
             </View>
-            <Pressable style={estilos.BotaoSalvarAlteracao} onPress={() => router.push('/perfil')}>
+            <Pressable style={estilos.BotaoSalvarAlteracao} onPress={() => router.push('/(tabs)/perfil')}>
                 <Image style={estilos.iconeBotaoSalvarAlteracao} source={require('@/assets/imgs/SalvarAlteracao.png')}/>
                 <Text style={estilos.textoBotaoSalvarAlteracao}>Salvar alterações</Text>
             </Pressable>
@@ -84,19 +84,19 @@ const estilos = StyleSheet.create({
         borderWidth: 0.3,
         borderColor: "rgba(13, 38, 63, 0.25)",
         position: "absolute",
-        top: 200
+        top: -70
     },
 
     botaoMudarFoto:{
         backgroundColor: "#003F97",
-        width: 43,
-        height: 43,
+        width: 50,
+        height: 50,
         borderRadius: 50,
         alignItems: "center",
         justifyContent: "center",
         position: "absolute",
-        top: 320,
-        left: 230
+        top: 45,
+        left: 205
     },
 
     iconeMudarFoto:{
@@ -106,24 +106,28 @@ const estilos = StyleSheet.create({
 
     viewMudarDados:{
         width: 335,
-        height: 335,
+        height: 280,
         borderRadius: 10,
         flexDirection: "column",
         justifyContent: "flex-end",
         alignItems: "center",
         borderWidth: 0.3,
         borderColor: "rgba(13, 38, 63, 0.25)",
-        marginTop: 170
+        marginTop: 170,
+        backgroundColor: '#FFFF',
+        padding: 14
+        
     },
 
     tituloMudarDados:{
         fontSize: 23,
-        fontWeight: "bold"
+        fontWeight: "bold",
+        marginBottom: 18
     },
 
     ViewInput:{
         width: 306,
-        height: 51,
+        height: 57,
         flexDirection: "column",
         justifyContent: "flex-start"
 
@@ -132,7 +136,9 @@ const estilos = StyleSheet.create({
     label:{
         color: "#003F97",
         fontSize: 11,
-        fontWeight: "semibold"
+        fontWeight: "semibold",
+        marginBottom: 7,
+        marginLeft: 2
     },
 
     input:{
@@ -143,7 +149,7 @@ const estilos = StyleSheet.create({
         height: 29,
         paddingTop: 0,
         paddingBottom: 0,
-        paddingLeft: 8
+        paddingLeft: 8,
     },
 
     select:{
@@ -160,7 +166,7 @@ const estilos = StyleSheet.create({
         borderColor: "rgba(13, 38, 63, 0.25)",
         borderRadius: 7,
         width: 335,
-        height: 116,
+        height: 100,
         alignItems: "center",
         justifyContent: "center",
         flexDirection: "row",
@@ -196,12 +202,16 @@ const estilos = StyleSheet.create({
     },
 
     viewLocalizacao:{
-        flexDirection: "row"
+        flexDirection: "row",
+        width: 129,
+        height: 26, 
+        alignItems: "center"
     },
 
     iconeLocalizacao:{
         width: 17,
-        height: 17
+        height: 17,
+        marginRight: 5
     },
 
     textoLocalizacao:{
@@ -233,7 +243,3 @@ const estilos = StyleSheet.create({
         fontWeight: "semibold"
     }
 })
-
-
-
-
