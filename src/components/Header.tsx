@@ -50,7 +50,7 @@ export default function Header({
         {/* Lado direito: igual nas duas variantes */}
         <View style={styles.actions}>
           <Pressable
-            onPress={onNotificationsPress}
+            onPress={onNotificationsPress} 
             hitSlop={8}
             accessibilityRole="button"
             accessibilityLabel="Notificações">
@@ -58,7 +58,7 @@ export default function Header({
           </Pressable>
 
           <Pressable
-            onPress={onProfilePress}
+            onPress={onProfilePress ?? (() => router.navigate('/(tabs)/equipe'))}
             style={({ pressed }) => [styles.avatar, pressed && { opacity: 0.6 }]}
             accessibilityRole="button"
             accessibilityLabel="Perfil">

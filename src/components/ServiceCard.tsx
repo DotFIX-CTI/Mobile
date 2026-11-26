@@ -16,7 +16,7 @@ export default function ServiceCard({
   titulo,
   horaInicio,
   prazo,
-  prazoColor = Brand.pendentes, // amarelo, como no design
+  prazoColor = Brand.emExecucao, // amarelo, como no design
 }: ServiceCardProps) {
   return (
     <View style={styles.card}>

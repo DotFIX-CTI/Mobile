@@ -5,13 +5,13 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Brand } from '@/constants/theme';
 
 // Status possíveis de uma OS. Os nomes batem com os chips do filtro.
-export type StatusOrdem = 'agendados' | 'anteriores' | 'em execução' | 'atrasados';
+export type StatusOrdem = 'agendados' | 'anteriores' | 'em execucao' | 'atrasados';
 
 // Cor lateral e do título para cada status (vem do Brand).
 const STATUS_COLOR: Record<StatusOrdem, string> = {
     agendados: Brand.agendados,
     anteriores: Brand.anteriores,
-    'em execução': Brand.emExecucao,
+    'em execucao': Brand.emExecucao,
     atrasados: Brand.atrasados,
 };
 

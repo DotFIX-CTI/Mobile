@@ -13,7 +13,7 @@ const ORDENS: Ordem[] = [
   { id: '9482', titulo: 'Link Dedicado 10Gbps', data: '07/03/26', cliente: 'TechHub Soluções S/A', endereco: 'Av. Paulista, 1000 - Bela Vista, SP', hora: '09:20', distancia: '12Km', status: 'agendados' },
   { id: '9483', titulo: 'Instalação de Rack', data: '07/03/26', cliente: 'Nova Era Telecom', endereco: 'Rua Augusta, 500 - Consolação, SP', hora: '11:00', distancia: '8Km', status: 'agendados' },
   { id: '9470', titulo: 'Manutenção de Switch', data: '05/03/26', cliente: 'Grupo Alfa', endereco: 'Av. Brasil, 200 - Jardins, SP', hora: '14:30', distancia: '5Km', status: 'anteriores' },
-  { id: '9488', titulo: 'Troca de Roteador', data: '08/03/26', cliente: 'Clínica Vida', endereco: 'Rua Oscar Freire, 90 - Pinheiros, SP', hora: '10:15', distancia: '15Km', status: 'em execução' },
+  { id: '9488', titulo: 'Troca de Roteador', data: '08/03/26', cliente: 'Clínica Vida', endereco: 'Rua Oscar Freire, 90 - Pinheiros, SP', hora: '10:15', distancia: '15Km', status: 'em execucao' },
   { id: '9465', titulo: 'Cabeamento Estruturado', data: '04/03/26', cliente: 'Escritório Prisma', endereco: 'Av. Faria Lima, 3000 - Itaim, SP', hora: '08:00', distancia: '20Km', status: 'atrasados' },
 ];
 
@@ -40,6 +40,8 @@ export default function AgendaScreen() {
       `fix-${o.id}`.includes(termo);
     return daCategoria && daBusca;
   });
+
+
 
   return (
     <View style={styles.container}>
