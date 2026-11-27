@@ -1,57 +1,70 @@
 import type { Href } from "expo-router";
 import { useRouter } from "expo-router";
-import { Calendar, MapPin, Users, type LucideIcon } from "lucide-react-native";
+import {
+  Calendar,
+  MapPin,
+  Users,
+  type LucideIcon,
+} from "lucide-react-native";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Brand } from "@/constants/theme";
 
 type FooterProps = {
-  state: { index: number; routes: { key: string; name: string }[] };
-  navigateToTab: (routeKey: string) => void;
+  state: {
+    index: number;
+    routes: { key: string; name: string }[];
+  };
 };
 
-const TABS: Record<string, { label: string; Icon: LucideIcon }> = {
+type TabName = "agenda" | "perfil" | "localizacao";
+
+const TAB_KEYS: TabName[] = ["agenda", "perfil", "localizacao"];
+
+const TABS: Record<TabName, { label: string; Icon: LucideIcon }> = {
   agenda: { label: "Agenda", Icon: Calendar },
-  equipe: { label: "Equipe", Icon: Users },
-  local: { label: "Local", Icon: MapPin },
+  perfil: { label: "Equipe", Icon: Users },
+  localizacao: { label: "Local", Icon: MapPin },
 };
 
-const HOME_HREF: Record<string, Href> = {
+const HOME_HREF: Record<TabName, Href> = {
   agenda: "/agenda",
-  equipe: "/equipe",
-  local: "/local",
+  perfil: "/perfil",
+  localizacao: "/localizacao",
 };
 
-export default function Footer({ state, navigateToTab }: FooterProps) {
+export default function Footer({ state }: FooterProps) {
   const insets = useSafeAreaInsets();
   const router = useRouter();
+
+  const currentRouteName = state.routes[state.index]?.name ?? "";
 
   return (
     <View style={[styles.container, { paddingBottom: insets.bottom }]}>
       <View style={styles.content}>
-        {state.routes.map((route, index) => {
-          const tab = TABS[route.name];
-          if (!tab) return null;
+        {TAB_KEYS.map((tabName) => {
+          const tab = TABS[tabName];
 
-          const focused = state.index === index;
+          const focused =
+            currentRouteName === tabName ||
+            currentRouteName.startsWith(`${tabName}/`);
+
           const color = focused ? Brand.white : Brand.azulEscuro;
 
           return (
             <Pressable
-              key={route.key}
-              onPress={() =>
-                focused
-                  ? router.navigate(HOME_HREF[route.name])
-                  : navigateToTab(route.key)
-              }
+              key={tabName}
+              onPress={() => router.navigate(HOME_HREF[tabName])}
               style={[styles.item, focused && styles.itemActive]}
               accessibilityRole="button"
               accessibilityState={{ selected: focused }}
               accessibilityLabel={tab.label}
             >
               <tab.Icon color={color} size={26} strokeWidth={2} />
-              <Text style={[styles.label, { color }]}>{tab.label}</Text>
+              <Text style={[styles.label, { color }]}>
+                {tab.label}
+              </Text>
             </Pressable>
           );
         })}

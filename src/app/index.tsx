@@ -1,4 +1,7 @@
+import { dados } from "@/@types/DadosLogin";
+import { auth } from "@/service/login";
 import { useRouter } from "expo-router";
+import { useState } from "react";
 import {
   Image,
   ImageBackground,
@@ -11,6 +14,19 @@ import {
 
 export default function Login() {
   const router = useRouter();
+
+  const[email, setEmail] = useState('');
+    const[senha, setSenha] = useState('');
+
+    const dado :dados = {
+      email: email,
+      senha: senha
+    }
+
+  async function acessar() {
+        await auth(dado)
+        router.push("/(tabs)/agenda")
+    }
 
   return (
     <ImageBackground
@@ -49,7 +65,7 @@ export default function Login() {
           style={estilo.imagemEmail}
           source={require("@/assets/imgs/arroba.png")}
         />
-        <TextInput style={estilo.Input} placeholder="Digite seu email..." />
+        <TextInput style={estilo.Input} placeholder="Digite seu email..." value={email} onChangeText={setEmail}/>
         <View style={estilo.viewTextoInput}>
           <Text style={estilo.textoInput}>Senha de Acesso</Text>
         </View>
@@ -57,7 +73,7 @@ export default function Login() {
           style={estilo.imagemSenha}
           source={require("@/assets/imgs/cadeado.png")}
         />
-        <TextInput style={estilo.Input} placeholder="Digite sua senha..." />
+        <TextInput style={estilo.Input} placeholder="Digite sua senha..." value={senha} onChangeText={setSenha}/>
         <View style={estilo.viewEsqueceuSenha}>
           <Pressable
             style={estilo.botaoEsqueceuSenha}
@@ -66,7 +82,7 @@ export default function Login() {
             <Text style={estilo.textoEsqueceuSenha}>Esqueceu sua senha?</Text>
           </Pressable>
         </View>
-        <Pressable style={estilo.botaoEntrar} onPress={() => router.push("/(tabs)/agenda")}>
+        <Pressable style={estilo.botaoEntrar} onPress={() => acessar}>
           <Image
             style={estilo.imagemEntrar}
             source={require("@/assets/imgs/iconeBotaoEntrar.png")}

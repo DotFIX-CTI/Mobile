@@ -18,7 +18,7 @@ const usuarios = [
   },
 ];
 
-export default function Perfil() {
+export default function Equipe() {
   const router = useRouter();
 
   return (
