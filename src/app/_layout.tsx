@@ -11,9 +11,11 @@ export default function RootLayout() {
 
         <Stack.Screen name="codigorecuperarsenha/index" />
 
+        <Stack.Screen name="mudarsenha/index" />
+
         <Stack.Screen name="(tabs)" />
 
-        <Stack.Screen name="editarperfil" />
+        <Stack.Screen name="editarperfil/index" />
       </Stack>
     </SafeAreaProvider>
   );

@@ -12,11 +12,11 @@ import {
 
 export default function CodigoRecuperarSenha() {
   const router = useRouter();
-  const input2 = useRef<React.ElementRef<typeof TextInput>>(null);
-  const input3 = useRef<React.ElementRef<typeof TextInput>>(null);
-  const input4 = useRef<React.ElementRef<typeof TextInput>>(null);
-  const input5 = useRef<React.ElementRef<typeof TextInput>>(null);
-  const input6 = useRef<React.ElementRef<typeof TextInput>>(null);
+  const input2 = useRef<TextInput>(null);
+  const input3 = useRef<TextInput>(null);
+  const input4 = useRef<TextInput>(null);
+  const input5 = useRef<TextInput>(null);
+  const input6 = useRef<TextInput>(null);
 
   return (
     <ImageBackground
@@ -178,7 +178,7 @@ const estilos = StyleSheet.create({
   label: {
     color: "#003F97",
     fontSize: 11,
-    fontWeight: "semibold",
+    fontWeight: "600",
     marginBottom: 7,
   },
 

@@ -1,10 +1,17 @@
 import { useRouter } from "expo-router";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  Image,
+  type ImageSourcePropType,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 
 interface CardUsuarioProps {
   nome: string;
   email: string;
-  foto: number;
+  foto: ImageSourcePropType;
 }
 
 export default function Cardusuario({ nome, email, foto }: CardUsuarioProps) {

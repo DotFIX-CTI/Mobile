@@ -1,4 +1,5 @@
 import Cardusuario from "@/components/cardusuario";
+import { logout } from "@/service/login";
 import { useRouter } from "expo-router";
 import {
   Image,
@@ -51,7 +52,13 @@ export default function Equipe() {
         />
       ))}
 
-      <Pressable style={estilos.botaoSair} onPress={() => router.push("/")}>
+      <Pressable
+        style={estilos.botaoSair}
+        onPress={async () => {
+          await logout();
+          router.replace("/");
+        }}
+      >
         <Image
           style={estilos.imagemBotaoSair}
           source={require("@/assets/imgs/iconeBotaoEntrar.png")}
@@ -94,14 +101,14 @@ const estilos = StyleSheet.create({
   },
 
   textoInicialEquipe: {
-    fontWeight: "semibold",
+    fontWeight: "600",
     fontSize: 29,
     color: "#FFFFFF",
   },
 
   textoDaEquipe: {
     fontSize: 17,
-    fontWeight: "semibold",
+    fontWeight: "600",
     color: "rgba(13, 38, 63, 1)",
     marginBottom: 7,
   },
@@ -140,6 +147,6 @@ const estilos = StyleSheet.create({
   textoBotaoSair: {
     color: "#FFFFFF",
     fontSize: 13,
-    fontWeight: "semibold",
+    fontWeight: "600",
   },
 });

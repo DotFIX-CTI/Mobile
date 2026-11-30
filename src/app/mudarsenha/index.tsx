@@ -31,11 +31,17 @@ export default function MudarSenha() {
         <TextInput
           style={estilos.inputNovaSenha}
           placeholder="Digite sua senha..."
+          secureTextEntry
+          autoCapitalize="none"
+          autoCorrect={false}
         />
         <Text style={estilos.labelConfirmar}>Confirmar Nova Senha</Text>
         <TextInput
           style={estilos.inputConfirmar}
           placeholder="Confirme sua senha..."
+          secureTextEntry
+          autoCapitalize="none"
+          autoCorrect={false}
         />
         <Pressable style={estilos.botaoConfirmarSenha}>
           <Image
@@ -101,7 +107,7 @@ const estilos = StyleSheet.create({
   },
   labelNovaSenha: {
     color: "#003F97",
-    fontWeight: "semibold",
+    fontWeight: "600",
     fontSize: 11,
     marginBottom: 7,
   },
@@ -119,7 +125,7 @@ const estilos = StyleSheet.create({
   },
   labelConfirmar: {
     color: "#003F97",
-    fontWeight: "semibold",
+    fontWeight: "600",
     fontSize: 11,
     marginBottom: 7,
   },
@@ -151,7 +157,7 @@ const estilos = StyleSheet.create({
   },
   textoConfirmarSenha: {
     fontSize: 13,
-    fontWeight: "semibold",
+    fontWeight: "600",
     color: "#FFFFFF",
   },
   botaoVoltarLogin: {

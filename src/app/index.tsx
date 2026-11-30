@@ -1,10 +1,15 @@
 import { dados } from "@/@types/DadosLogin";
+import { api } from "@/service/api";
 import { auth } from "@/service/login";
+import axios from "axios";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
+  ActivityIndicator,
+  Alert,
   Image,
   ImageBackground,
+  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -15,18 +20,75 @@ import {
 export default function Login() {
   const router = useRouter();
 
-  const[email, setEmail] = useState('');
-    const[senha, setSenha] = useState('');
-
-    const dado :dados = {
-      email: email,
-      senha: senha
-    }
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
+  const [tipoAcesso, setTipoAcesso] = useState<"colaborador" | "tecnico">(
+    "colaborador",
+  );
+  const [carregando, setCarregando] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
 
   async function acessar() {
-        await auth(dado)
-        router.push("/(tabs)/agenda")
+    if (carregando) return;
+
+    const emailLimpo = email.trim();
+    if (!emailLimpo || !senha) {
+      const mensagem = "Preencha seu email e senha para continuar.";
+      setErro(mensagem);
+      if (Platform.OS !== "web") {
+        Alert.alert("Campos obrigatórios", mensagem);
+      }
+      return;
     }
+
+    setErro(null);
+    setCarregando(true);
+
+    try {
+      const dado: dados = {
+        email: emailLimpo,
+        senha,
+      };
+      await auth(dado);
+      router.replace("/(tabs)/agenda");
+    } catch (error) {
+      let mensagem = "Não foi possível realizar o login. Tente novamente.";
+
+      if (axios.isAxiosError(error)) {
+        if (error.response) {
+          const status = error.response.status;
+          const data = error.response.data;
+          const apiMsg =
+            typeof data === "string"
+              ? data
+              : (data?.message ?? data?.mensagem ?? data?.title);
+
+          if (status === 400 || status === 401) {
+            mensagem = apiMsg || "Email ou senha inválidos.";
+          } else {
+            mensagem = apiMsg || `Erro no servidor (${status}).`;
+          }
+        } else if (error.code === "ECONNABORTED") {
+          mensagem = __DEV__
+            ? `Tempo de conexão esgotado ao acessar ${api.defaults.baseURL}.`
+            : "Tempo de conexão esgotado. Verifique se a API está ativa.";
+        } else {
+          mensagem = __DEV__
+            ? `Não foi possível conectar ao servidor (${api.defaults.baseURL}). Detalhe: ${error.message}`
+            : "Não foi possível conectar ao servidor. Verifique se a API está rodando e acessível.";
+        }
+      } else if (error instanceof Error && error.message) {
+        mensagem = error.message;
+      }
+
+      setErro(mensagem);
+      if (Platform.OS !== "web") {
+        Alert.alert("Erro no login", mensagem);
+      }
+    } finally {
+      setCarregando(false);
+    }
+  }
 
   return (
     <ImageBackground
@@ -42,14 +104,26 @@ export default function Login() {
         Gestão Integrada de Campo e Agendamentos Técnicos CTI
       </Text>
       <View style={estilo.opcao}>
-        <Pressable style={estilo.opcaoColaborador}>
+        <Pressable
+          style={[
+            estilo.opcaoBotao,
+            tipoAcesso === "colaborador" && estilo.opcaoBotaoAtivo,
+          ]}
+          onPress={() => setTipoAcesso("colaborador")}
+        >
           <Image
             style={estilo.imagemColaborador}
             source={require("@/assets/imgs/iconeOpcaoColaborador.png")}
           />
           <Text style={estilo.textoColaborador}>Colaborador / ADM</Text>
         </Pressable>
-        <Pressable style={estilo.opcaoTecnico}>
+        <Pressable
+          style={[
+            estilo.opcaoBotao,
+            tipoAcesso === "tecnico" && estilo.opcaoBotaoAtivo,
+          ]}
+          onPress={() => setTipoAcesso("tecnico")}
+        >
           <Image
             style={estilo.imagemTecnico}
             source={require("@/assets/imgs/iconeOpcaoTecnico.png")}
@@ -59,21 +133,59 @@ export default function Login() {
       </View>
       <View style={estilo.login}>
         <View style={estilo.viewTextoInput}>
-          <Text style={estilo.textoInput}>Email do Colaborador</Text>
+          <Text style={estilo.textoInput}>
+            {tipoAcesso === "colaborador"
+              ? "Email do Colaborador"
+              : "Email do Técnico"}
+          </Text>
         </View>
-        <Image
-          style={estilo.imagemEmail}
-          source={require("@/assets/imgs/arroba.png")}
-        />
-        <TextInput style={estilo.Input} placeholder="Digite seu email..." value={email} onChangeText={setEmail}/>
+        <View style={estilo.inputContainer}>
+          <Image
+            style={estilo.imagemEmail}
+            source={require("@/assets/imgs/arroba.png")}
+          />
+          <TextInput
+            style={estilo.Input}
+            placeholder="Digite seu email..."
+            value={email}
+            onChangeText={(text) => {
+              setEmail(text);
+              if (erro) setErro(null);
+            }}
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="email"
+            textContentType="emailAddress"
+            editable={!carregando}
+          />
+        </View>
         <View style={estilo.viewTextoInput}>
           <Text style={estilo.textoInput}>Senha de Acesso</Text>
         </View>
-        <Image
-          style={estilo.imagemSenha}
-          source={require("@/assets/imgs/cadeado.png")}
-        />
-        <TextInput style={estilo.Input} placeholder="Digite sua senha..." value={senha} onChangeText={setSenha}/>
+        <View style={estilo.inputContainer}>
+          <Image
+            style={estilo.imagemSenha}
+            source={require("@/assets/imgs/cadeado.png")}
+          />
+          <TextInput
+            style={estilo.Input}
+            placeholder="Digite sua senha..."
+            value={senha}
+            onChangeText={(text) => {
+              setSenha(text);
+              if (erro) setErro(null);
+            }}
+            secureTextEntry
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="password"
+            textContentType="password"
+            editable={!carregando}
+            returnKeyType="done"
+            onSubmitEditing={acessar}
+          />
+        </View>
         <View style={estilo.viewEsqueceuSenha}>
           <Pressable
             style={estilo.botaoEsqueceuSenha}
@@ -82,19 +194,30 @@ export default function Login() {
             <Text style={estilo.textoEsqueceuSenha}>Esqueceu sua senha?</Text>
           </Pressable>
         </View>
-        <Pressable style={estilo.botaoEntrar} onPress={() => acessar}>
-          <Image
-            style={estilo.imagemEntrar}
-            source={require("@/assets/imgs/iconeBotaoEntrar.png")}
-          />
-          <Text style={estilo.textoEntrar}>Entrar no Sistema</Text>
+        {erro ? <Text style={estilo.textoErro}>{erro}</Text> : null}
+        <Pressable
+          style={[estilo.botaoEntrar, carregando && estilo.botaoEntrarDesabilitado]}
+          onPress={acessar}
+          disabled={carregando}
+        >
+          {carregando ? (
+            <ActivityIndicator color="#ffffff" size="small" />
+          ) : (
+            <>
+              <Image
+                style={estilo.imagemEntrar}
+                source={require("@/assets/imgs/iconeBotaoEntrar.png")}
+              />
+              <Text style={estilo.textoEntrar}>Entrar no Sistema</Text>
+            </>
+          )}
         </Pressable>
         <View style={estilo.separacao}>
           <View style={estilo.linha} />
           <Text style={estilo.textoSeparacao}>Ou acesse com</Text>
           <View style={estilo.linha} />
         </View>
-        <Pressable style={estilo.botaoGoogle}>
+        <Pressable style={estilo.botaoGoogle} disabled={carregando}>
           <Image
             style={estilo.imagemGoogle}
             source={require("@/assets/imgs/iconeGoogle.png")}
@@ -148,19 +271,24 @@ const estilo = StyleSheet.create({
     marginBottom: 28,
   },
 
-  opcaoColaborador: {
+  opcaoBotao: {
     width: 160,
     height: 29,
     borderRadius: 10,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "transparent",
+    flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
+    gap: 5,
+  },
+
+  opcaoBotaoAtivo: {
+    backgroundColor: "#FFFFFF",
   },
 
   imagemColaborador: {
     width: 17,
     height: 17,
-    marginLeft: 3,
   },
 
   textoColaborador: {
@@ -169,18 +297,9 @@ const estilo = StyleSheet.create({
     color: "#003F97",
   },
 
-  opcaoTecnico: {
-    width: 160,
-    height: 29,
-    backgroundColor: "transparent",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-
   imagemTecnico: {
     width: 17,
     height: 17,
-    marginLeft: 3,
   },
 
   textoTecnico: {
@@ -192,7 +311,7 @@ const estilo = StyleSheet.create({
   login: {
     backgroundColor: "#FFFFFF",
     width: 335,
-    height: 348,
+    minHeight: 348,
     justifyContent: "center",
     flexDirection: "column",
     borderRadius: 12,
@@ -213,8 +332,16 @@ const estilo = StyleSheet.create({
 
   textoInput: {
     fontSize: 11,
-    fontWeight: "semibold",
+    fontWeight: "600",
     color: "#003F97",
+  },
+
+  inputContainer: {
+    width: 306,
+    height: 29,
+    position: "relative",
+    justifyContent: "center",
+    marginBottom: 11,
   },
 
   Input: {
@@ -226,8 +353,8 @@ const estilo = StyleSheet.create({
     fontSize: 10,
     paddingBottom: 0,
     paddingTop: 0,
-    paddingLeft: 25,
-    marginBottom: 11,
+    paddingLeft: 28,
+    paddingRight: 8,
   },
 
   viewEsqueceuSenha: {
@@ -236,7 +363,7 @@ const estilo = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "flex-end",
     alignItems: "center",
-    marginBottom: 46,
+    marginBottom: 24,
   },
 
   botaoEsqueceuSenha: {
@@ -250,8 +377,17 @@ const estilo = StyleSheet.create({
 
   textoEsqueceuSenha: {
     fontSize: 10,
-    fontWeight: "semibold",
+    fontWeight: "600",
     color: "rgba(0, 63, 151, 1)",
+  },
+
+  textoErro: {
+    width: 306,
+    fontSize: 11,
+    color: "#DF2040",
+    fontWeight: "600",
+    textAlign: "center",
+    marginBottom: 10,
   },
 
   botaoEntrar: {
@@ -263,6 +399,10 @@ const estilo = StyleSheet.create({
     justifyContent: "center",
     flexDirection: "row",
     marginBottom: 14,
+  },
+
+  botaoEntrarDesabilitado: {
+    opacity: 0.7,
   },
 
   imagemEntrar: {
@@ -320,23 +460,23 @@ const estilo = StyleSheet.create({
   textoGoogle: {
     fontSize: 13,
     color: "#003F97",
-    fontWeight: "semibold",
+    fontWeight: "600",
   },
 
   imagemEmail: {
     width: 14,
     height: 14,
     position: "absolute",
-    top: 49,
-    left: 22,
+    left: 8,
+    zIndex: 1,
   },
 
   imagemSenha: {
     width: 10,
     height: 14,
     position: "absolute",
-    bottom: 224,
-    left: 23,
+    left: 9,
+    zIndex: 1,
   },
 });
 

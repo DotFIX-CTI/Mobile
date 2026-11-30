@@ -31,7 +31,13 @@ export default function EsqueciMinhaSenha() {
           style={estilos.imagemTextInput}
           source={require("@/assets/imgs/arroba.png")}
         />
-        <TextInput style={estilos.input} placeholder="Digite seu email..." />
+        <TextInput
+          style={estilos.input}
+          placeholder="Digite seu email..."
+          keyboardType="email-address"
+          autoCapitalize="none"
+          autoCorrect={false}
+        />
         <Pressable
           style={estilos.botaoEsqueceu}
           onPress={() => router.push("/codigorecuperarsenha")}
@@ -103,7 +109,7 @@ const estilos = StyleSheet.create({
 
   label: {
     color: "#003F97",
-    fontWeight: "semibold",
+    fontWeight: "600",
     fontSize: 11,
     marginBottom: 7,
   },
@@ -145,7 +151,7 @@ const estilos = StyleSheet.create({
 
   textoBotaoEsqueceu: {
     fontSize: 13,
-    fontWeight: "semibold",
+    fontWeight: "600",
     color: "#FFFFFF",
   },
 
