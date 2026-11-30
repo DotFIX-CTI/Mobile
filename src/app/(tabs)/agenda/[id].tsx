@@ -29,18 +29,24 @@ export default function OrdemDetalheScreen() {
       />
       <DescriptionCard descricao="Executar a infraestrutura de rede, o lançamento de cabos e as fusões ópticas para homologação de um link de alta performance (10 Gbps), garantindo a menor taxa de atenuação possível e a máxima estabilidade do sinal. para entrega do serviço." />
 
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Solicitar reagendamento"
-        onPress={() => router.push("../(tabs)/solicitarAgendamento/index")}
-        style={({ pressed }) => [
-          styles.button,
-          pressed && styles.buttonPressed,
-        ]}
-      >
-        <CalendarClock size={22} color={Brand.white} strokeWidth={2.2} />
-        <Text style={styles.buttonText}>Solicitar reagendamento</Text>
-      </Pressable>
+<Pressable
+  accessibilityRole="button"
+  accessibilityLabel="Solicitar reagendamento"
+   onPress={() => {
+     router.push({
+     pathname: "/(tabs)/solicitarAgendamento/[id]",
+     params: { id: "9482" },
+   });
+  }}
+
+  style={({ pressed }) => [
+    styles.button,
+    pressed && styles.buttonPressed,
+  ]}
+>
+  <CalendarClock size={22} color={Brand.white} strokeWidth={2.2} />
+  <Text style={styles.buttonText}>Solicitar reagendamento</Text>
+</Pressable>
     </ScrollView>
   );
 }
