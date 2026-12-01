@@ -1,7 +1,5 @@
-import { dados } from "@/@types/DadosLogin";
-import { api } from "@/service/api";
-import { auth } from "@/service/login";
-import axios from "axios";
+import { useSession } from "@/auth/session";
+import { getApiErrorMessage } from "@/service/api-error";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
@@ -19,6 +17,7 @@ import {
 
 export default function Login() {
   const router = useRouter();
+  const { entrar } = useSession();
 
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -45,41 +44,12 @@ export default function Login() {
     setCarregando(true);
 
     try {
-      const dado: dados = {
-        email: emailLimpo,
-        senha,
-      };
-      await auth(dado);
-      router.replace("/(tabs)/agenda");
+      await entrar({ email: emailLimpo, senha });
     } catch (error) {
-      let mensagem = "Não foi possível realizar o login. Tente novamente.";
-
-      if (axios.isAxiosError(error)) {
-        if (error.response) {
-          const status = error.response.status;
-          const data = error.response.data;
-          const apiMsg =
-            typeof data === "string"
-              ? data
-              : (data?.message ?? data?.mensagem ?? data?.title);
-
-          if (status === 400 || status === 401) {
-            mensagem = apiMsg || "Email ou senha inválidos.";
-          } else {
-            mensagem = apiMsg || `Erro no servidor (${status}).`;
-          }
-        } else if (error.code === "ECONNABORTED") {
-          mensagem = __DEV__
-            ? `Tempo de conexão esgotado ao acessar ${api.defaults.baseURL}.`
-            : "Tempo de conexão esgotado. Verifique se a API está ativa.";
-        } else {
-          mensagem = __DEV__
-            ? `Não foi possível conectar ao servidor (${api.defaults.baseURL}). Detalhe: ${error.message}`
-            : "Não foi possível conectar ao servidor. Verifique se a API está rodando e acessível.";
-        }
-      } else if (error instanceof Error && error.message) {
-        mensagem = error.message;
-      }
+      const mensagem = getApiErrorMessage(
+        error,
+        "Não foi possível realizar o login. Tente novamente.",
+      );
 
       setErro(mensagem);
       if (Platform.OS !== "web") {

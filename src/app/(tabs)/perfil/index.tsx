@@ -1,6 +1,5 @@
 import Cardusuario from "@/components/cardusuario";
-import { logout } from "@/service/login";
-import { useRouter } from "expo-router";
+import { useSession } from "@/auth/session";
 import {
   Image,
   ImageBackground,
@@ -20,7 +19,7 @@ const usuarios = [
 ];
 
 export default function Equipe() {
-  const router = useRouter();
+  const { sair } = useSession();
 
   return (
     <ImageBackground
@@ -54,9 +53,8 @@ export default function Equipe() {
 
       <Pressable
         style={estilos.botaoSair}
-        onPress={async () => {
-          await logout();
-          router.replace("/");
+        onPress={() => {
+          void sair();
         }}
       >
         <Image
