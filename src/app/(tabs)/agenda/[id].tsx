@@ -1,5 +1,5 @@
-import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import * as Location from "expo-location";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { CalendarSync, CircleCheck } from "lucide-react-native";
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -19,17 +19,24 @@ import DescriptionCard from "@/components/DescriptionCard";
 import Header from "@/components/Header";
 import OrderStatusBar from "@/components/OrderStatusBar";
 import ServiceCard from "@/components/ServiceCard";
-import { Brand } from "@/constants/theme";
-import { getApiErrorMessage } from "@/service/api-error";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Radius,
+  Spacing,
+} from "@/constants/theme";
 import { corDoStatus } from "@/service/agenda-status";
+import { getApiErrorMessage } from "@/service/api-error";
 import { formatarHora } from "@/service/dates";
-import { distanciaKm, formatarDistancia } from "@/service/geo";
 import {
   atualizarAgendamento,
   obterAgendamento,
 } from "@/service/endpoints/agendamentos";
 import { listarStatusAgendamento } from "@/service/endpoints/catalogos";
+import { distanciaKm, formatarDistancia } from "@/service/geo";
 import type { Agendamento } from "@/types/dominio";
+import React from "react";
 
 function montarEndereco(agendamento: Agendamento): string {
   const numero = agendamento.numero ? `, ${agendamento.numero}` : "";
@@ -38,7 +45,6 @@ function montarEndereco(agendamento: Agendamento): string {
     : "";
   return `${agendamento.logradouro}${numero}${complemento} - ${agendamento.bairro}, ${agendamento.cidade}/${agendamento.estado}`;
 }
-
 export default function OrdemDetalheScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
@@ -65,7 +71,10 @@ export default function OrdemDetalheScreen() {
       setAgendamento(dados);
     } catch (error) {
       setErro(
-        getApiErrorMessage(error, "Não foi possível carregar a ordem de serviço."),
+        getApiErrorMessage(
+          error,
+          "Não foi possível carregar a ordem de serviço.",
+        ),
       );
     } finally {
       setCarregando(false);
@@ -227,9 +236,7 @@ export default function OrdemDetalheScreen() {
             titulo={agendamento.nomeServico}
             horaInicio={formatarHora(agendamento.dataAgendamento)}
             prazo={agendamento.statusAgendamento?.nomeStatus ?? "Agendado"}
-            prazoColor={corDoStatus(
-              agendamento.statusAgendamento?.nomeStatus,
-            )}
+            prazoColor={corDoStatus(agendamento.statusAgendamento?.nomeStatus)}
           />
 
           <ClientCard
@@ -239,7 +246,9 @@ export default function OrdemDetalheScreen() {
           />
 
           <DescriptionCard
-            descricao={agendamento.descricao?.trim() || "Sem descrição informada."}
+            descricao={
+              agendamento.descricao?.trim() || "Sem descrição informada."
+            }
           />
 
           {agendamento.justificativaReagendamento ? (
@@ -285,59 +294,59 @@ const styles = StyleSheet.create({
     backgroundColor: Brand.background,
   },
   content: {
-    padding: 20,
-    gap: 16,
-    paddingBottom: 32,
+    padding: Spacing["4xl"],
+    gap: Spacing["3xl"],
+    paddingBottom: Spacing["6xl"],
   },
   estado: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    gap: 12,
-    padding: 24,
+    gap: Spacing.xl,
+    padding: Spacing["5xl"],
   },
   estadoTexto: {
     color: Brand.textoSecundario,
-    fontSize: 15,
+    fontSize: FontSize.lg,
     textAlign: "center",
   },
   erroTexto: {
     color: Brand.atrasados,
-    fontSize: 15,
-    fontWeight: "600",
+    fontSize: FontSize.lg,
+    fontWeight: FontWeight.semibold,
     textAlign: "center",
   },
   botaoTentar: {
-    paddingHorizontal: 20,
-    paddingVertical: 10,
-    borderRadius: 10,
+    paddingHorizontal: Spacing["4xl"],
+    paddingVertical: Spacing.lg,
+    borderRadius: Radius.md,
     backgroundColor: Brand.azulPrincipal,
   },
   botaoTentarTexto: {
     color: Brand.white,
-    fontSize: 14,
-    fontWeight: "700",
+    fontSize: FontSize.base,
+    fontWeight: FontWeight.bold,
   },
   justificativa: {
-    padding: 14,
-    gap: 6,
-    borderRadius: 14,
+    padding: Spacing["2xl"],
+    gap: Spacing.sm,
+    borderRadius: Radius.xl,
     borderWidth: 1,
     borderColor: Brand.borda,
-    backgroundColor: "#F6F4E4",
+    backgroundColor: Brand.amareloClaro,
   },
   justificativaTitulo: {
     color: Brand.pendentes,
-    fontSize: 14,
-    fontWeight: "800",
+    fontSize: FontSize.base,
+    fontWeight: FontWeight.extrabold,
   },
   justificativaTexto: {
     color: Brand.textoSecundario,
-    fontSize: 14,
+    fontSize: FontSize.base,
   },
   actions: {
     flexDirection: "row",
-    gap: 12,
-    marginTop: 8,
+    gap: Spacing.xl,
+    marginTop: Spacing.md,
   },
 });

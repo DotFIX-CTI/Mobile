@@ -11,13 +11,21 @@ import {
   View,
 } from "react-native";
 
-import Cardusuario from "@/components/cardusuario";
 import { useSession } from "@/auth/session";
-import { Brand } from "@/constants/theme";
-import { resolveAssetUrl } from "@/service/assets";
+import Cardusuario from "@/components/cardusuario";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Layout,
+  Radius,
+  Spacing,
+} from "@/constants/theme";
 import { getApiErrorMessage } from "@/service/api-error";
+import { resolveAssetUrl } from "@/service/assets";
 import { obterEquipe } from "@/service/endpoints/equipes";
 import type { Equipe, FuncionarioResumo } from "@/types/dominio";
+import React from "react";
 
 function iniciais(nome: string | null | undefined): string {
   if (!nome) return "ER";
@@ -87,7 +95,8 @@ export default function EquipeScreen() {
           ]
         : [];
 
-  const nomeEquipe = equipe?.nomeEquipe ?? usuario?.equipe?.nomeEquipe ?? "Minha equipe";
+  const nomeEquipe =
+    equipe?.nomeEquipe ?? usuario?.equipe?.nomeEquipe ?? "Minha equipe";
 
   return (
     <ImageBackground
@@ -176,54 +185,54 @@ const estilos = StyleSheet.create({
 
   scrollContent: {
     alignItems: "center",
-    paddingVertical: 24,
-    paddingHorizontal: 20,
-    gap: 4,
+    paddingVertical: Spacing["5xl"],
+    paddingHorizontal: Spacing["4xl"],
+    gap: Spacing.xs,
   },
 
   dadosEquipe: {
-    width: 335,
+    width: Layout.cardWidth,
     minHeight: 175,
-    paddingVertical: 18,
-    borderRadius: 10,
+    paddingVertical: Spacing["3xl"],
+    borderRadius: Radius.md,
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: Brand.white,
     borderWidth: 0.36,
-    borderColor: "rgba(13, 38, 63, 0.25)",
-    marginBottom: 21,
-    marginTop: 60
+    borderColor: Brand.bordaForte,
+    marginBottom: Spacing["4xl"],
+    marginTop: 60,
   },
 
   inicialEquipe: {
-    backgroundColor: "#003D9B",
+    backgroundColor: Brand.azulPrincipal,
     width: 72,
     height: 72,
-    borderRadius: 14,
+    borderRadius: Radius.xl,
     justifyContent: "center",
     alignItems: "center",
-    marginBottom: 7,
+    marginBottom: Spacing.sm,
   },
 
   textoInicialEquipe: {
-    fontWeight: "600",
-    fontSize: 29,
-    color: "#FFFFFF",
+    fontWeight: FontWeight.semibold,
+    fontSize: FontSize["7xl"],
+    color: Brand.white,
   },
 
   textoDaEquipe: {
-    fontSize: 17,
-    fontWeight: "600",
-    color: "rgba(13, 38, 63, 1)",
-    marginBottom: 7,
+    fontSize: FontSize["2xl"],
+    fontWeight: FontWeight.semibold,
+    color: Brand.azulEscuro,
+    marginBottom: Spacing.sm,
   },
 
   localizacao: {
     flexDirection: "row",
     alignItems: "center",
     maxWidth: 300,
-    gap: 4,
+    gap: Spacing.xs,
   },
 
   iconeLocalizacao: {
@@ -232,43 +241,43 @@ const estilos = StyleSheet.create({
   },
 
   textoLocalizacao: {
-    fontSize: 10,
-    color: "rgba(13, 38, 63, 1)",
+    fontSize: FontSize.xxs,
+    color: Brand.azulEscuro,
     opacity: 0.75,
     textAlign: "center",
   },
 
   statusEquipe: {
-    marginTop: 6,
-    paddingHorizontal: 10,
-    paddingVertical: 2,
-    borderRadius: 999,
+    marginTop: Spacing.sm,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.xxs,
+    borderRadius: Radius.pill,
     backgroundColor: Brand.azulClaro,
     color: Brand.azulPrincipal,
-    fontSize: 11,
-    fontWeight: "700",
+    fontSize: FontSize.xs,
+    fontWeight: FontWeight.bold,
   },
 
   carregando: {
-    marginVertical: 16,
+    marginVertical: Spacing["3xl"],
   },
 
   erroTexto: {
     maxWidth: 320,
-    marginBottom: 16,
+    marginBottom: Spacing["3xl"],
     color: Brand.atrasados,
-    fontSize: 14,
-    fontWeight: "600",
+    fontSize: FontSize.base,
+    fontWeight: FontWeight.semibold,
     textAlign: "center",
   },
 
   botaoSair: {
-    width: 306,
+    width: Layout.inputWidth,
     height: 39,
-    borderRadius: 7,
+    borderRadius: Radius.sm,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#DF2040",
+    backgroundColor: Brand.atrasados,
     flexDirection: "row",
     marginTop: 30,
   },
@@ -276,12 +285,12 @@ const estilos = StyleSheet.create({
   imagemBotaoSair: {
     height: 17,
     width: 17,
-    marginRight: 7,
+    marginRight: Spacing.sm,
   },
 
   textoBotaoSair: {
-    color: "#FFFFFF",
-    fontSize: 13,
-    fontWeight: "600",
+    color: Brand.white,
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.semibold,
   },
 });

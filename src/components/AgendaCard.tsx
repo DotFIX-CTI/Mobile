@@ -1,13 +1,21 @@
 import { ChevronRight, Clock, MapPin, Users } from "lucide-react-native";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { Brand } from "@/constants/theme";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Radius,
+  Shadows,
+  Spacing,
+} from "@/constants/theme";
 import {
   classificarAgendamento,
   corDaCategoria,
 } from "@/service/agenda-status";
 import { formatarDataHora } from "@/service/dates";
 import type { Agendamento } from "@/types/dominio";
+import React from "react";
 
 type AgendaCardProps = {
   agendamento: Agendamento;
@@ -28,7 +36,9 @@ export default function AgendaCard({ agendamento, onPress }: AgendaCardProps) {
     >
       <View style={styles.top}>
         <View style={styles.protocolo}>
-          <Text style={styles.protocoloTexto}>FIX-{agendamento.agendamentoID}</Text>
+          <Text style={styles.protocoloTexto}>
+            FIX-{agendamento.agendamentoID}
+          </Text>
         </View>
         <View style={[styles.badge, { backgroundColor: cor }]}>
           <Text style={styles.badgeTexto}>{status.toUpperCase()}</Text>
@@ -73,17 +83,13 @@ export default function AgendaCard({ agendamento, onPress }: AgendaCardProps) {
 
 const styles = StyleSheet.create({
   card: {
-    padding: 14,
-    gap: 6,
-    borderRadius: 16,
+    padding: Spacing["2xl"],
+    gap: Spacing.sm,
+    borderRadius: Radius["2xl"],
     borderWidth: 1,
     borderColor: Brand.borda,
     backgroundColor: Brand.white,
-    shadowColor: Brand.azulPrincipal,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
-    elevation: 3,
+    ...Shadows.card,
   },
   pressed: {
     opacity: 0.7,
@@ -92,60 +98,60 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 8,
+    gap: Spacing.md,
   },
   protocolo: {
-    paddingHorizontal: 10,
-    paddingVertical: 3,
-    borderRadius: 999,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.xs,
+    borderRadius: Radius.pill,
     backgroundColor: Brand.azulClaro,
   },
   protocoloTexto: {
     color: Brand.azulPrincipal,
-    fontSize: 12,
-    fontWeight: "800",
+    fontSize: FontSize.sm,
+    fontWeight: FontWeight.extrabold,
   },
   badge: {
-    paddingHorizontal: 10,
-    paddingVertical: 3,
-    borderRadius: 999,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.xs,
+    borderRadius: Radius.pill,
   },
   badgeTexto: {
     color: Brand.white,
-    fontSize: 10,
-    fontWeight: "800",
+    fontSize: FontSize.xxs,
+    fontWeight: FontWeight.extrabold,
   },
   titulo: {
     color: Brand.azulEscuro,
-    fontSize: 17,
-    fontWeight: "700",
+    fontSize: FontSize["2xl"],
+    fontWeight: FontWeight.bold,
   },
   cliente: {
     color: Brand.textoSecundario,
-    fontSize: 14,
-    fontWeight: "600",
+    fontSize: FontSize.base,
+    fontWeight: FontWeight.semibold,
   },
   infoRow: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    gap: Spacing.sm,
     flexShrink: 1,
   },
   infoTexto: {
     flexShrink: 1,
     color: Brand.textoSecundario,
-    fontSize: 13,
+    fontSize: FontSize.md,
   },
   footer: {
-    marginTop: 4,
+    marginTop: Spacing.xs,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 8,
+    gap: Spacing.md,
   },
   equipe: {
     color: Brand.textoSecundario,
-    fontSize: 12,
-    fontWeight: "600",
+    fontSize: FontSize.sm,
+    fontWeight: FontWeight.semibold,
   },
 });

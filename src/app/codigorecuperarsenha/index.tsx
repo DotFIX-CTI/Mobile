@@ -3,7 +3,6 @@ import React, { useMemo, useRef, useState } from "react";
 import {
   Alert,
   Image,
-  ImageBackground,
   Pressable,
   StyleSheet,
   Text,
@@ -11,7 +10,16 @@ import {
   View,
 } from "react-native";
 
-import { Brand } from "@/constants/theme";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Layout,
+  Radius,
+  Shadows,
+  Spacing,
+} from "@/constants/theme";
+import Main from "@/utils/main";
 
 type TextInputHandle = React.ComponentRef<typeof TextInput>;
 
@@ -92,10 +100,7 @@ export default function CodigoRecuperarSenha() {
   }
 
   return (
-    <ImageBackground
-      style={estilos.main}
-      source={require("@/assets/imgs/Fundo.png")}
-    >
+    <Main>
       <Image
         style={estilos.logo}
         source={require("@/assets/imgs/LogoIcone.png")}
@@ -163,14 +168,14 @@ export default function CodigoRecuperarSenha() {
           <Text style={estilos.textoBotaoReenviarCodigo}>Reenviar Código</Text>
         </Pressable>
       </View>
-    </ImageBackground>
+    </Main>
   );
 }
 
 const estilos = StyleSheet.create({
   main: {
     flex: 1,
-    padding: 29,
+    padding: Layout.authPadding,
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
@@ -179,79 +184,79 @@ const estilos = StyleSheet.create({
   logo: {
     width: 102,
     height: 43,
-    marginBottom: 36,
+    marginBottom: Spacing["7xl"],
   },
 
   titulo: {
-    fontSize: 23,
-    fontWeight: "bold",
-    color: "rgba(13, 38, 63, 1)",
+    fontSize: FontSize["5xl"],
+    fontWeight: FontWeight.bold,
+    color: Brand.azulEscuro,
     textAlign: "center",
-    marginBottom: 11,
+    marginBottom: Spacing.lg,
   },
 
   subtitulo: {
-    fontSize: 14,
-    color: "#0D263F",
+    fontSize: FontSize.base,
+    color: Brand.azulEscuro,
     opacity: 0.75,
     textAlign: "center",
     marginBottom: 64,
   },
 
   viewCodigo: {
-    boxShadow: "3px 3px 10px rgba(0, 63, 151, 0.1)",
-    width: 335,
+    width: Layout.cardWidth,
     minHeight: 151,
-    backgroundColor: "#FFFFFF",
-    borderRadius: 12,
+    backgroundColor: Brand.white,
+    borderRadius: Radius.lg,
     borderWidth: 0.3,
-    borderColor: "rgba(13, 38, 63, 0.25)",
-    padding: 13,
+    borderColor: Brand.bordaForte,
+    padding: Spacing.xl,
     justifyContent: "center",
-    marginBottom: 21,
+    marginBottom: Spacing["4xl"],
+    ...Shadows.soft,
   },
 
   label: {
-    color: "#003F97",
-    fontSize: 11,
-    fontWeight: "600",
-    marginBottom: 7,
+    color: Brand.azulPrincipal,
+    fontSize: FontSize.xs,
+    fontWeight: FontWeight.semibold,
+    marginBottom: Spacing.sm,
   },
 
   inputs: {
-    width: 306,
+    width: Layout.inputWidth,
     height: 39,
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: 14,
+    marginBottom: Spacing["2xl"],
   },
 
   input: {
     width: 39,
     height: 39,
-    borderRadius: 7,
+    borderRadius: Radius.sm,
     borderWidth: 0.7,
-    borderColor: "rgba(13, 38, 63, 0.15)",
+    borderColor: Brand.bordaSuave,
     paddingBottom: 0,
     paddingTop: 0,
     paddingHorizontal: 0,
-    fontSize: 16,
+    fontSize: FontSize.xl,
     color: Brand.azulEscuro,
   },
 
   textoErro: {
-    marginBottom: 10,
+    marginBottom: Spacing.lg,
     color: Brand.atrasados,
-    fontSize: 11,
-    fontWeight: "600",
+    fontSize: FontSize.xs,
+    fontWeight: FontWeight.semibold,
     textAlign: "center",
   },
 
   botaoValidar: {
-    width: 306,
+    width: Layout.inputWidth,
     height: 39,
-    borderRadius: 7,
-    backgroundColor: "rgba(0, 63, 151, 1)",
+    borderRadius: Radius.sm,
+    backgroundColor: Brand.azulPrincipal,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
@@ -260,16 +265,16 @@ const estilos = StyleSheet.create({
   imagemBotaoValidar: {
     width: 17,
     height: 17,
-    marginRight: 7,
+    marginRight: Spacing.sm,
   },
 
   textoBotaoValidar: {
-    fontSize: 13,
-    color: "#FFFFFF",
+    fontSize: FontSize.md,
+    color: Brand.white,
   },
 
   viewBotoes: {
-    width: 335,
+    width: Layout.cardWidth,
     height: 40,
     flexDirection: "row",
     justifyContent: "space-between",
@@ -278,11 +283,11 @@ const estilos = StyleSheet.create({
   botaoVoltarLogin: {
     width: 145,
     height: 39,
-    borderRadius: 7,
+    borderRadius: Radius.sm,
     borderWidth: 1.5,
-    borderColor: "#003F97",
+    borderColor: Brand.azulPrincipal,
     flexDirection: "row",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: Brand.white,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -290,21 +295,21 @@ const estilos = StyleSheet.create({
   imagemBotaoVoltarLogin: {
     width: 17,
     height: 17,
-    marginRight: 3,
+    marginRight: Spacing.xs,
   },
 
   textoBotaoVoltarLogin: {
-    fontSize: 11,
-    fontWeight: "bold",
-    color: "#003F97",
+    fontSize: FontSize.xs,
+    fontWeight: FontWeight.bold,
+    color: Brand.azulPrincipal,
   },
 
   botaoReenviarCodigo: {
     width: 145,
     height: 39,
     flexDirection: "row",
-    borderRadius: 7,
-    backgroundColor: "#003F97",
+    borderRadius: Radius.sm,
+    backgroundColor: Brand.azulPrincipal,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -312,12 +317,12 @@ const estilos = StyleSheet.create({
   imagemBotaoReenviarCodigo: {
     width: 17,
     height: 17,
-    marginRight: 3,
+    marginRight: Spacing.xs,
   },
 
   textoBotaoReenviarCodigo: {
-    color: "#FFFFFF",
-    fontWeight: "bold",
-    fontSize: 11,
+    color: Brand.white,
+    fontWeight: FontWeight.bold,
+    fontSize: FontSize.xs,
   },
 });

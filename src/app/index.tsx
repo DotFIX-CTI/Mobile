@@ -1,12 +1,21 @@
 import { useSession } from "@/auth/session";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Layout,
+  Radius,
+  Shadows,
+  Spacing,
+} from "@/constants/theme";
 import { getApiErrorMessage } from "@/service/api-error";
+import Main from "@/utils/main";
 import { useRouter } from "expo-router";
-import { useState } from "react";
+import React, { useState } from "react";
 import {
   ActivityIndicator,
   Alert,
   Image,
-  ImageBackground,
   Platform,
   Pressable,
   StyleSheet,
@@ -62,10 +71,7 @@ export default function Login() {
   }
 
   return (
-    <ImageBackground
-      style={estilo.main}
-      source={require("@/assets/imgs/Fundo.png")}
-    >
+    <Main background>
       <Image
         style={estilo.logo}
         source={require("@/assets/imgs/LogoIcone.png")}
@@ -167,12 +173,15 @@ export default function Login() {
         </View>
         {erro ? <Text style={estilo.textoErro}>{erro}</Text> : null}
         <Pressable
-          style={[estilo.botaoEntrar, carregando && estilo.botaoEntrarDesabilitado]}
+          style={[
+            estilo.botaoEntrar,
+            carregando && estilo.botaoEntrarDesabilitado,
+          ]}
           onPress={acessar}
           disabled={carregando}
         >
           {carregando ? (
-            <ActivityIndicator color="#ffffff" size="small" />
+            <ActivityIndicator color={Brand.white} size="small" />
           ) : (
             <>
               <Image
@@ -207,15 +216,15 @@ export default function Login() {
           <Text style={estilo.textoGoogle}>Google Workspace CTI</Text>
         </Pressable>
       </View>
-    </ImageBackground>
+    </Main>
   );
 }
 
 const estilo = StyleSheet.create({
   main: {
     flex: 1,
-    padding: 29,
-    backgroundColor: "#F8FAFB",
+    padding: Layout.authPadding,
+    backgroundColor: Brand.background,
     alignItems: "center",
     justifyContent: "center",
     flexDirection: "column",
@@ -224,48 +233,48 @@ const estilo = StyleSheet.create({
   logo: {
     width: 102,
     height: 43,
-    marginBottom: 36,
+    marginBottom: Spacing["7xl"],
   },
 
   titulo: {
-    fontSize: 23,
-    fontWeight: "bold",
-    color: "#0D263F",
-    marginBottom: 11,
+    fontSize: FontSize["5xl"],
+    fontWeight: FontWeight.bold,
+    color: Brand.azulEscuro,
+    marginBottom: Spacing.lg,
   },
 
   subtitulo: {
-    fontSize: 15,
-    color: "#0D263F",
+    fontSize: FontSize.lg,
+    color: Brand.azulEscuro,
     opacity: 0.75,
     textAlign: "center",
-    marginBottom: 20,
+    marginBottom: Spacing["4xl"],
   },
 
   opcao: {
-    width: 335,
+    width: Layout.cardWidth,
     height: 43,
-    backgroundColor: "#EBF2FF",
+    backgroundColor: Brand.fundoAzulado,
     flexDirection: "row",
-    borderRadius: 15,
+    borderRadius: Radius.xl,
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 28,
+    marginBottom: Spacing["6xl"],
   },
 
   opcaoBotao: {
     width: 160,
     height: 29,
-    borderRadius: 10,
-    backgroundColor: "transparent",
+    borderRadius: Radius.md,
+    backgroundColor: Brand.transparent,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 5,
+    gap: Spacing.xs,
   },
 
   opcaoBotaoAtivo: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: Brand.white,
   },
 
   imagemColaborador: {
@@ -274,9 +283,9 @@ const estilo = StyleSheet.create({
   },
 
   textoColaborador: {
-    fontSize: 11,
-    fontWeight: "bold",
-    color: "#003F97",
+    fontSize: FontSize.xs,
+    fontWeight: FontWeight.bold,
+    color: Brand.azulPrincipal,
   },
 
   imagemTecnico: {
@@ -285,102 +294,102 @@ const estilo = StyleSheet.create({
   },
 
   textoTecnico: {
-    fontSize: 11,
-    fontWeight: "bold",
-    color: "#003F97",
+    fontSize: FontSize.xs,
+    fontWeight: FontWeight.bold,
+    color: Brand.azulPrincipal,
   },
 
   login: {
-    backgroundColor: "#FFFFFF",
-    width: 335,
+    backgroundColor: Brand.white,
+    width: Layout.cardWidth,
     minHeight: 348,
     justifyContent: "center",
     flexDirection: "column",
-    borderRadius: 12,
-    borderColor: "rgba(13, 38, 63, 0.25)",
+    borderRadius: Radius.lg,
+    borderColor: Brand.bordaForte,
     borderWidth: 0.3,
-    paddingLeft: 14,
-    paddingRight: 14,
-    paddingTop: 22,
-    boxShadow: "3px 3px 10px rgba(0, 63, 151, 0.1)",
+    paddingLeft: Spacing["2xl"],
+    paddingRight: Spacing["2xl"],
+    paddingTop: Spacing["4xl"],
+    ...Shadows.soft,
   },
 
   viewTextoInput: {
     flexDirection: "row",
-    width: 306,
+    width: Layout.inputWidth,
     height: 14,
-    marginBottom: 7,
+    marginBottom: Spacing.sm,
   },
 
   textoInput: {
-    fontSize: 11,
-    fontWeight: "600",
-    color: "#003F97",
+    fontSize: FontSize.xs,
+    fontWeight: FontWeight.semibold,
+    color: Brand.azulPrincipal,
   },
 
   inputContainer: {
-    width: 306,
+    width: Layout.inputWidth,
     height: 29,
     position: "relative",
     justifyContent: "center",
-    marginBottom: 11,
+    marginBottom: Spacing.lg,
   },
 
   Input: {
-    width: 306,
+    width: Layout.inputWidth,
     height: 29,
     borderWidth: 2,
-    borderColor: "rgba(13, 38, 63, 0.15)",
-    borderRadius: 7,
-    fontSize: 10,
+    borderColor: Brand.bordaSuave,
+    borderRadius: Radius.sm,
+    fontSize: FontSize.xxs,
     paddingBottom: 0,
     paddingTop: 0,
     paddingLeft: 28,
-    paddingRight: 8,
+    paddingRight: Spacing.md,
   },
 
   viewEsqueceuSenha: {
-    width: 306,
+    width: Layout.inputWidth,
     height: 15,
     flexDirection: "row",
     justifyContent: "flex-end",
     alignItems: "center",
-    marginBottom: 24,
+    marginBottom: Spacing["5xl"],
   },
 
   botaoEsqueceuSenha: {
     width: 107,
     height: 15,
     borderBottomWidth: 1,
-    borderColor: "rgba(0, 63, 151, 1)",
+    borderColor: Brand.azulPrincipal,
     justifyContent: "center",
     alignItems: "center",
   },
 
   textoEsqueceuSenha: {
-    fontSize: 10,
-    fontWeight: "600",
-    color: "rgba(0, 63, 151, 1)",
+    fontSize: FontSize.xxs,
+    fontWeight: FontWeight.semibold,
+    color: Brand.azulPrincipal,
   },
 
   textoErro: {
-    width: 306,
-    fontSize: 11,
-    color: "#DF2040",
-    fontWeight: "600",
+    width: Layout.inputWidth,
+    fontSize: FontSize.xs,
+    color: Brand.atrasados,
+    fontWeight: FontWeight.semibold,
     textAlign: "center",
-    marginBottom: 10,
+    marginBottom: Spacing.lg,
   },
 
   botaoEntrar: {
-    backgroundColor: "rgba(0, 63, 151, 1)",
-    width: 306,
+    backgroundColor: Brand.azulPrincipal,
+    width: Layout.inputWidth,
     height: 39,
-    borderRadius: 7,
+    borderRadius: Radius.sm,
     alignItems: "center",
     justifyContent: "center",
     flexDirection: "row",
-    marginBottom: 14,
+    marginBottom: Spacing["2xl"],
   },
 
   botaoEntrarDesabilitado: {
@@ -390,66 +399,66 @@ const estilo = StyleSheet.create({
   imagemEntrar: {
     width: 17,
     height: 17,
-    marginRight: 8,
+    marginRight: Spacing.md,
   },
 
   textoEntrar: {
-    fontSize: 13,
-    color: "#ffffff",
+    fontSize: FontSize.md,
+    color: Brand.white,
   },
 
   separacao: {
-    width: 306,
+    width: Layout.inputWidth,
     height: 18,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 14,
+    marginBottom: Spacing["2xl"],
   },
 
   linha: {
     width: 102,
     height: 2,
-    backgroundColor: "rgba(13, 38, 63, 0.25)",
-    borderRadius: 5,
+    backgroundColor: Brand.bordaForte,
+    borderRadius: Radius.xs,
   },
 
   textoSeparacao: {
-    fontSize: 12,
-    color: "rgba(13, 38, 63, 0.25)",
-    marginLeft: 9,
-    marginRight: 9,
+    fontSize: FontSize.sm,
+    color: Brand.bordaForte,
+    marginLeft: Spacing.md,
+    marginRight: Spacing.md,
   },
 
   botaoGoogle: {
-    width: 306,
+    width: Layout.inputWidth,
     height: 39,
-    borderRadius: 7,
+    borderRadius: Radius.sm,
     borderWidth: 1,
-    borderColor: "rgba(13, 38, 63, 0.25)",
+    borderColor: Brand.bordaForte,
     alignItems: "center",
     justifyContent: "center",
     flexDirection: "row",
-    marginBottom: 21,
+    marginBottom: Spacing["4xl"],
   },
 
   imagemGoogle: {
     width: 17,
     height: 17,
-    marginRight: 8,
+    marginRight: Spacing.md,
   },
 
   textoGoogle: {
-    fontSize: 13,
-    color: "#003F97",
-    fontWeight: "600",
+    fontSize: FontSize.md,
+    color: Brand.azulPrincipal,
+    fontWeight: FontWeight.semibold,
   },
 
   imagemEmail: {
     width: 14,
     height: 14,
     position: "absolute",
-    left: 8,
+    left: Spacing.md,
     zIndex: 1,
   },
 
@@ -457,8 +466,7 @@ const estilo = StyleSheet.create({
     width: 10,
     height: 14,
     position: "absolute",
-    left: 9,
+    left: Spacing.md,
     zIndex: 1,
   },
 });
-

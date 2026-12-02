@@ -1,8 +1,8 @@
 import { Search } from "lucide-react-native";
-import { useState } from "react";
+import React, { useState } from "react";
 import { StyleSheet, TextInput, View } from "react-native";
 
-import { Brand } from "@/constants/theme";
+import { Brand, FontSize, Radius, Shadows, Spacing } from "@/constants/theme";
 
 type SearchBarProps = {
   value: string;
@@ -42,23 +42,19 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
+    gap: Spacing.md,
     height: 52,
-    paddingLeft: 16,
-    paddingRight: 4,
-    borderRadius: 26,
+    paddingLeft: Spacing["3xl"],
+    paddingRight: Spacing.xs,
+    borderRadius: Radius.pill,
     borderWidth: 1,
     borderColor: Brand.borda,
     backgroundColor: Brand.white,
-    shadowColor: Brand.azulPrincipal,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
-    elevation: 3,
+    ...Shadows.card,
   },
   input: {
     flex: 1,
-    fontSize: 16,
+    fontSize: FontSize.xl,
     color: Brand.azulEscuro,
     ...({ outlineStyle: "none" } as object),
   },

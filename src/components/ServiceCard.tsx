@@ -1,7 +1,15 @@
 import { Clock } from "lucide-react-native";
+import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
-import { Brand } from "@/constants/theme";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Radius,
+  Shadows,
+  Spacing,
+} from "@/constants/theme";
 
 type ServiceCardProps = {
   categoria: string;
@@ -44,65 +52,61 @@ export default function ServiceCard({
 
 const styles = StyleSheet.create({
   card: {
-    padding: 14,
-    gap: 5,
-    borderRadius: 16,
+    padding: Spacing["2xl"],
+    gap: Spacing.xs,
+    borderRadius: Radius["2xl"],
     borderWidth: 1,
     borderColor: Brand.borda,
     backgroundColor: Brand.white,
-    shadowColor: Brand.azulPrincipal,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
-    elevation: 3,
+    ...Shadows.card,
   },
   top: {
     flexDirection: "row",
     alignItems: "flex-start",
     justifyContent: "space-between",
-    gap: 8,
+    gap: Spacing.md,
   },
   titles: {
     flex: 1,
   },
   categoria: {
     color: Brand.textoSecundario,
-    fontSize: 11,
-    fontWeight: "600",
+    fontSize: FontSize.xs,
+    fontWeight: FontWeight.semibold,
     letterSpacing: 0.5,
   },
   titulo: {
-    fontSize: 18,
-    fontWeight: "700",
+    fontSize: FontSize["3xl"],
+    fontWeight: FontWeight.bold,
   },
   badge: {
-    paddingHorizontal: 14,
-    paddingVertical: 4,
-    borderRadius: 999,
+    paddingHorizontal: Spacing["2xl"],
+    paddingVertical: Spacing.xs,
+    borderRadius: Radius.pill,
   },
   badgeText: {
     color: Brand.white,
-    fontSize: 13,
-    fontWeight: "800",
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.extrabold,
   },
   timeBox: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
-    marginTop: 10,
-    padding: 10,
-    borderRadius: 12,
+    gap: Spacing.lg,
+    marginTop: Spacing.lg,
+    padding: Spacing.lg,
+    borderRadius: Radius.lg,
     borderWidth: 2,
     borderColor: Brand.azulClaro,
   },
   timeLabel: {
     color: Brand.azulEscuro,
-    fontSize: 15,
-    fontWeight: "600",
+    fontSize: FontSize.lg,
+    fontWeight: FontWeight.semibold,
   },
   time: {
     color: Brand.azulPrincipal,
-    fontSize: 25,
-    fontWeight: "600",
+    fontSize: FontSize["6xl"],
+    fontWeight: FontWeight.semibold,
   },
 });

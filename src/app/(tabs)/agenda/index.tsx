@@ -1,5 +1,25 @@
+import { useSession } from "@/auth/session";
+import AgendaCard from "@/components/AgendaCard";
+import CategoryFilter, { type Categoria } from "@/components/CategoryFilter";
+import OrderCounter from "@/components/OrderCounter";
+import SearchBar from "@/components/SearchBar";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Radius,
+  Spacing,
+} from "@/constants/theme";
+import { classificarAgendamento } from "@/service/agenda-status";
+import { getApiErrorMessage } from "@/service/api-error";
+import {
+  listarAgendamentos,
+  listarAgendamentosPorEquipe,
+  listarAgendamentosPorFuncionario,
+} from "@/service/endpoints/agendamentos";
+import type { Agendamento, Funcionario } from "@/types/dominio";
 import { useFocusEffect, useRouter } from "expo-router";
-import { useCallback, useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
@@ -10,22 +30,9 @@ import {
   View,
 } from "react-native";
 
-import AgendaCard from "@/components/AgendaCard";
-import CategoryFilter, { type Categoria } from "@/components/CategoryFilter";
-import OrderCounter from "@/components/OrderCounter";
-import SearchBar from "@/components/SearchBar";
-import { Brand } from "@/constants/theme";
-import { useSession } from "@/auth/session";
-import { getApiErrorMessage } from "@/service/api-error";
-import { classificarAgendamento } from "@/service/agenda-status";
-import {
-  listarAgendamentos,
-  listarAgendamentosPorEquipe,
-  listarAgendamentosPorFuncionario,
-} from "@/service/endpoints/agendamentos";
-import type { Agendamento, Funcionario } from "@/types/dominio";
-
-async function buscarAgendamentos(usuario: Funcionario): Promise<Agendamento[]> {
+async function buscarAgendamentos(
+  usuario: Funcionario,
+): Promise<Agendamento[]> {
   if (usuario.equipeID != null) {
     return listarAgendamentosPorEquipe(usuario.equipeID);
   }
@@ -183,41 +190,41 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Brand.background,
-    paddingHorizontal: 20,
-    paddingTop: 16,
-    gap: 16,
+    paddingHorizontal: Spacing["4xl"],
+    paddingTop: Spacing["3xl"],
+    gap: Spacing["3xl"],
   },
   lista: {
-    gap: 12,
-    paddingBottom: 24,
+    gap: Spacing.xl,
+    paddingBottom: Spacing["5xl"],
   },
   estado: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    gap: 12,
-    paddingVertical: 24,
+    gap: Spacing.xl,
+    paddingVertical: Spacing["5xl"],
   },
   estadoTexto: {
     color: Brand.textoSecundario,
-    fontSize: 15,
+    fontSize: FontSize.lg,
     textAlign: "center",
   },
   erroTexto: {
     color: Brand.atrasados,
-    fontSize: 15,
-    fontWeight: "600",
+    fontSize: FontSize.lg,
+    fontWeight: FontWeight.semibold,
     textAlign: "center",
   },
   botaoTentar: {
-    paddingHorizontal: 20,
-    paddingVertical: 10,
-    borderRadius: 10,
+    paddingHorizontal: Spacing["4xl"],
+    paddingVertical: Spacing.lg,
+    borderRadius: Radius.md,
     backgroundColor: Brand.azulPrincipal,
   },
   botaoTentarTexto: {
     color: Brand.white,
-    fontSize: 14,
-    fontWeight: "700",
+    fontSize: FontSize.base,
+    fontWeight: FontWeight.bold,
   },
 });

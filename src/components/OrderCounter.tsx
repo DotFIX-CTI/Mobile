@@ -1,6 +1,13 @@
+import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
-import { Brand } from "@/constants/theme";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Radius,
+  Spacing,
+} from "@/constants/theme";
 
 type OrderCounterProps = {
   count: number;
@@ -21,28 +28,28 @@ export default function OrderCounter({ count }: OrderCounterProps) {
 
 const styles = StyleSheet.create({
   container: {
-    paddingLeft: 5,
+    paddingLeft: Spacing.xs,
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
+    gap: Spacing.md,
   },
   badge: {
     minWidth: 30,
     height: 30,
-    paddingHorizontal: 8,
-    borderRadius: 15,
+    paddingHorizontal: Spacing.md,
+    borderRadius: Radius.pill,
     backgroundColor: Brand.azulPrincipal,
     alignItems: "center",
     justifyContent: "center",
   },
   badgeText: {
     color: Brand.white,
-    fontSize: 19,
-    fontWeight: "600",
+    fontSize: FontSize["4xl"],
+    fontWeight: FontWeight.semibold,
   },
   label: {
     color: Brand.azulEscuro,
-    fontSize: 18,
-    fontWeight: "600",
+    fontSize: FontSize["3xl"],
+    fontWeight: FontWeight.semibold,
   },
 });

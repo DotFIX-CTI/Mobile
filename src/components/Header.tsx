@@ -1,10 +1,17 @@
 import { useRouter } from "expo-router";
 import { Bell, SquareArrowLeft } from "lucide-react-native";
+import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useSession } from "@/auth/session";
-import { Brand } from "@/constants/theme";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Radius,
+  Spacing,
+} from "@/constants/theme";
 
 type HeaderProps = {
   variant?: "home" | "back";
@@ -93,44 +100,44 @@ const styles = StyleSheet.create({
   },
   content: {
     height: 56,
-    paddingHorizontal: 16,
+    paddingHorizontal: Spacing["3xl"],
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
   },
   logo: {
     color: Brand.white,
-    fontSize: 34,
-    fontWeight: "900",
+    fontSize: FontSize["8xl"],
+    fontWeight: FontWeight.black,
     letterSpacing: -1,
   },
   backButton: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
+    gap: Spacing.md,
   },
   backText: {
     color: Brand.white,
-    fontSize: 20,
-    fontWeight: "700",
+    fontSize: FontSize["4xl"],
+    fontWeight: FontWeight.bold,
   },
   actions: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 14,
+    gap: Spacing["2xl"],
   },
   avatar: {
     width: 40,
     height: 40,
     borderWidth: 2,
     borderColor: Brand.white,
-    borderRadius: 8,
+    borderRadius: Radius.md,
     alignItems: "center",
     justifyContent: "center",
   },
   avatarText: {
     color: Brand.white,
-    fontSize: 16,
-    fontWeight: "700",
+    fontSize: FontSize.xl,
+    fontWeight: FontWeight.bold,
   },
 });

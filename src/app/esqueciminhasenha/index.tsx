@@ -3,7 +3,6 @@ import { useState } from "react";
 import {
   ActivityIndicator,
   Image,
-  ImageBackground,
   Pressable,
   StyleSheet,
   Text,
@@ -11,9 +10,19 @@ import {
   View,
 } from "react-native";
 
-import { Brand } from "@/constants/theme";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Layout,
+  Radius,
+  Shadows,
+  Spacing,
+} from "@/constants/theme";
 import { getApiErrorMessage } from "@/service/api-error";
 import { listarFuncionarios } from "@/service/endpoints/funcionarios";
+import Main from "@/utils/main";
+import React from "react";
 
 export default function EsqueciMinhaSenha() {
   const router = useRouter();
@@ -66,10 +75,7 @@ export default function EsqueciMinhaSenha() {
   }
 
   return (
-    <ImageBackground
-      style={estilos.main}
-      source={require("@/assets/imgs/Fundo.png")}
-    >
+    <Main background>
       <Image
         style={estilos.logo}
         source={require("@/assets/imgs/LogoIcone.png")}
@@ -130,7 +136,7 @@ export default function EsqueciMinhaSenha() {
           <Text style={estilos.textoBotaoVoltar}>Voltar ao Login</Text>
         </Pressable>
       </View>
-    </ImageBackground>
+    </Main>
   );
 }
 
@@ -139,49 +145,49 @@ const estilos = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    padding: 29,
+    padding: Layout.authPadding,
     flexDirection: "column",
   },
 
   logo: {
     width: 102,
     height: 43,
-    marginBottom: 36,
+    marginBottom: Spacing["7xl"],
   },
 
   titulo: {
-    fontSize: 23,
-    fontWeight: "bold",
-    color: "rgba(13, 38, 63, 1)",
-    marginBottom: 11,
+    fontSize: FontSize["5xl"],
+    fontWeight: FontWeight.bold,
+    color: Brand.azulEscuro,
+    marginBottom: Spacing.lg,
   },
 
   subtitulo: {
-    fontSize: 15,
+    fontSize: FontSize.lg,
     textAlign: "center",
-    color: "#0D263F",
+    color: Brand.azulEscuro,
     opacity: 0.75,
     marginBottom: 92,
   },
 
   viewDeRecuperar: {
-    backgroundColor: "#FFFFFF",
-    width: 335,
+    backgroundColor: Brand.white,
+    width: Layout.cardWidth,
     minHeight: 141,
-    padding: 14,
-    boxShadow: "3px 3px 10px rgba(0, 63, 151, 0.1)",
+    padding: Spacing["2xl"],
     borderWidth: 0.3,
-    borderColor: "rgba(13, 38, 63, 0.25)",
+    borderColor: Brand.bordaForte,
     flexDirection: "column",
-    borderRadius: 12,
-    marginBottom: 21,
+    borderRadius: Radius.lg,
+    marginBottom: Spacing["4xl"],
+    ...Shadows.soft,
   },
 
   label: {
-    color: "#003F97",
-    fontWeight: "600",
-    fontSize: 11,
-    marginBottom: 7,
+    color: Brand.azulPrincipal,
+    fontWeight: FontWeight.semibold,
+    fontSize: FontSize.xs,
+    marginBottom: Spacing.sm,
   },
 
   imagemTextInput: {
@@ -191,24 +197,24 @@ const estilos = StyleSheet.create({
   },
 
   input: {
-    borderColor: "rgba(13, 38, 63, 0.15)",
+    borderColor: Brand.bordaSuave,
     borderWidth: 0.7,
-    borderRadius: 7,
+    borderRadius: Radius.sm,
     paddingBottom: 0,
     paddingTop: 0,
     paddingLeft: 25,
-    fontSize: 10,
-    width: 306,
+    fontSize: FontSize.xxs,
+    width: Layout.inputWidth,
     height: 29,
-    marginBottom: 12,
+    marginBottom: Spacing.xl,
   },
 
   textoErro: {
-    width: 306,
-    marginBottom: 8,
+    width: Layout.inputWidth,
+    marginBottom: Spacing.md,
     color: Brand.atrasados,
-    fontSize: 11,
-    fontWeight: "600",
+    fontSize: FontSize.xs,
+    fontWeight: FontWeight.semibold,
     textAlign: "center",
   },
 
@@ -217,10 +223,10 @@ const estilos = StyleSheet.create({
   },
 
   botaoEsqueceu: {
-    width: 306,
+    width: Layout.inputWidth,
     height: 39,
-    backgroundColor: "rgba(0, 63, 151, 1)",
-    borderRadius: 7,
+    backgroundColor: Brand.azulPrincipal,
+    borderRadius: Radius.sm,
     justifyContent: "center",
     alignItems: "center",
     flexDirection: "row",
@@ -229,17 +235,17 @@ const estilos = StyleSheet.create({
   imagemBotaoEsqueceu: {
     width: 17,
     height: 17,
-    marginRight: 7,
+    marginRight: Spacing.sm,
   },
 
   textoBotaoEsqueceu: {
-    fontSize: 13,
-    fontWeight: "600",
-    color: "#FFFFFF",
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.semibold,
+    color: Brand.white,
   },
 
   viewBotaoVoltar: {
-    width: 335,
+    width: Layout.cardWidth,
     height: 40,
     flexDirection: "row",
     justifyContent: "flex-start",
@@ -249,9 +255,9 @@ const estilos = StyleSheet.create({
     width: 145,
     height: 39,
     borderWidth: 1.4,
-    borderColor: "#003F97",
-    borderRadius: 7,
-    backgroundColor: "#FFFFFF",
+    borderColor: Brand.azulPrincipal,
+    borderRadius: Radius.sm,
+    backgroundColor: Brand.white,
     alignItems: "center",
     justifyContent: "center",
     flexDirection: "row",
@@ -260,12 +266,12 @@ const estilos = StyleSheet.create({
   imagemBotaoVoltar: {
     width: 17,
     height: 17,
-    marginRight: 3,
+    marginRight: Spacing.xs,
   },
 
   textoBotaoVoltar: {
-    fontSize: 11,
-    fontWeight: "bold",
-    color: "#003F97",
+    fontSize: FontSize.xs,
+    fontWeight: FontWeight.bold,
+    color: Brand.azulPrincipal,
   },
 });

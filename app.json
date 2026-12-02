@@ -53,7 +53,8 @@
         {
           "locationWhenInUsePermission": "Permita que o DotFix use sua localização para exibir as ordens de serviço no mapa."
         }
-      ]
+      ],
+      "expo-image"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -12,7 +12,13 @@ import {
 } from "react-native";
 
 import Header from "@/components/Header";
-import { Brand } from "@/constants/theme";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Radius,
+  Spacing,
+} from "@/constants/theme";
 import { getApiErrorMessage } from "@/service/api-error";
 import { formatarDataHora } from "@/service/dates";
 import {
@@ -109,7 +115,9 @@ export default function ReagendarScreen() {
           contentContainerStyle={styles.content}
           showsVerticalScrollIndicator={false}
         >
-          <Text style={styles.titulo}>Reagendar OS #FIX-{agendamento.agendamentoID}</Text>
+          <Text style={styles.titulo}>
+            Reagendar OS #FIX-{agendamento.agendamentoID}
+          </Text>
 
           <View style={styles.card}>
             <Text style={styles.cardTitulo}>{agendamento.nomeServico}</Text>
@@ -172,79 +180,79 @@ const styles = StyleSheet.create({
     backgroundColor: Brand.background,
   },
   content: {
-    padding: 20,
-    gap: 12,
-    paddingBottom: 32,
+    padding: Spacing["4xl"],
+    gap: Spacing.xl,
+    paddingBottom: Spacing["6xl"],
   },
   estado: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    gap: 12,
-    padding: 24,
+    gap: Spacing.xl,
+    padding: Spacing["5xl"],
   },
   estadoTexto: {
     color: Brand.textoSecundario,
-    fontSize: 15,
+    fontSize: FontSize.lg,
   },
   titulo: {
     color: Brand.azulEscuro,
-    fontSize: 20,
-    fontWeight: "800",
+    fontSize: FontSize["4xl"],
+    fontWeight: FontWeight.extrabold,
   },
   card: {
-    padding: 16,
-    gap: 4,
-    borderRadius: 16,
+    padding: Spacing["3xl"],
+    gap: Spacing.xs,
+    borderRadius: Radius["2xl"],
     borderWidth: 1,
     borderColor: Brand.borda,
     backgroundColor: Brand.white,
   },
   cardTitulo: {
     color: Brand.azulEscuro,
-    fontSize: 17,
-    fontWeight: "700",
+    fontSize: FontSize["2xl"],
+    fontWeight: FontWeight.bold,
   },
   cardTexto: {
     color: Brand.textoSecundario,
-    fontSize: 14,
+    fontSize: FontSize.base,
   },
   label: {
-    marginTop: 8,
+    marginTop: Spacing.md,
     color: Brand.azulPrincipal,
-    fontSize: 14,
-    fontWeight: "700",
+    fontSize: FontSize.base,
+    fontWeight: FontWeight.bold,
   },
   input: {
     minHeight: 120,
-    padding: 12,
-    borderRadius: 12,
+    padding: Spacing.xl,
+    borderRadius: Radius.lg,
     borderWidth: 1,
     borderColor: Brand.borda,
     backgroundColor: Brand.white,
     color: Brand.azulEscuro,
-    fontSize: 15,
+    fontSize: FontSize.lg,
   },
   erroTexto: {
     color: Brand.atrasados,
-    fontSize: 14,
-    fontWeight: "600",
+    fontSize: FontSize.base,
+    fontWeight: FontWeight.semibold,
     textAlign: "center",
   },
   botao: {
     height: 52,
-    borderRadius: 14,
+    borderRadius: Radius.xl,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: Brand.azulPrincipal,
-    marginTop: 4,
+    marginTop: Spacing.xs,
   },
   botaoDesabilitado: {
     opacity: 0.6,
   },
   botaoTexto: {
     color: Brand.white,
-    fontSize: 16,
-    fontWeight: "700",
+    fontSize: FontSize.xl,
+    fontWeight: FontWeight.bold,
   },
 });

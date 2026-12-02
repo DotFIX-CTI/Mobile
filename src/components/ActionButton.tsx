@@ -1,7 +1,14 @@
 import type { LucideIcon } from "lucide-react-native";
 import { ActivityIndicator, Pressable, StyleSheet, Text } from "react-native";
 
-import { Brand } from "@/constants/theme";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Radius,
+  Spacing,
+} from "@/constants/theme";
+import React from "react";
 
 type ActionButtonProps = {
   label: string;
@@ -19,7 +26,7 @@ const VARIANTS = {
     color: Brand.white,
   },
   warning: {
-    background: "#F6F4E4",
+    background: Brand.amareloClaro,
     border: Brand.pendentes,
     color: Brand.pendentes,
   },
@@ -67,14 +74,14 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 8,
+    gap: Spacing.md,
     minHeight: 52,
-    borderRadius: 14,
+    borderRadius: Radius.xl,
     borderWidth: 2,
   },
   label: {
-    fontSize: 16,
-    fontWeight: "700",
+    fontSize: FontSize.xl,
+    fontWeight: FontWeight.bold,
   },
   pressed: {
     opacity: 0.6,

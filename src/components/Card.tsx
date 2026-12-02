@@ -1,6 +1,7 @@
 import { StyleSheet, View, type ViewProps } from "react-native";
 
-import { Brand } from "@/constants/theme";
+import { Brand, Radius, Shadows, Spacing } from "@/constants/theme";
+import React from "react";
 
 export default function Card({ style, ...props }: ViewProps) {
   return <View style={[styles.card, style]} {...props} />;
@@ -8,16 +9,12 @@ export default function Card({ style, ...props }: ViewProps) {
 
 const styles = StyleSheet.create({
   card: {
-    padding: 16,
-    gap: 10,
-    borderRadius: 16,
+    padding: Spacing["3xl"],
+    gap: Spacing.lg,
+    borderRadius: Radius["2xl"],
     borderWidth: 1,
     borderColor: Brand.borda,
     backgroundColor: Brand.white,
-    shadowColor: Brand.azulPrincipal,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
-    elevation: 3,
+    ...Shadows.card,
   },
 });

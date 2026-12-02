@@ -1,7 +1,14 @@
+import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 import Card from "@/components/Card";
-import { Brand } from "@/constants/theme";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Radius,
+  Spacing,
+} from "@/constants/theme";
 
 type DescriptionCardProps = {
   descricao: string;
@@ -24,21 +31,21 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    gap: Spacing.sm,
   },
   descricao: {
     color: Brand.textoSecundario,
-    borderRadius: 8,
-    fontSize: 15,
-    fontWeight: "600",
+    borderRadius: Radius.md,
+    fontSize: FontSize.lg,
+    fontWeight: FontWeight.semibold,
     borderWidth: 1,
     borderColor: Brand.borda,
     backgroundColor: Brand.corDeFundo,
-    padding: 5,
+    padding: Spacing.xs,
   },
   title: {
     color: Brand.azulEscuro,
-    fontSize: 20,
-    fontWeight: "600",
+    fontSize: FontSize["4xl"],
+    fontWeight: FontWeight.semibold,
   },
 });

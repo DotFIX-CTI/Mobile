@@ -1,7 +1,14 @@
 import { Info } from "lucide-react-native";
+import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
-import { Brand } from "@/constants/theme";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Radius,
+  Spacing,
+} from "@/constants/theme";
 
 type OrderStatusBarProps = {
   protocolo: string;
@@ -31,31 +38,31 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    padding: 6,
-    borderRadius: 999,
+    padding: Spacing.sm,
+    borderRadius: Radius.pill,
     backgroundColor: Brand.azulPrincipal,
   },
   left: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
-    paddingLeft: 4,
+    gap: Spacing.md,
+    paddingLeft: Spacing.xs,
   },
   protocolo: {
     color: Brand.white,
-    fontSize: 16,
-    fontWeight: "700",
+    fontSize: FontSize.xl,
+    fontWeight: FontWeight.bold,
   },
   statusPill: {
     borderWidth: 2,
     borderColor: Brand.white,
-    borderRadius: 999,
-    paddingHorizontal: 16,
-    paddingVertical: 4,
+    borderRadius: Radius.pill,
+    paddingHorizontal: Spacing["3xl"],
+    paddingVertical: Spacing.xs,
   },
   statusText: {
     color: Brand.white,
-    fontSize: 13,
-    fontWeight: "800",
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.extrabold,
   },
 });

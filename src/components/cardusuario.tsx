@@ -1,5 +1,8 @@
 import { useRouter } from "expo-router";
+import React from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+
+import { Brand, FontSize, Layout, Radius, Spacing } from "@/constants/theme";
 
 interface CardUsuarioProps {
   nome: string;
@@ -18,9 +21,7 @@ export default function Cardusuario({
   onEdit,
 }: CardUsuarioProps) {
   const router = useRouter();
-  const source = foto
-    ? { uri: foto }
-    : require("@/assets/imgs/Foto.png");
+  const source = foto ? { uri: foto } : require("@/assets/imgs/Foto.png");
 
   const editar = onEdit ?? (() => router.push("/editarperfil"));
 
@@ -56,41 +57,41 @@ export default function Cardusuario({
 
 const estilos = StyleSheet.create({
   card: {
-    width: 335,
+    width: Layout.cardWidth,
     height: 116,
-    borderRadius: 10,
-    borderColor: "rgba(13, 38, 63, 0.25)",
+    borderRadius: Radius.md,
+    borderColor: Brand.bordaForte,
     borderWidth: 0.3,
-    paddingBottom: 14,
-    paddingLeft: 14,
+    paddingBottom: Spacing["2xl"],
+    paddingLeft: Spacing["2xl"],
     flexDirection: "row",
-    marginBottom: 21,
+    marginBottom: Spacing["4xl"],
   },
 
   imagemFuncionario: {
     width: 87,
-    borderRadius: 7,
+    borderRadius: Radius.sm,
     height: 87,
-    marginTop: 14,
-    marginRight: 10,
-    backgroundColor: "#E6EBF5",
+    marginTop: Spacing["2xl"],
+    marginRight: Spacing.lg,
+    backgroundColor: Brand.azulClaro,
   },
 
   informacaoFuncionario: {
     flexDirection: "column",
-    marginTop: 14,
+    marginTop: Spacing["2xl"],
     flex: 1,
-    marginRight: 8,
+    marginRight: Spacing.md,
   },
 
   nomeFuncionario: {
-    fontSize: 14,
-    color: "rgba(13, 38, 63, 1)",
+    fontSize: FontSize.base,
+    color: Brand.azulEscuro,
   },
 
   emailFuncionario: {
-    fontSize: 14,
-    color: "rgba(13, 38, 63, 1)",
+    fontSize: FontSize.base,
+    color: Brand.azulEscuro,
     opacity: 0.75,
   },
 
@@ -98,8 +99,8 @@ const estilos = StyleSheet.create({
     width: 38,
     height: 36,
     borderBottomLeftRadius: 21,
-    borderTopRightRadius: 10,
-    backgroundColor: "#003D9B",
+    borderTopRightRadius: Radius.md,
+    backgroundColor: Brand.azulPrincipal,
     justifyContent: "center",
     alignItems: "center",
   },

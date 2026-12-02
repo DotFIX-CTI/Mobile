@@ -1,6 +1,6 @@
 import { Picker } from "@react-native-picker/picker";
-import { useRouter } from "expo-router";
 import * as ImagePicker from "expo-image-picker";
+import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -18,17 +18,21 @@ import {
 import { useSession } from "@/auth/session";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { Brand } from "@/constants/theme";
-import { resolveAssetUrl } from "@/service/assets";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Layout,
+  Radius,
+  Spacing,
+} from "@/constants/theme";
 import { getApiErrorMessage } from "@/service/api-error";
+import { resolveAssetUrl } from "@/service/assets";
+import { listarTiposFuncionario } from "@/service/endpoints/catalogos";
 import { obterEquipe } from "@/service/endpoints/equipes";
 import { atualizarFuncionario } from "@/service/endpoints/funcionarios";
-import { listarTiposFuncionario } from "@/service/endpoints/catalogos";
-import type {
-  ApiImagem,
-  Equipe,
-  TipoFuncionario,
-} from "@/types/dominio";
+import type { ApiImagem, Equipe, TipoFuncionario } from "@/types/dominio";
+import React from "react";
 
 const FOOTER_STATE_EQUIPE = {
   index: 1,
@@ -64,7 +68,9 @@ export default function EditarPerfil() {
       try {
         const [listaTipos, dadosEquipe] = await Promise.all([
           listarTiposFuncionario(),
-          usuario?.equipeID ? obterEquipe(usuario.equipeID) : Promise.resolve(null),
+          usuario?.equipeID
+            ? obterEquipe(usuario.equipeID)
+            : Promise.resolve(null),
         ]);
 
         if (!ativo) return;
@@ -141,15 +147,16 @@ export default function EditarPerfil() {
         nome: nomeLimpo,
         email: emailLimpo,
         equipeID: usuario.equipeID,
-        tipoFuncionarioID: tipoFuncionarioID
-          ? Number(tipoFuncionarioID)
-          : null,
+        tipoFuncionarioID: tipoFuncionarioID ? Number(tipoFuncionarioID) : null,
         img: imagem,
         removerImagem: false,
       });
 
       await atualizarUsuario(atualizado);
-      Alert.alert("Perfil atualizado", "Seus dados foram atualizados com sucesso.");
+      Alert.alert(
+        "Perfil atualizado",
+        "Seus dados foram atualizados com sucesso.",
+      );
       router.back();
     } catch (error) {
       setErro(
@@ -160,8 +167,7 @@ export default function EditarPerfil() {
     }
   }
 
-  const fotoUri =
-    imagem?.uri ?? resolveAssetUrl(usuario?.imgUrl) ?? null;
+  const fotoUri = imagem?.uri ?? resolveAssetUrl(usuario?.imgUrl) ?? null;
 
   return (
     <View style={estilos.container}>
@@ -244,7 +250,9 @@ export default function EditarPerfil() {
                 ) : (
                   <Picker
                     selectedValue={tipoFuncionarioID}
-                    onValueChange={(value) => setTipoFuncionarioID(String(value))}
+                    onValueChange={(value) =>
+                      setTipoFuncionarioID(String(value))
+                    }
                     enabled={!salvando}
                   >
                     {tipos.map((tipo) => (
@@ -291,7 +299,10 @@ export default function EditarPerfil() {
           {erro ? <Text style={estilos.erroTexto}>{erro}</Text> : null}
 
           <Pressable
-            style={[estilos.BotaoSalvarAlteracao, salvando && estilos.botaoDesabilitado]}
+            style={[
+              estilos.BotaoSalvarAlteracao,
+              salvando && estilos.botaoDesabilitado,
+            ]}
             onPress={() => void salvar()}
             disabled={salvando}
           >
@@ -326,34 +337,34 @@ const estilos = StyleSheet.create({
   },
   scrollContent: {
     alignItems: "center",
-    paddingBottom: 32,
+    paddingBottom: Spacing["6xl"],
   },
   nome: {
-    fontSize: 23,
-    fontWeight: "bold",
-    color: "#FFFFFF",
+    fontSize: FontSize["5xl"],
+    fontWeight: FontWeight.bold,
+    color: Brand.white,
     position: "absolute",
     top: 150,
   },
   email: {
-    fontSize: 14,
-    fontWeight: "600",
-    color: "#FFFFFF",
+    fontSize: FontSize.base,
+    fontWeight: FontWeight.semibold,
+    color: Brand.white,
     position: "absolute",
     top: 180,
   },
   foto: {
     width: 145,
     height: 145,
-    borderRadius: 7,
+    borderRadius: Radius.sm,
     borderWidth: 0.3,
-    borderColor: "rgba(13, 38, 63, 0.25)",
+    borderColor: Brand.bordaForte,
     position: "absolute",
     top: -70,
-    backgroundColor: "#E6EBF5",
+    backgroundColor: Brand.azulClaro,
   },
   botaoMudarFoto: {
-    backgroundColor: "#003F97",
+    backgroundColor: Brand.azulPrincipal,
     width: 50,
     height: 50,
     borderRadius: 50,
@@ -368,126 +379,126 @@ const estilos = StyleSheet.create({
     height: 23,
   },
   viewMudarDados: {
-    width: 335,
+    width: Layout.cardWidth,
     minHeight: 280,
-    borderRadius: 10,
+    borderRadius: Radius.md,
     flexDirection: "column",
     justifyContent: "flex-end",
     alignItems: "center",
     borderWidth: 0.3,
-    borderColor: "rgba(13, 38, 63, 0.25)",
+    borderColor: Brand.bordaForte,
     marginTop: 170,
-    backgroundColor: "#FFFF",
-    padding: 14,
+    backgroundColor: Brand.white,
+    padding: Spacing["2xl"],
     paddingTop: 90,
   },
   tituloMudarDados: {
-    fontSize: 23,
-    fontWeight: "bold",
-    marginBottom: 18,
+    fontSize: FontSize["5xl"],
+    fontWeight: FontWeight.bold,
+    marginBottom: Spacing["4xl"],
   },
   ViewInput: {
-    width: 306,
+    width: Layout.inputWidth,
     minHeight: 57,
     flexDirection: "column",
     justifyContent: "flex-start",
-    marginBottom: 6,
+    marginBottom: Spacing.sm,
   },
   label: {
-    color: "#003F97",
-    fontSize: 11,
-    fontWeight: "600",
-    marginBottom: 7,
-    marginLeft: 2,
+    color: Brand.azulPrincipal,
+    fontSize: FontSize.xs,
+    fontWeight: FontWeight.semibold,
+    marginBottom: Spacing.sm,
+    marginLeft: Spacing.xxs,
   },
   input: {
     borderWidth: 0.3,
-    borderColor: "rgba(13, 38, 63, 0.25)",
-    borderRadius: 7,
-    width: 306,
+    borderColor: Brand.bordaForte,
+    borderRadius: Radius.sm,
+    width: Layout.inputWidth,
     height: 29,
     paddingTop: 0,
     paddingBottom: 0,
-    paddingLeft: 8,
+    paddingLeft: Spacing.md,
     color: Brand.azulEscuro,
   },
   select: {
     borderWidth: 0.3,
-    borderColor: "rgba(13, 38, 63, 0.25)",
-    borderRadius: 7,
-    width: 306,
+    borderColor: Brand.bordaForte,
+    borderRadius: Radius.sm,
+    width: Layout.inputWidth,
     height: 40,
     justifyContent: "center",
   },
   viewEquipe: {
     borderWidth: 0.3,
-    borderColor: "rgba(13, 38, 63, 0.25)",
-    borderRadius: 7,
-    width: 335,
+    borderColor: Brand.bordaForte,
+    borderRadius: Radius.sm,
+    width: Layout.cardWidth,
     minHeight: 100,
     alignItems: "center",
     justifyContent: "center",
     flexDirection: "row",
-    marginTop: 20,
-    paddingVertical: 10,
+    marginTop: Spacing["4xl"],
+    paddingVertical: Spacing.lg,
   },
   iconeEquipe: {
     width: 72,
     height: 72,
-    borderRadius: 14,
-    backgroundColor: "#003D9B",
+    borderRadius: Radius.xl,
+    backgroundColor: Brand.azulPrincipal,
     alignItems: "center",
     justifyContent: "center",
   },
   textoIconeEquipe: {
-    fontSize: 29,
-    fontWeight: "600",
-    color: "#FFFFFF",
+    fontSize: FontSize["7xl"],
+    fontWeight: FontWeight.semibold,
+    color: Brand.white,
   },
   viewTextoEquipe: {
     width: 170,
     minHeight: 50,
     flexDirection: "column",
-    marginLeft: 20,
+    marginLeft: Spacing["4xl"],
   },
   textoTituloEquipe: {
-    fontSize: 17,
-    fontWeight: "600",
-    color: "rgba(13, 38, 63, 1)",
+    fontSize: FontSize["2xl"],
+    fontWeight: FontWeight.semibold,
+    color: Brand.azulEscuro,
   },
   viewLocalizacao: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 4,
+    gap: Spacing.xs,
   },
   iconeLocalizacao: {
     width: 17,
     height: 17,
-    marginRight: 5,
+    marginRight: Spacing.xs,
   },
   textoLocalizacao: {
     flex: 1,
-    fontSize: 10,
-    color: "rgba(13, 38, 63, 1)",
+    fontSize: FontSize.xxs,
+    color: Brand.azulEscuro,
     opacity: 0.75,
   },
   erroTexto: {
-    width: 306,
-    marginTop: 14,
+    width: Layout.inputWidth,
+    marginTop: Spacing["2xl"],
     color: Brand.atrasados,
-    fontSize: 13,
-    fontWeight: "600",
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.semibold,
     textAlign: "center",
   },
   BotaoSalvarAlteracao: {
-    width: 306,
+    width: Layout.inputWidth,
     height: 39,
-    borderRadius: 7,
-    backgroundColor: "rgba(0, 63, 151, 1)",
+    borderRadius: Radius.sm,
+    backgroundColor: Brand.azulPrincipal,
     justifyContent: "center",
     alignItems: "center",
     flexDirection: "row",
-    marginTop: 20,
+    marginTop: Spacing["4xl"],
   },
   botaoDesabilitado: {
     opacity: 0.65,
@@ -495,11 +506,11 @@ const estilos = StyleSheet.create({
   iconeBotaoSalvarAlteracao: {
     width: 17,
     height: 17,
-    marginRight: 5,
+    marginRight: Spacing.xs,
   },
   textoBotaoSalvarAlteracao: {
-    color: "#FFFFFF",
-    fontSize: 13,
-    fontWeight: "600",
+    color: Brand.white,
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.semibold,
   },
 });

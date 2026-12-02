@@ -4,7 +4,6 @@ import {
   ActivityIndicator,
   Alert,
   Image,
-  ImageBackground,
   Pressable,
   StyleSheet,
   Text,
@@ -12,9 +11,19 @@ import {
   View,
 } from "react-native";
 
-import { Brand } from "@/constants/theme";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Layout,
+  Radius,
+  Shadows,
+  Spacing,
+} from "@/constants/theme";
 import { getApiErrorMessage } from "@/service/api-error";
 import { atualizarSenha } from "@/service/endpoints/funcionarios";
+import Main from "@/utils/main";
+import React from "react";
 
 export default function MudarSenha() {
   const router = useRouter();
@@ -39,7 +48,9 @@ export default function MudarSenha() {
     }
 
     if (!/\d/.test(novaSenha) || !/[^A-Za-z0-9]/.test(novaSenha)) {
-      setErro("A senha deve conter ao menos um número e um símbolo (!,@,#...).");
+      setErro(
+        "A senha deve conter ao menos um número e um símbolo (!,@,#...).",
+      );
       return;
     }
 
@@ -59,19 +70,14 @@ export default function MudarSenha() {
       );
       router.replace("/");
     } catch (error) {
-      setErro(
-        getApiErrorMessage(error, "Não foi possível alterar a senha."),
-      );
+      setErro(getApiErrorMessage(error, "Não foi possível alterar a senha."));
     } finally {
       setSalvando(false);
     }
   }
 
   return (
-    <ImageBackground
-      style={estilos.main}
-      source={require("@/assets/imgs/Fundo.png")}
-    >
+    <Main background>
       <Image
         style={estilos.logo}
         source={require("@/assets/imgs/LogoIcone.png")}
@@ -114,7 +120,10 @@ export default function MudarSenha() {
         />
         {erro ? <Text style={estilos.textoErro}>{erro}</Text> : null}
         <Pressable
-          style={[estilos.botaoConfirmarSenha, salvando && estilos.botaoDesabilitado]}
+          style={[
+            estilos.botaoConfirmarSenha,
+            salvando && estilos.botaoDesabilitado,
+          ]}
           onPress={() => void confirmar()}
           disabled={salvando}
         >
@@ -145,14 +154,14 @@ export default function MudarSenha() {
           <Text style={estilos.textoBotaoVoltarLogin}>Voltar ao Login</Text>
         </Pressable>
       </View>
-    </ImageBackground>
+    </Main>
   );
 }
 
 const estilos = StyleSheet.create({
   main: {
     flex: 1,
-    padding: 29,
+    padding: Layout.authPadding,
     justifyContent: "center",
     alignItems: "center",
     flexDirection: "column",
@@ -160,86 +169,86 @@ const estilos = StyleSheet.create({
   logo: {
     width: 102,
     height: 43,
-    marginBottom: 36,
+    marginBottom: Spacing["7xl"],
   },
   titulo: {
-    fontSize: 23,
-    fontWeight: "bold",
-    marginBottom: 11,
-    color: "rgba(13, 38, 63, 1)",
+    fontSize: FontSize["5xl"],
+    fontWeight: FontWeight.bold,
+    marginBottom: Spacing.lg,
+    color: Brand.azulEscuro,
   },
   subtitulo: {
-    fontSize: 14,
+    fontSize: FontSize.base,
     marginBottom: 74,
     textAlign: "center",
-    color: "#0D263F",
+    color: Brand.azulEscuro,
     opacity: 0.75,
   },
   view: {
-    backgroundColor: "#FFFFFF",
-    width: 335,
+    backgroundColor: Brand.white,
+    width: Layout.cardWidth,
     minHeight: 207,
-    padding: 14,
-    boxShadow: "3px 3px 10px rgba(0, 63, 151, 0.1)",
+    padding: Spacing["2xl"],
     borderWidth: 0.3,
-    borderColor: "rgba(13, 38, 63, 0.25)",
+    borderColor: Brand.bordaForte,
     flexDirection: "column",
-    borderRadius: 12,
-    marginBottom: 21,
+    borderRadius: Radius.lg,
+    marginBottom: Spacing["4xl"],
+    ...Shadows.soft,
   },
   labelNovaSenha: {
-    color: "#003F97",
-    fontWeight: "600",
-    fontSize: 11,
-    marginBottom: 7,
+    color: Brand.azulPrincipal,
+    fontWeight: FontWeight.semibold,
+    fontSize: FontSize.xs,
+    marginBottom: Spacing.sm,
   },
   inputNovaSenha: {
-    borderColor: "rgba(13, 38, 63, 0.15)",
+    borderColor: Brand.bordaSuave,
     borderWidth: 0.7,
-    borderRadius: 7,
+    borderRadius: Radius.sm,
     paddingBottom: 0,
     paddingTop: 0,
     paddingLeft: 25,
-    fontSize: 10,
-    width: 306,
+    fontSize: FontSize.xxs,
+    width: Layout.inputWidth,
     height: 29,
-    marginBottom: 14,
+    marginBottom: Spacing["2xl"],
     color: Brand.azulEscuro,
   },
   labelConfirmar: {
-    color: "#003F97",
-    fontWeight: "600",
-    fontSize: 11,
-    marginBottom: 7,
+    color: Brand.azulPrincipal,
+    fontWeight: FontWeight.semibold,
+    fontSize: FontSize.xs,
+    marginBottom: Spacing.sm,
   },
   inputConfirmar: {
-    borderColor: "rgba(13, 38, 63, 0.15)",
+    borderColor: Brand.bordaSuave,
     borderWidth: 0.7,
-    borderRadius: 7,
+    borderRadius: Radius.sm,
     paddingBottom: 0,
     paddingTop: 0,
     paddingLeft: 25,
-    fontSize: 10,
-    width: 306,
+    fontSize: FontSize.xxs,
+    width: Layout.inputWidth,
     height: 29,
-    marginBottom: 12,
+    marginBottom: Spacing.xl,
     color: Brand.azulEscuro,
   },
   textoErro: {
-    marginBottom: 10,
+    marginBottom: Spacing.lg,
     color: Brand.atrasados,
-    fontSize: 11,
-    fontWeight: "600",
+    fontSize: FontSize.xs,
+    fontWeight: FontWeight.semibold,
     textAlign: "center",
   },
   botaoConfirmarSenha: {
     alignItems: "center",
     justifyContent: "center",
     flexDirection: "row",
-    width: 306,
+    width: Layout.inputWidth,
     height: 39,
-    backgroundColor: "#003F97",
-    borderRadius: 7,
+    backgroundColor: Brand.azulPrincipal,
+    borderRadius: Radius.sm,
   },
   botaoDesabilitado: {
     opacity: 0.65,
@@ -247,20 +256,20 @@ const estilos = StyleSheet.create({
   imagemConfirmarSenha: {
     width: 17,
     height: 17,
-    marginRight: 7,
+    marginRight: Spacing.sm,
   },
   textoConfirmarSenha: {
-    fontSize: 13,
-    fontWeight: "600",
-    color: "#FFFFFF",
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.semibold,
+    color: Brand.white,
   },
   botaoVoltarLogin: {
     width: 145,
     height: 39,
     borderWidth: 1.4,
-    borderColor: "#003F97",
-    borderRadius: 7,
-    backgroundColor: "#FFFFFF",
+    borderColor: Brand.azulPrincipal,
+    borderRadius: Radius.sm,
+    backgroundColor: Brand.white,
     alignItems: "center",
     justifyContent: "center",
     flexDirection: "row",
@@ -268,15 +277,15 @@ const estilos = StyleSheet.create({
   imagemBotaoVoltarLogin: {
     width: 17,
     height: 17,
-    marginRight: 3,
+    marginRight: Spacing.xs,
   },
   textoBotaoVoltarLogin: {
-    fontSize: 11,
-    fontWeight: "bold",
-    color: "#003F97",
+    fontSize: FontSize.xs,
+    fontWeight: FontWeight.bold,
+    color: Brand.azulPrincipal,
   },
   viewBotaoVoltar: {
-    width: 335,
+    width: Layout.cardWidth,
     height: 40,
     flexDirection: "row",
   },

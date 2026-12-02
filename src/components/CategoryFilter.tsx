@@ -6,7 +6,7 @@ import {
   List,
   type LucideIcon,
 } from "lucide-react-native";
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import Animated, {
   interpolate,
@@ -16,7 +16,13 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
-import { Brand } from "@/constants/theme";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Radius,
+  Spacing,
+} from "@/constants/theme";
 import type { CategoriaAgenda } from "@/service/agenda-status";
 
 export type Categoria = CategoriaAgenda;
@@ -32,35 +38,35 @@ const CATEGORIAS: {
     key: "todos",
     label: "Todos",
     color: Brand.azulEscuro,
-    tint: "#E6E8EC",
+    tint: Brand.cinzaClaro,
     Icon: List,
   },
   {
     key: "agendados",
     label: "Agendados",
     color: Brand.agendados,
-    tint: "#E4F6EA",
+    tint: Brand.verdeClaro,
     Icon: CircleCheck,
   },
   {
     key: "anteriores",
     label: "Anteriores",
     color: Brand.anteriores,
-    tint: "#E8F1FD",
+    tint: Brand.azulTint,
     Icon: History,
   },
   {
     key: "pendentes",
     label: "Pendentes",
     color: Brand.pendentes,
-    tint: "#F6F4E4",
+    tint: Brand.amareloClaro,
     Icon: Hourglass,
   },
   {
     key: "atrasados",
     label: "Atrasados",
     color: Brand.atrasados,
-    tint: "#FCE8EB",
+    tint: Brand.vermelhoClaro,
     Icon: CircleAlert,
   },
 ];
@@ -142,15 +148,15 @@ export default function CategoryFilter({
 const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
-    gap: 8,
+    gap: Spacing.md,
   },
   chip: {
     flexBasis: SIZE,
     flexShrink: 0,
     height: SIZE,
-    borderRadius: 16,
+    borderRadius: Radius["2xl"],
     borderWidth: 2,
-    paddingLeft: 6,
+    paddingLeft: Spacing.sm,
     overflow: "hidden",
   },
   pressable: {
@@ -158,11 +164,11 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 8,
+    gap: Spacing.md,
   },
   label: {
     color: Brand.white,
-    fontSize: 16,
-    fontWeight: "700",
+    fontSize: FontSize.xl,
+    fontWeight: FontWeight.bold,
   },
 });

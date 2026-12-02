@@ -1,9 +1,16 @@
 import { CircleCheck, Map, MapPin, User } from "lucide-react-native";
 import type { ReactNode } from "react";
+import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 import Card from "@/components/Card";
-import { Brand } from "@/constants/theme";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Radius,
+  Spacing,
+} from "@/constants/theme";
 
 type ClientCardProps = {
   empresa: string;
@@ -63,32 +70,32 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    gap: Spacing.sm,
   },
   title: {
     color: Brand.azulEscuro,
-    fontSize: 20,
-    fontWeight: "600",
+    fontSize: FontSize["4xl"],
+    fontWeight: FontWeight.semibold,
   },
   distance: {
     color: Brand.azulEscuro,
-    fontSize: 20,
-    fontWeight: "600",
+    fontSize: FontSize["4xl"],
+    fontWeight: FontWeight.semibold,
   },
   empresa: {
     color: Brand.textoSecundario,
-    fontSize: 14,
-    fontWeight: "600",
+    fontSize: FontSize.base,
+    fontWeight: FontWeight.semibold,
   },
   endereco: {
     flex: 1,
     color: Brand.textoSecundario,
-    fontSize: 12,
-    fontWeight: "600",
+    fontSize: FontSize.sm,
+    fontWeight: FontWeight.semibold,
   },
   mapArea: {
     height: 100,
-    borderRadius: 12,
+    borderRadius: Radius.lg,
     borderColor: Brand.borda,
     backgroundColor: Brand.corDeFundo,
     alignItems: "center",
@@ -97,11 +104,11 @@ const styles = StyleSheet.create({
   },
   mapHint: {
     color: Brand.cinza,
-    fontSize: 14,
+    fontSize: FontSize.base,
   },
   checkin: {
     color: Brand.azulEscuro,
-    fontSize: 12,
-    fontWeight: "600",
+    fontSize: FontSize.sm,
+    fontWeight: FontWeight.semibold,
   },
 });

@@ -1,6 +1,12 @@
-import { useFocusEffect } from "expo-router";
 import * as Location from "expo-location";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useFocusEffect } from "expo-router";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -14,9 +20,15 @@ import {
 import MapView, { Marker, PROVIDER_GOOGLE } from "react-native-maps";
 
 import { useSession } from "@/auth/session";
-import { Brand } from "@/constants/theme";
-import { getApiErrorMessage } from "@/service/api-error";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Radius,
+  Spacing,
+} from "@/constants/theme";
 import { corDoStatus } from "@/service/agenda-status";
+import { getApiErrorMessage } from "@/service/api-error";
 import { formatarDataHora } from "@/service/dates";
 import {
   listarAgendamentos,
@@ -40,7 +52,9 @@ const REGIAO_PADRAO: Regiao = {
   longitudeDelta: 0.05,
 };
 
-async function buscarAgendamentos(usuario: Funcionario): Promise<Agendamento[]> {
+async function buscarAgendamentos(
+  usuario: Funcionario,
+): Promise<Agendamento[]> {
   if (usuario.equipeID != null) {
     return listarAgendamentosPorEquipe(usuario.equipeID);
   }
@@ -278,7 +292,10 @@ export default function Local() {
       ) : null}
 
       {erro ? (
-        <Pressable style={estilos.avisoErro} onPress={() => void carregarMapa()}>
+        <Pressable
+          style={estilos.avisoErro}
+          onPress={() => void carregarMapa()}
+        >
           <Text style={estilos.avisoErroTexto}>
             {erro} Toque para tentar novamente.
           </Text>
@@ -327,70 +344,70 @@ const estilos = StyleSheet.create({
   },
   overlay: {
     position: "absolute",
-    top: 16,
+    top: Spacing["3xl"],
     alignSelf: "center",
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 999,
-    backgroundColor: "#FFFFFFEE",
+    gap: Spacing.md,
+    paddingHorizontal: Spacing["3xl"],
+    paddingVertical: Spacing.md,
+    borderRadius: Radius.pill,
+    backgroundColor: Brand.overlay,
   },
   overlayTexto: {
     color: Brand.azulEscuro,
-    fontSize: 13,
-    fontWeight: "600",
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.semibold,
   },
   avisoErro: {
     position: "absolute",
-    top: 16,
-    left: 16,
-    right: 16,
-    padding: 12,
-    borderRadius: 12,
-    backgroundColor: "#FCE8EB",
+    top: Spacing["3xl"],
+    left: Spacing["3xl"],
+    right: Spacing["3xl"],
+    padding: Spacing.xl,
+    borderRadius: Radius.lg,
+    backgroundColor: Brand.vermelhoClaro,
   },
   avisoErroTexto: {
     color: Brand.atrasados,
-    fontSize: 13,
-    fontWeight: "600",
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.semibold,
     textAlign: "center",
   },
   legenda: {
     position: "absolute",
-    top: 16,
-    left: 16,
-    padding: 10,
-    gap: 6,
-    borderRadius: 12,
-    backgroundColor: "#FFFFFFEE",
+    top: Spacing["3xl"],
+    left: Spacing["3xl"],
+    padding: Spacing.lg,
+    gap: Spacing.sm,
+    borderRadius: Radius.lg,
+    backgroundColor: Brand.overlay,
   },
   legendaItem: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    gap: Spacing.sm,
   },
   bolinha: {
     width: 10,
     height: 10,
-    borderRadius: 5,
+    borderRadius: Radius.xs,
   },
   legendaTexto: {
     color: Brand.azulEscuro,
-    fontSize: 12,
-    fontWeight: "600",
+    fontSize: FontSize.sm,
+    fontWeight: FontWeight.semibold,
   },
   botao: {
     position: "absolute",
-    bottom: 20,
-    right: 20,
+    bottom: Spacing["4xl"],
+    right: Spacing["4xl"],
     alignItems: "center",
     justifyContent: "center",
     width: 50,
     height: 50,
-    borderRadius: 25,
-    backgroundColor: "#fff",
+    borderRadius: Radius.pill,
+    backgroundColor: Brand.white,
     elevation: 5,
   },
   icone: {

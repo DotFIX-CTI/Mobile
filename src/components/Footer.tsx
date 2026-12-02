@@ -1,15 +1,18 @@
 import type { Href } from "expo-router";
 import { useRouter } from "expo-router";
-import {
-  Calendar,
-  MapPin,
-  Users,
-  type LucideIcon,
-} from "lucide-react-native";
+import { Calendar, MapPin, Users, type LucideIcon } from "lucide-react-native";
+import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Brand } from "@/constants/theme";
+import {
+  Brand,
+  FontSize,
+  FontWeight,
+  Radius,
+  Shadows,
+  Spacing,
+} from "@/constants/theme";
 
 type FooterProps = {
   state: {
@@ -62,9 +65,7 @@ export default function Footer({ state }: FooterProps) {
               accessibilityLabel={tab.label}
             >
               <tab.Icon color={color} size={26} strokeWidth={2} />
-              <Text style={[styles.label, { color }]}>
-                {tab.label}
-              </Text>
+              <Text style={[styles.label, { color }]}>{tab.label}</Text>
             </Pressable>
           );
         })}
@@ -76,34 +77,30 @@ export default function Footer({ state }: FooterProps) {
 const styles = StyleSheet.create({
   container: {
     backgroundColor: Brand.white,
-    shadowColor: Brand.azulPrincipal,
-    shadowOffset: { width: 0, height: -2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
-    elevation: 8,
+    ...Shadows.footer,
   },
   content: {
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
-    gap: 8,
-    paddingVertical: 5,
-    paddingHorizontal: 16,
+    gap: Spacing.md,
+    paddingVertical: Spacing.xs,
+    paddingHorizontal: Spacing["3xl"],
   },
   item: {
     width: 96,
     height: 50,
-    borderRadius: 14,
+    borderRadius: Radius.xl,
     alignItems: "center",
     justifyContent: "center",
-    gap: 2,
-    backgroundColor: "transparent",
+    gap: Spacing.xxs,
+    backgroundColor: Brand.transparent,
   },
   itemActive: {
     backgroundColor: Brand.azulPrincipal,
   },
   label: {
-    fontSize: 14,
-    fontWeight: "700",
+    fontSize: FontSize.base,
+    fontWeight: FontWeight.bold,
   },
 });
