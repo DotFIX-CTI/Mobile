@@ -3,13 +3,10 @@ import { ArrowLeft, BoxSelect, Check } from "lucide-react-native";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 
 import { Brand } from "@/constants/theme";
-import Header from "@/components/Header";
 import OrderStatusBar from "@/components/OrderStatusBar";
 import ServiceCard from "@/components/ServiceCard";
-import ClientCard from "@/components/ClientCard";
 import Card from "@/components/Card";
 import { useState } from "react";
-import { opacity } from "react-native-reanimated/lib/typescript/Colors";
 
 export default function SolicitarAgendamentoScreen() {
   const router = useRouter();

@@ -2,18 +2,14 @@ import { Info } from 'lucide-react-native';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Brand } from '@/constants/theme';
+import { agendamento } from '@/@types/agendamento';
 
-type OrderStatusBarProps = {
-  protocolo: string; // ex.: "FIX-9482"
-  status: string;    // ex.: "Em execução"
-};
-
-export default function OrderStatusBar({ protocolo, status }: OrderStatusBarProps) {
+export default function OrderStatusBar({ agendamentoID, statusAgendamento }: agendamento) {
   return (
     <View style={styles.container}>
       <View style={styles.left}>
         <Info color={Brand.white} size={28} strokeWidth={2} />
-        <Text style={styles.protocolo}>OS #{protocolo}</Text>
+        <Text style={styles.protocolo}>OS #{agendamentoID}</Text>
       </View>
 
       <View style={styles.statusPill}>
