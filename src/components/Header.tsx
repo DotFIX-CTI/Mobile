@@ -3,6 +3,7 @@ import { Bell, SquareArrowLeft } from "lucide-react-native";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { useSession } from "@/auth/session";
 import { Brand } from "@/constants/theme";
 
 type HeaderProps = {
@@ -13,16 +14,31 @@ type HeaderProps = {
   onProfilePress?: () => void;
 };
 
+function iniciais(nome: string | null | undefined): string {
+  if (!nome) return "ER";
+
+  return nome
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((parte) => parte.charAt(0).toUpperCase())
+    .join("");
+}
+
 export default function Header({
   variant = "home",
-  initials = "ER",
+  initials,
   onBackPress,
   onNotificationsPress,
   onProfilePress,
 }: HeaderProps) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { usuario } = useSession();
   const handleBack = onBackPress ?? (() => router.back());
+  const handleProfile =
+    onProfilePress ?? (() => router.navigate("/(tabs)/perfil"));
+  const avatar = initials ?? iniciais(usuario?.nome);
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
@@ -55,7 +71,7 @@ export default function Header({
           </Pressable>
 
           <Pressable
-            onPress={onProfilePress}
+            onPress={handleProfile}
             style={({ pressed }) => [
               styles.avatar,
               pressed && { opacity: 0.6 },
@@ -63,7 +79,7 @@ export default function Header({
             accessibilityRole="button"
             accessibilityLabel="Perfil"
           >
-            <Text style={styles.avatarText}>{initials}</Text>
+            <Text style={styles.avatarText}>{avatar}</Text>
           </Pressable>
         </View>
       </View>

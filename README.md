@@ -1,6 +1,47 @@
-# Welcome to your Expo app 👋
+# DotFix App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo mobile (Expo/React Native) do sistema DotFix CTI.
+
+## Configuração da API
+
+Toda a comunicação com o backend passa por **um único lugar**:
+
+`src/service/config.ts`
+
+```ts
+// 👉 COLE AQUI A URL DA SUA API 👈
+export const API_URL = "";
+```
+
+Exemplos:
+
+- Emulador Android: `http://10.0.2.2:5058`
+- Celular físico: `http://192.168.0.10:5058` (IP da máquina que roda a API)
+- Produção: `https://minha-api.com`
+
+O app completa automaticamente o prefixo `/api/` e o esquema `http://` quando
+necessário. Se `API_URL` ficar vazia, ele tenta descobrir o host do Expo
+automaticamente (útil apenas em desenvolvimento).
+
+> Depois de alterar a URL, reinicie o Expo (`npx expo start --clear`).
+
+### Login não conecta?
+
+1. Confirme que a API está rodando (`dotnet run` em `API/DotFixAPI`) e que
+   `http://SEU_IP:5058/swagger` abre no navegador do computador.
+2. No celular físico, use o **IP da máquina** (não `localhost`) e mantenha os
+   dois na mesma rede Wi-Fi.
+3. No emulador Android, use `http://10.0.2.2:5058`.
+4. O app mostra a URL usada na mensagem de erro de rede — confira se está
+   correta.
+
+### Endpoints de recuperação de senha
+
+A API atual **não possui** endpoints de envio/validação de código de
+recuperação. Por isso, a tela de código funciona como demonstração e a troca de
+senha usa o endpoint autenticado `PATCH Funcionario/senha/{id}`. Quando o
+backend expuser esses endpoints, basta ajustar `src/app/esqueciminhasenha` e
+`src/app/codigorecuperarsenha`.
 
 ## Get started
 

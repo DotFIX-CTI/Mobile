@@ -8,7 +8,12 @@
     "scheme": "dotfixapp",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      }
     },
     "android": {
       "usesCleartextTraffic": true,
@@ -36,7 +41,19 @@
       ],
       "expo-status-bar",
       "expo-web-browser",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Permita que o DotFix acesse suas fotos para atualizar a foto do perfil."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Permita que o DotFix use sua localização para exibir as ordens de serviço no mapa."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

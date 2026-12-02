@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react-native";
-import { Pressable, StyleSheet, Text } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, Text } from "react-native";
 
 import { Brand } from "@/constants/theme";
 
@@ -8,6 +8,8 @@ type ActionButtonProps = {
   Icon: LucideIcon;
   onPress: () => void;
   variant?: "primary" | "warning";
+  disabled?: boolean;
+  loading?: boolean;
 };
 
 const VARIANTS = {
@@ -28,22 +30,33 @@ export default function ActionButton({
   Icon,
   onPress,
   variant = "primary",
+  disabled = false,
+  loading = false,
 }: ActionButtonProps) {
   const v = VARIANTS[variant];
 
   return (
     <Pressable
       onPress={onPress}
+      disabled={disabled || loading}
       style={({ pressed }) => [
         styles.button,
         { backgroundColor: v.background, borderColor: v.border },
+        (disabled || loading) && styles.disabled,
         pressed && styles.pressed,
       ]}
       accessibilityRole="button"
       accessibilityLabel={label}
+      accessibilityState={{ disabled: disabled || loading, busy: loading }}
     >
-      <Icon color={v.color} size={22} strokeWidth={2.2} />
-      <Text style={[styles.label, { color: v.color }]}>{label}</Text>
+      {loading ? (
+        <ActivityIndicator color={v.color} size="small" />
+      ) : (
+        <>
+          <Icon color={v.color} size={22} strokeWidth={2.2} />
+          <Text style={[styles.label, { color: v.color }]}>{label}</Text>
+        </>
+      )}
     </Pressable>
   );
 }
@@ -65,5 +78,8 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.6,
+  },
+  disabled: {
+    opacity: 0.55,
   },
 });

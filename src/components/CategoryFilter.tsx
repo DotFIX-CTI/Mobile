@@ -17,13 +17,9 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { Brand } from "@/constants/theme";
+import type { CategoriaAgenda } from "@/service/agenda-status";
 
-export type Categoria =
-  | "todos"
-  | "agendados"
-  | "anteriores"
-  | "pendentes"
-  | "atrasados";
+export type Categoria = CategoriaAgenda;
 
 const CATEGORIAS: {
   key: Categoria;

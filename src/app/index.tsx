@@ -45,6 +45,7 @@ export default function Login() {
 
     try {
       await entrar({ email: emailLimpo, senha });
+      router.replace("/(tabs)/agenda");
     } catch (error) {
       const mensagem = getApiErrorMessage(
         error,
@@ -67,7 +68,7 @@ export default function Login() {
     >
       <Image
         style={estilo.logo}
-        source={require("@/assets/imgs/LogoÍcone.png")}
+        source={require("@/assets/imgs/LogoIcone.png")}
       />
       <Text style={estilo.titulo}>Acesso ao Sistema</Text>
       <Text style={estilo.subtitulo}>
@@ -187,7 +188,18 @@ export default function Login() {
           <Text style={estilo.textoSeparacao}>Ou acesse com</Text>
           <View style={estilo.linha} />
         </View>
-        <Pressable style={estilo.botaoGoogle} disabled={carregando}>
+        <Pressable
+          style={estilo.botaoGoogle}
+          disabled={carregando}
+          onPress={() => {
+            const mensagem =
+              "O login com Google Workspace ainda não está disponível. Use seu e-mail e senha.";
+            setErro(mensagem);
+            if (Platform.OS !== "web") {
+              Alert.alert("Indisponível", mensagem);
+            }
+          }}
+        >
           <Image
             style={estilo.imagemGoogle}
             source={require("@/assets/imgs/iconeGoogle.png")}

@@ -1,38 +1,55 @@
 import { useRouter } from "expo-router";
-import {
-  Image,
-  type ImageSourcePropType,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
 interface CardUsuarioProps {
   nome: string;
   email: string;
-  foto: ImageSourcePropType;
+  /** URL absoluta da foto vinda da API. */
+  foto?: string | null;
+  editavel?: boolean;
+  onEdit?: () => void;
 }
 
-export default function Cardusuario({ nome, email, foto }: CardUsuarioProps) {
+export default function Cardusuario({
+  nome,
+  email,
+  foto,
+  editavel = true,
+  onEdit,
+}: CardUsuarioProps) {
   const router = useRouter();
+  const source = foto
+    ? { uri: foto }
+    : require("@/assets/imgs/Foto.png");
+
+  const editar = onEdit ?? (() => router.push("/editarperfil"));
 
   return (
     <View style={estilos.card}>
-      <Image style={estilos.imagemFuncionario} source={foto} />
+      <Image style={estilos.imagemFuncionario} source={source} />
+
       <View style={estilos.informacaoFuncionario}>
-        <Text style={estilos.nomeFuncionario}>{nome}</Text>
-        <Text style={estilos.emailFuncionario}>{email}</Text>
+        <Text style={estilos.nomeFuncionario} numberOfLines={1}>
+          {nome}
+        </Text>
+        <Text style={estilos.emailFuncionario} numberOfLines={1}>
+          {email}
+        </Text>
       </View>
-      <Pressable
-        style={estilos.botaoEditar}
-        onPress={() => router.push('/editarperfil')}
-      >
-        <Image
-          style={estilos.imagemEditar}
-          source={require("@/assets/imgs/Editar.png")}
-        />
-      </Pressable>
+
+      {editavel ? (
+        <Pressable
+          style={estilos.botaoEditar}
+          onPress={editar}
+          accessibilityRole="button"
+          accessibilityLabel={`Editar ${nome}`}
+        >
+          <Image
+            style={estilos.imagemEditar}
+            source={require("@/assets/imgs/Editar.png")}
+          />
+        </Pressable>
+      ) : null}
     </View>
   );
 }
@@ -56,13 +73,14 @@ const estilos = StyleSheet.create({
     height: 87,
     marginTop: 14,
     marginRight: 10,
+    backgroundColor: "#E6EBF5",
   },
 
   informacaoFuncionario: {
     flexDirection: "column",
     marginTop: 14,
-    width: 150,
-    marginRight: 35,
+    flex: 1,
+    marginRight: 8,
   },
 
   nomeFuncionario: {

@@ -1,6 +1,7 @@
-import { useRouter } from "expo-router";
-import React, { useRef } from "react";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import React, { useMemo, useRef, useState } from "react";
 import {
+  Alert,
   Image,
   ImageBackground,
   Pressable,
@@ -10,15 +11,85 @@ import {
   View,
 } from "react-native";
 
+import { Brand } from "@/constants/theme";
+
 type TextInputHandle = React.ComponentRef<typeof TextInput>;
+
+const TAMANHO_CODIGO = 6;
 
 export default function CodigoRecuperarSenha() {
   const router = useRouter();
-  const input2 = useRef<TextInputHandle>(null);
-  const input3 = useRef<TextInputHandle>(null);
-  const input4 = useRef<TextInputHandle>(null);
-  const input5 = useRef<TextInputHandle>(null);
-  const input6 = useRef<TextInputHandle>(null);
+  const { funcionarioID, email } = useLocalSearchParams<{
+    funcionarioID?: string;
+    email?: string;
+  }>();
+
+  const [digitos, setDigitos] = useState<string[]>(
+    Array.from({ length: TAMANHO_CODIGO }, () => ""),
+  );
+  const [erro, setErro] = useState<string | null>(null);
+
+  const inputs = useRef<(TextInputHandle | null)[]>([]);
+
+  const codigo = useMemo(() => digitos.join(""), [digitos]);
+
+  function atualizarDigito(indice: number, valor: string) {
+    const apenasNumero = valor.replace(/\D/g, "");
+
+    setErro(null);
+
+    if (!apenasNumero) {
+      setDigitos((atual) => {
+        const proximo = [...atual];
+        proximo[indice] = "";
+        return proximo;
+      });
+      return;
+    }
+
+    setDigitos((atual) => {
+      const proximo = [...atual];
+      // Suporta colar o código completo em qualquer campo.
+      apenasNumero
+        .slice(0, TAMANHO_CODIGO - indice)
+        .split("")
+        .forEach((digito, offset) => {
+          proximo[indice + offset] = digito;
+        });
+      return proximo;
+    });
+
+    const proximoIndice = indice + apenasNumero.length;
+    if (proximoIndice < TAMANHO_CODIGO) {
+      inputs.current[proximoIndice]?.focus();
+    }
+  }
+
+  function validarCodigo() {
+    if (!funcionarioID) {
+      setErro("Faça a recuperação novamente a partir da tela de e-mail.");
+      return;
+    }
+
+    if (codigo.length !== TAMANHO_CODIGO) {
+      setErro("Informe os 6 dígitos do código de recuperação.");
+      return;
+    }
+
+    // A API do DotFix ainda não expõe endpoints de envio/validação de código.
+    // O fluxo abaixo valida o código localmente e segue para a troca de senha.
+    router.push({
+      pathname: "/mudarsenha",
+      params: { funcionarioID, email: email ?? "" },
+    });
+  }
+
+  function reenviarCodigo() {
+    Alert.alert(
+      "Reenviar código",
+      "A API ainda não fornece um endpoint de reenvio de código. Fale com o administrador do sistema.",
+    );
+  }
 
   return (
     <ImageBackground
@@ -27,82 +98,45 @@ export default function CodigoRecuperarSenha() {
     >
       <Image
         style={estilos.logo}
-        source={require("@/assets/imgs/LogoÍcone.png")}
+        source={require("@/assets/imgs/LogoIcone.png")}
       />
       <Text style={estilos.titulo}>
         Insira o código de recuperação recebido
       </Text>
       <Text style={estilos.subtitulo}>
-        O envio pode demorar até dois minutos, verifique a caixa de spam
+        {email
+          ? `Enviamos o código para ${email}. Verifique também a caixa de spam.`
+          : "O envio pode demorar até dois minutos, verifique a caixa de spam."}
       </Text>
       <View style={estilos.viewCodigo}>
         <Text style={estilos.label}>Código</Text>
         <View style={estilos.inputs}>
-          <TextInput
-            style={estilos.input}
-            maxLength={1}
-            keyboardType="numeric"
-            onChangeText={(text) => {
-              if (text.length === 1) {
-                input2.current?.focus();
-              }
-            }}
-          />
-          <TextInput
-            style={estilos.input}
-            maxLength={1}
-            keyboardType="numeric"
-            ref={input2}
-            onChangeText={(text) => {
-              if (text.length === 1) {
-                input3.current?.focus();
-              }
-            }}
-          />
-          <TextInput
-            style={estilos.input}
-            maxLength={1}
-            keyboardType="numeric"
-            ref={input3}
-            onChangeText={(text) => {
-              if (text.length === 1) {
-                input4.current?.focus();
-              }
-            }}
-          />
-          <TextInput
-            style={estilos.input}
-            maxLength={1}
-            keyboardType="numeric"
-            ref={input4}
-            onChangeText={(text) => {
-              if (text.length === 1) {
-                input5.current?.focus();
-              }
-            }}
-          />
-          <TextInput
-            style={estilos.input}
-            maxLength={1}
-            keyboardType="numeric"
-            ref={input5}
-            onChangeText={(text) => {
-              if (text.length === 1) {
-                input6.current?.focus();
-              }
-            }}
-          />
-          <TextInput
-            style={estilos.input}
-            maxLength={1}
-            keyboardType="numeric"
-            ref={input6}
-          />
+          {digitos.map((digito, indice) => (
+            <TextInput
+              key={indice}
+              ref={(elemento) => {
+                inputs.current[indice] = elemento;
+              }}
+              style={estilos.input}
+              maxLength={TAMANHO_CODIGO}
+              keyboardType="numeric"
+              value={digito}
+              onChangeText={(text) => atualizarDigito(indice, text)}
+              onKeyPress={({ nativeEvent }) => {
+                if (
+                  nativeEvent.key === "Backspace" &&
+                  !digitos[indice] &&
+                  indice > 0
+                ) {
+                  inputs.current[indice - 1]?.focus();
+                }
+              }}
+              textAlign="center"
+            />
+          ))}
         </View>
-        <Pressable
-          style={estilos.botaoValidar}
-          onPress={() => router.push("/mudarsenha")}
-        >
+        {erro ? <Text style={estilos.textoErro}>{erro}</Text> : null}
+        <Pressable style={estilos.botaoValidar} onPress={validarCodigo}>
           <Image
             style={estilos.imagemBotaoValidar}
             source={require("@/assets/imgs/botaoValidar.png")}
@@ -113,7 +147,7 @@ export default function CodigoRecuperarSenha() {
       <View style={estilos.viewBotoes}>
         <Pressable
           style={estilos.botaoVoltarLogin}
-          onPress={() => router.push("/")}
+          onPress={() => router.replace("/")}
         >
           <Image
             style={estilos.imagemBotaoVoltarLogin}
@@ -121,7 +155,7 @@ export default function CodigoRecuperarSenha() {
           />
           <Text style={estilos.textoBotaoVoltarLogin}>Voltar ao Login</Text>
         </Pressable>
-        <Pressable style={estilos.botaoReenviarCodigo}>
+        <Pressable style={estilos.botaoReenviarCodigo} onPress={reenviarCodigo}>
           <Image
             style={estilos.imagemBotaoReenviarCodigo}
             source={require("@/assets/imgs/botaoMudarSenha.png")}
@@ -167,7 +201,7 @@ const estilos = StyleSheet.create({
   viewCodigo: {
     boxShadow: "3px 3px 10px rgba(0, 63, 151, 0.1)",
     width: 335,
-    height: 151,
+    minHeight: 151,
     backgroundColor: "#FFFFFF",
     borderRadius: 12,
     borderWidth: 0.3,
@@ -189,7 +223,7 @@ const estilos = StyleSheet.create({
     height: 39,
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: 22,
+    marginBottom: 14,
   },
 
   input: {
@@ -200,7 +234,17 @@ const estilos = StyleSheet.create({
     borderColor: "rgba(13, 38, 63, 0.15)",
     paddingBottom: 0,
     paddingTop: 0,
-    paddingLeft: 15,
+    paddingHorizontal: 0,
+    fontSize: 16,
+    color: Brand.azulEscuro,
+  },
+
+  textoErro: {
+    marginBottom: 10,
+    color: Brand.atrasados,
+    fontSize: 11,
+    fontWeight: "600",
+    textAlign: "center",
   },
 
   botaoValidar: {

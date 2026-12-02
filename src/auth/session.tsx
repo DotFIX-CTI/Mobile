@@ -25,6 +25,8 @@ interface SessionContextValue {
   usuario: Funcionario | null;
   entrar: (credenciais: LoginRequest) => Promise<void>;
   sair: () => Promise<void>;
+  /** Atualiza os dados do usuário logado (após editar o perfil, por exemplo). */
+  atualizarUsuario: (usuario: Funcionario) => Promise<void>;
 }
 
 const SessionContext = createContext<SessionContextValue | null>(null);
@@ -32,9 +34,11 @@ const SessionContext = createContext<SessionContextValue | null>(null);
 export function SessionProvider({ children }: PropsWithChildren) {
   const [status, setStatus] = useState<SessionStatus>("restoring");
   const [usuario, setUsuario] = useState<Funcionario | null>(null);
+  const [token, setToken] = useState<string | null>(null);
 
   const sair = useCallback(async () => {
     setAuthToken(null);
+    setToken(null);
     setUsuario(null);
     setStatus("anonymous");
     await clearSession().catch(() => undefined);
@@ -54,12 +58,30 @@ export function SessionProvider({ children }: PropsWithChildren) {
       }
 
       setAuthToken(sessao.token);
+      setToken(sessao.token);
       setUsuario(sessao.usuario);
       setStatus("authenticated");
     } catch (error) {
       throw toApiError(error);
     }
   }, []);
+
+  const atualizarUsuario = useCallback(
+    async (novoUsuario: Funcionario) => {
+      setUsuario(novoUsuario);
+
+      if (!token) return;
+
+      try {
+        await writeSession({ token, usuario: novoUsuario });
+      } catch (error) {
+        if (__DEV__) {
+          console.warn("Não foi possível atualizar a sessão:", error);
+        }
+      }
+    },
+    [token],
+  );
 
   useEffect(() => {
     setUnauthorizedHandler(() => {
@@ -81,6 +103,7 @@ export function SessionProvider({ children }: PropsWithChildren) {
       }
 
       setAuthToken(stored.token);
+      setToken(stored.token);
       setUsuario(stored.usuario);
       setStatus("authenticated");
     })();
@@ -91,8 +114,8 @@ export function SessionProvider({ children }: PropsWithChildren) {
   }, []);
 
   const value = useMemo(
-    () => ({ status, usuario, entrar, sair }),
-    [status, usuario, entrar, sair],
+    () => ({ status, usuario, entrar, sair, atualizarUsuario }),
+    [status, usuario, entrar, sair, atualizarUsuario],
   );
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

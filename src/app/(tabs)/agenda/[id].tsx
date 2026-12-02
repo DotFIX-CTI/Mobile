@@ -1,49 +1,281 @@
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
+import * as Location from "expo-location";
+import { CalendarSync, CircleCheck } from "lucide-react-native";
+import { useCallback, useEffect, useState } from "react";
+import {
+  ActivityIndicator,
+  Alert,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 
 import ActionButton from "@/components/ActionButton";
 import ClientCard from "@/components/ClientCard";
 import DescriptionCard from "@/components/DescriptionCard";
+import Header from "@/components/Header";
 import OrderStatusBar from "@/components/OrderStatusBar";
 import ServiceCard from "@/components/ServiceCard";
 import { Brand } from "@/constants/theme";
-import { CalendarSync, CircleCheck } from "lucide-react-native";
+import { getApiErrorMessage } from "@/service/api-error";
+import { corDoStatus } from "@/service/agenda-status";
+import { formatarHora } from "@/service/dates";
+import { distanciaKm, formatarDistancia } from "@/service/geo";
+import {
+  atualizarAgendamento,
+  obterAgendamento,
+} from "@/service/endpoints/agendamentos";
+import { listarStatusAgendamento } from "@/service/endpoints/catalogos";
+import type { Agendamento } from "@/types/dominio";
+
+function montarEndereco(agendamento: Agendamento): string {
+  const numero = agendamento.numero ? `, ${agendamento.numero}` : "";
+  const complemento = agendamento.complemento
+    ? ` - ${agendamento.complemento}`
+    : "";
+  return `${agendamento.logradouro}${numero}${complemento} - ${agendamento.bairro}, ${agendamento.cidade}/${agendamento.estado}`;
+}
 
 export default function OrdemDetalheScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const agendamentoID = Number(id);
+
+  const [agendamento, setAgendamento] = useState<Agendamento | null>(null);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState<string | null>(null);
+  const [salvando, setSalvando] = useState(false);
+  const [distancia, setDistancia] = useState<number | null>(null);
+
+  const carregar = useCallback(async () => {
+    if (!Number.isFinite(agendamentoID)) {
+      setErro("Ordem de serviço inválida.");
+      setCarregando(false);
+      return;
+    }
+
+    setCarregando(true);
+    setErro(null);
+
+    try {
+      const dados = await obterAgendamento(agendamentoID);
+      setAgendamento(dados);
+    } catch (error) {
+      setErro(
+        getApiErrorMessage(error, "Não foi possível carregar a ordem de serviço."),
+      );
+    } finally {
+      setCarregando(false);
+    }
+  }, [agendamentoID]);
+
+  useFocusEffect(
+    useCallback(() => {
+      void carregar();
+    }, [carregar]),
+  );
+
+  useEffect(() => {
+    if (!agendamento) return;
+
+    let ativo = true;
+
+    void (async () => {
+      try {
+        const permissao = await Location.getForegroundPermissionsAsync();
+        if (permissao.status !== "granted") return;
+
+        const posicao =
+          (await Location.getLastKnownPositionAsync()) ??
+          (await Location.getCurrentPositionAsync({
+            accuracy: Location.Accuracy.Balanced,
+          }));
+
+        if (!ativo || !posicao) return;
+
+        const latitude = Number(agendamento.latitude);
+        const longitude = Number(agendamento.longitude);
+
+        if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return;
+
+        setDistancia(
+          distanciaKm(
+            posicao.coords.latitude,
+            posicao.coords.longitude,
+            latitude,
+            longitude,
+          ),
+        );
+      } catch {
+        // Distância é apenas informativa; falhas silenciosas são aceitáveis.
+      }
+    })();
+
+    return () => {
+      ativo = false;
+    };
+  }, [agendamento]);
+
+  const concluir = useCallback(async () => {
+    if (!agendamento || salvando) return;
+
+    const equipeID = agendamento.equipe?.equipeID;
+    if (!equipeID) {
+      Alert.alert(
+        "Equipe não definida",
+        "Não é possível concluir uma ordem de serviço sem equipe.",
+      );
+      return;
+    }
+
+    setSalvando(true);
+
+    try {
+      const status = await listarStatusAgendamento();
+      const concluido =
+        status.find((item) =>
+          item.nomeStatus
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .includes("conclu"),
+        ) ?? status.find((item) => item.statusAgendamentoID === 1);
+
+      if (!concluido) {
+        throw new Error("Status 'Concluído' não cadastrado na API.");
+      }
+
+      await atualizarAgendamento(agendamento.agendamentoID, {
+        nomeCliente: agendamento.nomeCliente,
+        emailCliente: agendamento.emailCliente,
+        telefoneCliente: agendamento.telefoneCliente,
+        nomeServico: agendamento.nomeServico,
+        descricao: agendamento.descricao,
+        cep: agendamento.cep,
+        logradouro: agendamento.logradouro,
+        bairro: agendamento.bairro,
+        cidade: agendamento.cidade,
+        estado: agendamento.estado,
+        complemento: agendamento.complemento,
+        numero: agendamento.numero,
+        dataAgendamento: agendamento.dataAgendamento,
+        equipeID,
+        statusAgendamentoID: concluido.statusAgendamentoID,
+      });
+
+      Alert.alert("Ordem concluída", "A ordem de serviço foi concluída.");
+      router.navigate("/(tabs)/agenda");
+    } catch (error) {
+      Alert.alert(
+        "Não foi possível concluir",
+        getApiErrorMessage(error, "Tente novamente."),
+      );
+    } finally {
+      setSalvando(false);
+    }
+  }, [agendamento, router, salvando]);
+
+  const pedirConfirmacao = useCallback(() => {
+    if (Platform.OS === "web") {
+      void concluir();
+      return;
+    }
+
+    Alert.alert(
+      "Concluir ordem",
+      "Deseja realmente marcar esta ordem de serviço como concluída?",
+      [
+        { text: "Cancelar", style: "cancel" },
+        { text: "Concluir", onPress: () => void concluir() },
+      ],
+    );
+  }, [concluir]);
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <OrderStatusBar protocolo={`FIX-${id}`} status="Em execução" />
-      <ServiceCard
-        categoria="Serviço Técnico Especializado"
-        titulo="Link Dedicado 10Gbps"
-        horaInicio="09:20"
-        prazo="No Prazo"
-      />
-      <ClientCard
-        empresa="TechHub Soluções Corporativas"
-        endereco="Av. Paulista, 1000 - 12º andar - Datacenter B"
-        distancia="12Km"
-      />
-      <DescriptionCard descricao="Executar a infraestrutura de rede, o lançamento de cabos e as fusões ópticas para homologação de um link de alta performance (10 Gbps), garantindo a menor taxa de atenuação possível e a máxima estabilidade do sinal. para entrega do serviço." />
-      <View style={styles.actions}>
-        <ActionButton
-          label="Concluir"
-          Icon={CircleCheck}
-          onPress={() => router.navigate("/agenda")}
-        />
-        <ActionButton
-          label="Reagendar"
-          Icon={CalendarSync}
-          variant="warning"
-          onPress={() =>
-            router.push({ pathname: "/agenda/reagendar", params: { id } })
-          }
-        />
-      </View>
-    </ScrollView>
+    <View style={styles.screen}>
+      <Header variant="back" />
+
+      {carregando ? (
+        <View style={styles.estado}>
+          <ActivityIndicator color={Brand.azulPrincipal} size="large" />
+          <Text style={styles.estadoTexto}>Carregando ordem de serviço...</Text>
+        </View>
+      ) : erro ? (
+        <View style={styles.estado}>
+          <Text style={styles.erroTexto}>{erro}</Text>
+          <Pressable style={styles.botaoTentar} onPress={() => void carregar()}>
+            <Text style={styles.botaoTentarTexto}>Tentar novamente</Text>
+          </Pressable>
+        </View>
+      ) : agendamento ? (
+        <ScrollView
+          contentContainerStyle={styles.content}
+          showsVerticalScrollIndicator={false}
+        >
+          <OrderStatusBar
+            protocolo={`FIX-${agendamento.agendamentoID}`}
+            status={agendamento.statusAgendamento?.nomeStatus ?? "Agendado"}
+          />
+
+          <ServiceCard
+            categoria={
+              agendamento.equipe?.nomeEquipe ?? "Serviço técnico especializado"
+            }
+            titulo={agendamento.nomeServico}
+            horaInicio={formatarHora(agendamento.dataAgendamento)}
+            prazo={agendamento.statusAgendamento?.nomeStatus ?? "Agendado"}
+            prazoColor={corDoStatus(
+              agendamento.statusAgendamento?.nomeStatus,
+            )}
+          />
+
+          <ClientCard
+            empresa={agendamento.nomeCliente}
+            endereco={montarEndereco(agendamento)}
+            distancia={formatarDistancia(distancia)}
+          />
+
+          <DescriptionCard
+            descricao={agendamento.descricao?.trim() || "Sem descrição informada."}
+          />
+
+          {agendamento.justificativaReagendamento ? (
+            <View style={styles.justificativa}>
+              <Text style={styles.justificativaTitulo}>
+                Justificativa de reagendamento
+              </Text>
+              <Text style={styles.justificativaTexto}>
+                {agendamento.justificativaReagendamento}
+              </Text>
+            </View>
+          ) : null}
+
+          <View style={styles.actions}>
+            <ActionButton
+              label="Concluir"
+              Icon={CircleCheck}
+              onPress={pedirConfirmacao}
+              loading={salvando}
+            />
+            <ActionButton
+              label="Reagendar"
+              Icon={CalendarSync}
+              variant="warning"
+              disabled={salvando}
+              onPress={() =>
+                router.push({
+                  pathname: "/(tabs)/agenda/reagendar",
+                  params: { id: String(agendamento.agendamentoID) },
+                })
+              }
+            />
+          </View>
+        </ScrollView>
+      ) : null}
+    </View>
   );
 }
 
@@ -55,6 +287,53 @@ const styles = StyleSheet.create({
   content: {
     padding: 20,
     gap: 16,
+    paddingBottom: 32,
+  },
+  estado: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 12,
+    padding: 24,
+  },
+  estadoTexto: {
+    color: Brand.textoSecundario,
+    fontSize: 15,
+    textAlign: "center",
+  },
+  erroTexto: {
+    color: Brand.atrasados,
+    fontSize: 15,
+    fontWeight: "600",
+    textAlign: "center",
+  },
+  botaoTentar: {
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    borderRadius: 10,
+    backgroundColor: Brand.azulPrincipal,
+  },
+  botaoTentarTexto: {
+    color: Brand.white,
+    fontSize: 14,
+    fontWeight: "700",
+  },
+  justificativa: {
+    padding: 14,
+    gap: 6,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: Brand.borda,
+    backgroundColor: "#F6F4E4",
+  },
+  justificativaTitulo: {
+    color: Brand.pendentes,
+    fontSize: 14,
+    fontWeight: "800",
+  },
+  justificativaTexto: {
+    color: Brand.textoSecundario,
+    fontSize: 14,
   },
   actions: {
     flexDirection: "row",
