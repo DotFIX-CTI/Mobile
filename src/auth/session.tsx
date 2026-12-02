@@ -44,7 +44,14 @@ export function SessionProvider({ children }: PropsWithChildren) {
     try {
       const sessao = await login(credenciais);
 
-      await writeSession({ token: sessao.token, usuario: sessao.usuario });
+      try {
+        await writeSession({ token: sessao.token, usuario: sessao.usuario });
+      } catch (error) {
+        // Falha de storage não deve impedir o uso da sessão em memória.
+        if (__DEV__) {
+          console.warn("Não foi possível persistir a sessão:", error);
+        }
+      }
 
       setAuthToken(sessao.token);
       setUsuario(sessao.usuario);

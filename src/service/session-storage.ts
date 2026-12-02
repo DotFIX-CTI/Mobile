@@ -4,7 +4,8 @@ import { Platform } from "react-native";
 
 import type { Funcionario } from "@/types/dominio";
 
-const STORAGE_KEY = "@dotfix:session";
+// SecureStore só aceita chaves com [A-Za-z0-9._-]; "@" e ":" são inválidos.
+const STORAGE_KEY = "dotfix.session";
 const USE_SECURE_STORE = Platform.OS !== "web";
 
 export interface StoredSession {
