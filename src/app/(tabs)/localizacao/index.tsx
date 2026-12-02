@@ -1,6 +1,6 @@
 import { useFocusEffect } from "expo-router";
 import * as Location from "expo-location";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -67,7 +67,11 @@ export default function Local() {
   const { usuario } = useSession();
   const mapaRef = useRef<MapView>(null);
 
+  // Garante que o enquadramento inicial aconteça apenas uma vez.
+  const enquadrouRef = useRef(false);
+
   const [localizacao, setLocalizacao] = useState<Regiao | null>(null);
+  const [gpsResolvido, setGpsResolvido] = useState(false);
   const [agendamentos, setAgendamentos] = useState<Agendamento[]>([]);
   const [sedes, setSedes] = useState<SedeDaEmpresa[]>([]);
   const [carregando, setCarregando] = useState(true);
@@ -87,9 +91,7 @@ export default function Local() {
       setAgendamentos(listaAgendamentos);
       setSedes(listaSedes);
     } catch (error) {
-      setErro(
-        getApiErrorMessage(error, "Não foi possível carregar o mapa."),
-      );
+      setErro(getApiErrorMessage(error, "Não foi possível carregar o mapa."));
     } finally {
       setCarregando(false);
     }
@@ -124,11 +126,13 @@ export default function Local() {
           setLocalizacao({
             latitude: posicao.coords.latitude,
             longitude: posicao.coords.longitude,
-            latitudeDelta: 0.05,
-            longitudeDelta: 0.05,
+            latitudeDelta: 0.01,
+            longitudeDelta: 0.01,
           });
         } catch {
           // Mantém a região padrão caso o GPS não esteja disponível.
+        } finally {
+          if (ativo) setGpsResolvido(true);
         }
       })();
 
@@ -158,52 +162,73 @@ export default function Local() {
     [sedes],
   );
 
-  useFocusEffect(
-    useCallback(() => {
-      if (!mapaPronto) return;
+  // Enquadramento inicial, executado UMA única vez:
+  // 1) se achou a localização do usuário, foca nela;
+  // 2) senão, enquadra as sedes e ordens (quando já carregadas).
+  useEffect(() => {
+    if (!mapaPronto || !gpsResolvido || enquadrouRef.current) return;
 
-      const pontos = [
-        ...agendamentosNoMapa.map((item) => ({
-          latitude: Number(item.latitude),
-          longitude: Number(item.longitude),
-        })),
-        ...sedesNoMapa.map((sede) => ({
-          latitude: Number(sede.latitude),
-          longitude: Number(sede.longitude),
-        })),
-        ...(localizacao ? [localizacao] : []),
-      ];
+    if (localizacao) {
+      enquadrouRef.current = true;
+      mapaRef.current?.animateToRegion(localizacao, 800);
+      return;
+    }
 
-      if (pontos.length === 0) return;
+    if (carregando) return;
 
-      mapaRef.current?.fitToCoordinates(pontos, {
-        edgePadding: { top: 60, right: 60, bottom: 60, left: 60 },
-        animated: true,
-      });
-    }, [agendamentosNoMapa, sedesNoMapa, localizacao, mapaPronto]),
-  );
+    const pontos = [
+      ...agendamentosNoMapa.map((item) => ({
+        latitude: Number(item.latitude),
+        longitude: Number(item.longitude),
+      })),
+      ...sedesNoMapa.map((sede) => ({
+        latitude: Number(sede.latitude),
+        longitude: Number(sede.longitude),
+      })),
+    ];
+
+    if (pontos.length === 0) return;
+
+    enquadrouRef.current = true;
+    mapaRef.current?.fitToCoordinates(pontos, {
+      edgePadding: { top: 60, right: 60, bottom: 60, left: 60 },
+      animated: true,
+    });
+  }, [
+    mapaPronto,
+    gpsResolvido,
+    localizacao,
+    carregando,
+    agendamentosNoMapa,
+    sedesNoMapa,
+  ]);
 
   async function centralizarLocalizacao() {
     try {
+      const { status } = await Location.requestForegroundPermissionsAsync();
+
+      if (status !== "granted") {
+        Alert.alert("Atenção", "Permissão de localização negada!");
+        return;
+      }
+
       const posicao = await Location.getCurrentPositionAsync({
         accuracy: Location.Accuracy.High,
       });
 
-      const novaLocalizacao = {
+      const novaLocalizacao: Regiao = {
         latitude: posicao.coords.latitude,
         longitude: posicao.coords.longitude,
         latitudeDelta: 0.01,
         longitudeDelta: 0.01,
       };
 
-      setLocalizacao(novaLocalizacao);
-      mapaRef.current?.animateToRegion(novaLocalizacao, 1000);
+      // Não altera o estado: apenas move a câmera, sem disparar outros efeitos.
+      mapaRef.current?.animateToRegion(novaLocalizacao, 800);
     } catch {
       Alert.alert("Erro", "Não foi possível atualizar sua localização.");
     }
   }
-
-  const regiaoInicial = localizacao ?? REGIAO_PADRAO;
 
   return (
     <View style={estilos.view}>
@@ -211,8 +236,8 @@ export default function Local() {
         ref={mapaRef}
         style={estilos.mapa}
         provider={Platform.OS === "android" ? PROVIDER_GOOGLE : undefined}
-        initialRegion={regiaoInicial}
-        showsUserLocation={Boolean(localizacao)}
+        initialRegion={REGIAO_PADRAO}
+        showsUserLocation
         showsMyLocationButton={false}
         onMapReady={() => setMapaPronto(true)}
       >
@@ -240,9 +265,7 @@ export default function Local() {
             description={`${agendamento.nomeServico} • ${formatarDataHora(
               agendamento.dataAgendamento,
             )}`}
-            pinColor={corDoStatus(
-              agendamento.statusAgendamento?.nomeStatus,
-            )}
+            pinColor={corDoStatus(agendamento.statusAgendamento?.nomeStatus)}
           />
         ))}
       </MapView>
@@ -256,18 +279,26 @@ export default function Local() {
 
       {erro ? (
         <Pressable style={estilos.avisoErro} onPress={() => void carregarMapa()}>
-          <Text style={estilos.avisoErroTexto}>{erro} Toque para tentar novamente.</Text>
+          <Text style={estilos.avisoErroTexto}>
+            {erro} Toque para tentar novamente.
+          </Text>
         </Pressable>
       ) : null}
 
       <View style={estilos.legenda}>
         <View style={estilos.legendaItem}>
-          <View style={[estilos.bolinha, { backgroundColor: Brand.azulPrincipal }]} />
+          <View
+            style={[estilos.bolinha, { backgroundColor: Brand.azulPrincipal }]}
+          />
           <Text style={estilos.legendaTexto}>Sede</Text>
         </View>
         <View style={estilos.legendaItem}>
-          <View style={[estilos.bolinha, { backgroundColor: Brand.agendados }]} />
-          <Text style={estilos.legendaTexto}>Ordens ({agendamentosNoMapa.length})</Text>
+          <View
+            style={[estilos.bolinha, { backgroundColor: Brand.agendados }]}
+          />
+          <Text style={estilos.legendaTexto}>
+            Ordens ({agendamentosNoMapa.length})
+          </Text>
         </View>
       </View>
 
