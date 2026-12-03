@@ -45,6 +45,9 @@ export default function Header({
   const handleBack = onBackPress ?? (() => router.back());
   const handleProfile =
     onProfilePress ?? (() => router.navigate("/(tabs)/perfil"));
+  const handleNotifications =
+    onNotificationsPress ??
+    (() => router.navigate("/TelaNotificacao"));
   const avatar = initials ?? iniciais(usuario?.nome);
 
   return (
@@ -69,7 +72,7 @@ export default function Header({
 
         <View style={styles.actions}>
           <Pressable
-            onPress={onNotificationsPress}
+            onPress={handleNotifications}
             hitSlop={8}
             accessibilityRole="button"
             accessibilityLabel="Notificações"

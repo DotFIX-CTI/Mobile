@@ -218,3 +218,14 @@ export interface ConsultaCepResponse {
   latitude: number;
   longitude: number;
 }
+
+export interface Notificacao{
+  notificacaoID: number
+  // [DADOS DE TESTE] Título opcional usado pelas notificações mock.
+  // O `CardNotificacao` já aceita esse campo; sem ele, usa o padrão do card.
+  
+  // [INTEGRAÇÃO] Agendamento que a notificação representa.
+  // É o ID usado para abrir a tela src/app/(tabs)/agenda/[id].tsx.
+  agendamentoID?: number;
+  dataCriado: string;
+}

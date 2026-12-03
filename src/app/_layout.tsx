@@ -2,6 +2,7 @@ import { Stack, useRouter, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import React from "react";
 
 import { SessionProvider, useSession } from "@/auth/session";
 
