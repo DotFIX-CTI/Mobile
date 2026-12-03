@@ -8,6 +8,7 @@
     "scheme": "dotfixapp",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "com.dotfix.app",
       "icon": "./assets/expo.icon",
       "infoPlist": {
         "NSAppTransportSecurity": {
@@ -16,6 +17,7 @@
       }
     },
     "android": {
+      "package": "com.dotfix.app",
       "usesCleartextTraffic": true,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
@@ -54,7 +56,8 @@
           "locationWhenInUsePermission": "Permita que o DotFix use sua localização para exibir as ordens de serviço no mapa."
         }
       ],
-      "expo-image"
+      "expo-image",
+      "@react-native-google-signin/google-signin"
     ],
     "experiments": {
       "typedRoutes": true,

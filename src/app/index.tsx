@@ -26,7 +26,7 @@ import {
 
 export default function Login() {
   const router = useRouter();
-  const { entrar } = useSession();
+  const { entrar, entrarComGoogle } = useSession();
 
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -34,10 +34,13 @@ export default function Login() {
     "colaborador",
   );
   const [carregando, setCarregando] = useState(false);
+  const [carregandoGoogle, setCarregandoGoogle] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
 
+  const bloqueado = carregando || carregandoGoogle;
+
   async function acessar() {
-    if (carregando) return;
+    if (bloqueado) return;
 
     const emailLimpo = email.trim();
     if (!emailLimpo || !senha) {
@@ -70,6 +73,32 @@ export default function Login() {
     }
   }
 
+  async function acessarComGoogle() {
+    if (bloqueado) return;
+
+    setErro(null);
+    setCarregandoGoogle(true);
+
+    try {
+      const autenticado = await entrarComGoogle();
+      if (autenticado) {
+        router.replace("/(tabs)/agenda");
+      }
+    } catch (error) {
+      const mensagem =
+        error instanceof Error && error.message
+          ? error.message
+          : "Não foi possível entrar com o Google Workspace. Tente novamente.";
+
+      setErro(mensagem);
+      if (Platform.OS !== "web") {
+        Alert.alert("Erro no login Google", mensagem);
+      }
+    } finally {
+      setCarregandoGoogle(false);
+    }
+  }
+
   return (
     <Main background>
       <Image
@@ -87,6 +116,7 @@ export default function Login() {
             tipoAcesso === "colaborador" && estilo.opcaoBotaoAtivo,
           ]}
           onPress={() => setTipoAcesso("colaborador")}
+          disabled={bloqueado}
         >
           <Image
             style={estilo.imagemColaborador}
@@ -100,6 +130,7 @@ export default function Login() {
             tipoAcesso === "tecnico" && estilo.opcaoBotaoAtivo,
           ]}
           onPress={() => setTipoAcesso("tecnico")}
+          disabled={bloqueado}
         >
           <Image
             style={estilo.imagemTecnico}
@@ -134,7 +165,7 @@ export default function Login() {
             autoCorrect={false}
             autoComplete="email"
             textContentType="emailAddress"
-            editable={!carregando}
+            editable={!bloqueado}
           />
         </View>
         <View style={estilo.viewTextoInput}>
@@ -158,7 +189,7 @@ export default function Login() {
             autoCorrect={false}
             autoComplete="password"
             textContentType="password"
-            editable={!carregando}
+            editable={!bloqueado}
             returnKeyType="done"
             onSubmitEditing={acessar}
           />
@@ -167,6 +198,7 @@ export default function Login() {
           <Pressable
             style={estilo.botaoEsqueceuSenha}
             onPress={() => router.push("/esqueciminhasenha")}
+            disabled={bloqueado}
           >
             <Text style={estilo.textoEsqueceuSenha}>Esqueceu sua senha?</Text>
           </Pressable>
@@ -175,10 +207,10 @@ export default function Login() {
         <Pressable
           style={[
             estilo.botaoEntrar,
-            carregando && estilo.botaoEntrarDesabilitado,
+            bloqueado && estilo.botaoEntrarDesabilitado,
           ]}
           onPress={acessar}
-          disabled={carregando}
+          disabled={bloqueado}
         >
           {carregando ? (
             <ActivityIndicator color={Brand.white} size="small" />
@@ -198,22 +230,24 @@ export default function Login() {
           <View style={estilo.linha} />
         </View>
         <Pressable
-          style={estilo.botaoGoogle}
-          disabled={carregando}
-          onPress={() => {
-            const mensagem =
-              "O login com Google Workspace ainda não está disponível. Use seu e-mail e senha.";
-            setErro(mensagem);
-            if (Platform.OS !== "web") {
-              Alert.alert("Indisponível", mensagem);
-            }
-          }}
+          style={[
+            estilo.botaoGoogle,
+            bloqueado && estilo.botaoEntrarDesabilitado,
+          ]}
+          disabled={bloqueado}
+          onPress={acessarComGoogle}
         >
-          <Image
-            style={estilo.imagemGoogle}
-            source={require("@/assets/imgs/iconeGoogle.png")}
-          />
-          <Text style={estilo.textoGoogle}>Google Workspace CTI</Text>
+          {carregandoGoogle ? (
+            <ActivityIndicator color={Brand.azulPrincipal} size="small" />
+          ) : (
+            <>
+              <Image
+                style={estilo.imagemGoogle}
+                source={require("@/assets/imgs/iconeGoogle.png")}
+              />
+              <Text style={estilo.textoGoogle}>Google Workspace CTI</Text>
+            </>
+          )}
         </Pressable>
       </View>
     </Main>
