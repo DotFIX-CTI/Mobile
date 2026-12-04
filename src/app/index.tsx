@@ -26,7 +26,7 @@ import {
 
 export default function Login() {
   const router = useRouter();
-  const { entrar, entrarComGoogle } = useSession();
+  const { entrar, entrarComGoogle, sair } = useSession();
 
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -38,6 +38,29 @@ export default function Login() {
   const [erro, setErro] = useState<string | null>(null);
 
   const bloqueado = carregando || carregandoGoogle;
+
+  function normalizarTipo(value: string | null | undefined) {
+    return (value ?? "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+  }
+
+  function tipoCompativel(tipoNome: string | null | undefined) {
+    const tipo = normalizarTipo(tipoNome);
+    if (!tipo) return false;
+
+    if (tipoAcesso === "tecnico") {
+      return tipo.includes("tecnico") || tipo.includes("campo");
+    }
+
+    return (
+      tipo.includes("colaborador") ||
+      tipo.includes("adm") ||
+      tipo.includes("admin") ||
+      tipo.includes("gestor")
+    );
+  }
 
   async function acessar() {
     if (bloqueado) return;
@@ -56,7 +79,22 @@ export default function Login() {
     setCarregando(true);
 
     try {
-      await entrar({ email: emailLimpo, senha });
+      const usuario = await entrar({ email: emailLimpo, senha });
+      const nomeTipo = usuario?.tipoFuncionario?.nomeTipo;
+
+      if (nomeTipo && !tipoCompativel(nomeTipo)) {
+        await sair();
+        const mensagem =
+          tipoAcesso === "tecnico"
+            ? "Este usuário não é um técnico de campo. Selecione o tipo de acesso correto."
+            : "Este usuário não é colaborador/ADM. Selecione o tipo de acesso correto.";
+        setErro(mensagem);
+        if (Platform.OS !== "web") {
+          Alert.alert("Tipo de acesso incorreto", mensagem);
+        }
+        return;
+      }
+
       router.replace("/(tabs)/agenda");
     } catch (error) {
       const mensagem = getApiErrorMessage(
@@ -80,8 +118,22 @@ export default function Login() {
     setCarregandoGoogle(true);
 
     try {
-      const autenticado = await entrarComGoogle();
-      if (autenticado) {
+      const usuario = await entrarComGoogle();
+      if (usuario) {
+        const nomeTipo = usuario.tipoFuncionario?.nomeTipo;
+        if (nomeTipo && !tipoCompativel(nomeTipo)) {
+          await sair();
+          const mensagem =
+            tipoAcesso === "tecnico"
+              ? "Este usuário não é um técnico de campo. Selecione o tipo de acesso correto."
+              : "Este usuário não é colaborador/ADM. Selecione o tipo de acesso correto.";
+          setErro(mensagem);
+          if (Platform.OS !== "web") {
+            Alert.alert("Tipo de acesso incorreto", mensagem);
+          }
+          return;
+        }
+
         router.replace("/(tabs)/agenda");
       }
     } catch (error) {
@@ -107,7 +159,7 @@ export default function Login() {
       />
       <Text style={estilo.titulo}>Acesso ao Sistema</Text>
       <Text style={estilo.subtitulo}>
-        Gestão Integrada de Campo e Agendamentos Técnicos CTI
+        GestÃ£o Integrada de Campo e Agendamentos TÃ©cnicos CTI
       </Text>
       <View style={estilo.opcao}>
         <Pressable
@@ -136,7 +188,7 @@ export default function Login() {
             style={estilo.imagemTecnico}
             source={require("@/assets/imgs/iconeOpcaoTecnico.png")}
           />
-          <Text style={estilo.textoTecnico}>Técnico de Campo</Text>
+          <Text style={estilo.textoTecnico}>TÃ©cnico de Campo</Text>
         </Pressable>
       </View>
       <View style={estilo.login}>
@@ -144,7 +196,7 @@ export default function Login() {
           <Text style={estilo.textoInput}>
             {tipoAcesso === "colaborador"
               ? "Email do Colaborador"
-              : "Email do Técnico"}
+              : "Email do TÃ©cnico"}
           </Text>
         </View>
         <View style={estilo.inputContainer}>
@@ -155,6 +207,7 @@ export default function Login() {
           <TextInput
             style={estilo.Input}
             placeholder="Digite seu email..."
+            placeholderTextColor={Brand.cinza}
             value={email}
             onChangeText={(text) => {
               setEmail(text);
@@ -179,6 +232,7 @@ export default function Login() {
           <TextInput
             style={estilo.Input}
             placeholder="Digite sua senha..."
+            placeholderTextColor={Brand.cinza}
             value={senha}
             onChangeText={(text) => {
               setSenha(text);
@@ -267,44 +321,48 @@ const estilo = StyleSheet.create({
   logo: {
     width: 102,
     height: 43,
-    marginBottom: Spacing["7xl"],
+    marginBottom: Spacing["4xl"],
   },
 
   titulo: {
-    fontSize: FontSize["5xl"],
+    fontSize: FontSize["4xl"],
     fontWeight: FontWeight.bold,
     color: Brand.azulEscuro,
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.md,
+    textAlign: "center",
   },
 
   subtitulo: {
-    fontSize: FontSize.lg,
+    fontSize: FontSize.base,
     color: Brand.azulEscuro,
     opacity: 0.75,
     textAlign: "center",
     marginBottom: Spacing["4xl"],
+    lineHeight: 20,
   },
 
   opcao: {
     width: Layout.cardWidth,
-    height: 43,
+    height: 48,
     backgroundColor: Brand.fundoAzulado,
     flexDirection: "row",
     borderRadius: Radius.xl,
     alignItems: "center",
-    justifyContent: "center",
-    marginBottom: Spacing["6xl"],
+    justifyContent: "space-between",
+    paddingHorizontal: Spacing.xs,
+    marginBottom: Spacing["4xl"],
   },
 
   opcaoBotao: {
-    width: 160,
-    height: 29,
+    flex: 1,
+    height: 38,
     borderRadius: Radius.md,
     backgroundColor: Brand.transparent,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: Spacing.xs,
+    paddingHorizontal: Spacing.sm,
   },
 
   opcaoBotaoAtivo: {
@@ -312,31 +370,30 @@ const estilo = StyleSheet.create({
   },
 
   imagemColaborador: {
-    width: 17,
-    height: 17,
+    width: 18,
+    height: 18,
   },
 
   textoColaborador: {
-    fontSize: FontSize.xs,
-    fontWeight: FontWeight.bold,
+    fontSize: FontSize.sm,
+    fontWeight: FontWeight.semibold,
     color: Brand.azulPrincipal,
   },
 
   imagemTecnico: {
-    width: 17,
-    height: 17,
+    width: 18,
+    height: 18,
   },
 
   textoTecnico: {
-    fontSize: FontSize.xs,
-    fontWeight: FontWeight.bold,
+    fontSize: FontSize.sm,
+    fontWeight: FontWeight.semibold,
     color: Brand.azulPrincipal,
   },
 
   login: {
     backgroundColor: Brand.white,
     width: Layout.cardWidth,
-    minHeight: 348,
     justifyContent: "center",
     flexDirection: "column",
     borderRadius: Radius.lg,
@@ -344,71 +401,72 @@ const estilo = StyleSheet.create({
     borderWidth: 0.3,
     paddingLeft: Spacing["2xl"],
     paddingRight: Spacing["2xl"],
-    paddingTop: Spacing["4xl"],
+    paddingTop: Spacing["3xl"],
+    paddingBottom: Spacing["2xl"],
     ...Shadows.soft,
   },
 
   viewTextoInput: {
     flexDirection: "row",
     width: Layout.inputWidth,
-    height: 14,
     marginBottom: Spacing.sm,
   },
 
   textoInput: {
-    fontSize: FontSize.xs,
+    fontSize: FontSize.md,
     fontWeight: FontWeight.semibold,
     color: Brand.azulPrincipal,
   },
 
   inputContainer: {
     width: Layout.inputWidth,
-    height: 29,
+    height: Layout.inputHeight,
     position: "relative",
     justifyContent: "center",
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.xl,
   },
 
   Input: {
     width: Layout.inputWidth,
-    height: 29,
-    borderWidth: 2,
+    height: Layout.inputHeight,
+    borderWidth: 1.5,
     borderColor: Brand.bordaSuave,
-    borderRadius: Radius.sm,
-    fontSize: FontSize.xxs,
+    borderRadius: Radius.md,
+    fontSize: FontSize.base,
+    color: Brand.azulEscuro,
+    backgroundColor: Brand.white,
     paddingBottom: 0,
     paddingTop: 0,
-    paddingLeft: 28,
-    paddingRight: Spacing.md,
+    paddingLeft: 40,
+    paddingRight: Spacing.xl,
   },
 
   viewEsqueceuSenha: {
     width: Layout.inputWidth,
-    height: 15,
     flexDirection: "row",
     justifyContent: "flex-end",
     alignItems: "center",
-    marginBottom: Spacing["5xl"],
+    marginBottom: Spacing["3xl"],
   },
 
   botaoEsqueceuSenha: {
-    width: 107,
-    height: 15,
+    minHeight: 32,
     borderBottomWidth: 1,
     borderColor: Brand.azulPrincipal,
     justifyContent: "center",
     alignItems: "center",
+    paddingHorizontal: 2,
   },
 
   textoEsqueceuSenha: {
-    fontSize: FontSize.xxs,
+    fontSize: FontSize.sm,
     fontWeight: FontWeight.semibold,
     color: Brand.azulPrincipal,
   },
 
   textoErro: {
     width: Layout.inputWidth,
-    fontSize: FontSize.xs,
+    fontSize: FontSize.sm,
     color: Brand.atrasados,
     fontWeight: FontWeight.semibold,
     textAlign: "center",
@@ -418,8 +476,8 @@ const estilo = StyleSheet.create({
   botaoEntrar: {
     backgroundColor: Brand.azulPrincipal,
     width: Layout.inputWidth,
-    height: 39,
-    borderRadius: Radius.sm,
+    height: Layout.buttonHeight,
+    borderRadius: Radius.md,
     alignItems: "center",
     justifyContent: "center",
     flexDirection: "row",
@@ -431,19 +489,20 @@ const estilo = StyleSheet.create({
   },
 
   imagemEntrar: {
-    width: 17,
-    height: 17,
-    marginRight: Spacing.md,
+    width: 18,
+    height: 18,
+    marginRight: Spacing.sm,
   },
 
   textoEntrar: {
-    fontSize: FontSize.md,
+    fontSize: FontSize.lg,
+    fontWeight: FontWeight.semibold,
     color: Brand.white,
   },
 
   separacao: {
     width: Layout.inputWidth,
-    height: 18,
+    minHeight: 24,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
@@ -451,8 +510,8 @@ const estilo = StyleSheet.create({
   },
 
   linha: {
-    width: 102,
-    height: 2,
+    flex: 1,
+    height: 1.5,
     backgroundColor: Brand.bordaForte,
     borderRadius: Radius.xs,
   },
@@ -466,41 +525,46 @@ const estilo = StyleSheet.create({
 
   botaoGoogle: {
     width: Layout.inputWidth,
-    height: 39,
-    borderRadius: Radius.sm,
+    height: Layout.buttonHeight,
+    borderRadius: Radius.md,
     borderWidth: 1,
     borderColor: Brand.bordaForte,
     alignItems: "center",
     justifyContent: "center",
     flexDirection: "row",
-    marginBottom: Spacing["4xl"],
+    marginBottom: Spacing.lg,
   },
 
   imagemGoogle: {
-    width: 17,
-    height: 17,
-    marginRight: Spacing.md,
+    width: 18,
+    height: 18,
+    marginRight: Spacing.sm,
   },
 
   textoGoogle: {
-    fontSize: FontSize.md,
+    fontSize: FontSize.lg,
     color: Brand.azulPrincipal,
     fontWeight: FontWeight.semibold,
   },
 
   imagemEmail: {
-    width: 14,
-    height: 14,
+    width: 18,
+    height: 18,
     position: "absolute",
-    left: Spacing.md,
+    left: Spacing.xl,
+    top: 15,
     zIndex: 1,
   },
 
   imagemSenha: {
-    width: 10,
-    height: 14,
+    width: 14,
+    height: 18,
     position: "absolute",
-    left: Spacing.md,
+    left: Spacing.xl,
+    top: 15,
     zIndex: 1,
   },
 });
+
+
+

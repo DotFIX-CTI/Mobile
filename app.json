@@ -19,6 +19,11 @@
     "android": {
       "package": "com.dotfix.app",
       "usesCleartextTraffic": true,
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyDCMrdU-su5bCIB4L0ycnd4yowU5s0m78A"
+        }
+      },
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

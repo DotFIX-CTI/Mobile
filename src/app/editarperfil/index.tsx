@@ -81,7 +81,7 @@ export default function EditarPerfil() {
           setErro(
             getApiErrorMessage(
               error,
-              "Não foi possível carregar os dados do perfil.",
+              "NÃ£o foi possÃ­vel carregar os dados do perfil.",
             ),
           );
         }
@@ -100,8 +100,8 @@ export default function EditarPerfil() {
 
     if (!permissao.granted) {
       Alert.alert(
-        "Permissão necessária",
-        "Autorize o acesso às fotos para trocar a imagem do perfil.",
+        "PermissÃ£o necessÃ¡ria",
+        "Autorize o acesso Ã s fotos para trocar a imagem do perfil.",
       );
       return;
     }
@@ -135,7 +135,7 @@ export default function EditarPerfil() {
     }
 
     if (!emailLimpo.includes("@")) {
-      setErro("Informe um e-mail válido.");
+      setErro("Informe um e-mail vÃ¡lido.");
       return;
     }
 
@@ -160,7 +160,7 @@ export default function EditarPerfil() {
       router.back();
     } catch (error) {
       setErro(
-        getApiErrorMessage(error, "Não foi possível salvar as alterações."),
+        getApiErrorMessage(error, "NÃ£o foi possÃ­vel salvar as alteraÃ§Ãµes."),
       );
     } finally {
       setSalvando(false);
@@ -181,7 +181,7 @@ export default function EditarPerfil() {
           contentContainerStyle={estilos.scrollContent}
           showsVerticalScrollIndicator={false}
         >
-          <Text style={estilos.nome}>{usuario?.nome ?? "Funcionário"}</Text>
+          <Text style={estilos.nome}>{usuario?.nome ?? "FuncionÃ¡rio"}</Text>
           <Text style={estilos.email}>{usuario?.email ?? ""}</Text>
 
           <View style={estilos.viewMudarDados}>
@@ -210,7 +210,7 @@ export default function EditarPerfil() {
             <Text style={estilos.tituloMudarDados}>Editar Perfil</Text>
 
             <View style={estilos.ViewInput}>
-              <Text style={estilos.label}>Nome do funcionário</Text>
+              <Text style={estilos.label}>Nome do funcionÃ¡rio</Text>
               <TextInput
                 style={estilos.input}
                 value={nome}
@@ -254,12 +254,20 @@ export default function EditarPerfil() {
                       setTipoFuncionarioID(String(value))
                     }
                     enabled={!salvando}
+                    style={estilos.picker}
+                    dropdownIconColor={Brand.azulPrincipal}
                   >
+                    <Picker.Item
+                      label="Selecione a especialidade"
+                      value=""
+                      color={Brand.cinza}
+                    />
                     {tipos.map((tipo) => (
                       <Picker.Item
                         key={tipo.tipoFuncionarioID}
                         label={tipo.nomeTipo}
                         value={String(tipo.tipoFuncionarioID)}
+                        color={Brand.azulEscuro}
                       />
                     ))}
                   </Picker>
@@ -290,7 +298,7 @@ export default function EditarPerfil() {
                   source={require("@/assets/imgs/Mapa.png")}
                 />
                 <Text style={estilos.textoLocalizacao} numberOfLines={2}>
-                  {equipe?.enderecoAtual?.trim() || "Endereço não informado"}
+                  {equipe?.enderecoAtual?.trim() || "EndereÃ§o nÃ£o informado"}
                 </Text>
               </View>
             </View>
@@ -315,7 +323,7 @@ export default function EditarPerfil() {
                   source={require("@/assets/imgs/SalvarAlteracao.png")}
                 />
                 <Text style={estilos.textoBotaoSalvarAlteracao}>
-                  Salvar alterações
+                  Salvar alteraÃ§Ãµes
                 </Text>
               </>
             )}
@@ -393,42 +401,52 @@ const estilos = StyleSheet.create({
     paddingTop: 90,
   },
   tituloMudarDados: {
-    fontSize: FontSize["5xl"],
+    fontSize: FontSize["4xl"],
     fontWeight: FontWeight.bold,
     marginBottom: Spacing["4xl"],
   },
   ViewInput: {
     width: Layout.inputWidth,
-    minHeight: 57,
+    minHeight: 80,
     flexDirection: "column",
     justifyContent: "flex-start",
     marginBottom: Spacing.sm,
   },
   label: {
     color: Brand.azulPrincipal,
-    fontSize: FontSize.xs,
+    fontSize: FontSize.md,
     fontWeight: FontWeight.semibold,
     marginBottom: Spacing.sm,
     marginLeft: Spacing.xxs,
   },
   input: {
-    borderWidth: 0.3,
+    borderWidth: 1,
     borderColor: Brand.bordaForte,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.md,
     width: Layout.inputWidth,
-    height: 29,
+    height: Layout.inputHeight,
     paddingTop: 0,
     paddingBottom: 0,
-    paddingLeft: Spacing.md,
+    paddingHorizontal: Spacing.xl,
+    fontSize: FontSize.base,
     color: Brand.azulEscuro,
+    backgroundColor: Brand.white,
   },
   select: {
-    borderWidth: 0.3,
+    borderWidth: 1,
     borderColor: Brand.bordaForte,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.md,
     width: Layout.inputWidth,
-    height: 40,
+    minHeight: Layout.inputHeight,
     justifyContent: "center",
+    backgroundColor: Brand.white,
+    overflow: "hidden",
+  },
+  picker: {
+    width: "100%",
+    height: Layout.inputHeight,
+    color: Brand.azulEscuro,
+    backgroundColor: Brand.white,
   },
   viewEquipe: {
     borderWidth: 0.3,
@@ -492,8 +510,8 @@ const estilos = StyleSheet.create({
   },
   BotaoSalvarAlteracao: {
     width: Layout.inputWidth,
-    height: 39,
-    borderRadius: Radius.sm,
+    height: Layout.buttonHeight,
+    borderRadius: Radius.md,
     backgroundColor: Brand.azulPrincipal,
     justifyContent: "center",
     alignItems: "center",
@@ -504,13 +522,13 @@ const estilos = StyleSheet.create({
     opacity: 0.65,
   },
   iconeBotaoSalvarAlteracao: {
-    width: 17,
-    height: 17,
-    marginRight: Spacing.xs,
+    width: 20,
+    height: 20,
+    marginRight: Spacing.sm,
   },
   textoBotaoSalvarAlteracao: {
     color: Brand.white,
-    fontSize: FontSize.md,
+    fontSize: FontSize.xl,
     fontWeight: FontWeight.semibold,
   },
 });

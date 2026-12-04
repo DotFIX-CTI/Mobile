@@ -16,6 +16,8 @@ export function setUnauthorizedHandler(handler: (() => void) | null): void {
   unauthorizedHandler = handler;
 }
 
+
+console.log(getApiBaseUrl());
 // eslint-disable-next-line import/no-named-as-default-member -- axios expõe `create` no export default
 export const http = axios.create({
   baseURL: getApiBaseUrl(),
@@ -24,6 +26,7 @@ export const http = axios.create({
     Accept: "application/json",
   },
 });
+
 
 http.interceptors.request.use((config) => {
   if (authToken) {

@@ -5,6 +5,8 @@ import type { LoginRequest, TokenResponse } from "@/types/dominio";
 export async function login(credenciais: LoginRequest): Promise<TokenResponse> {
   const { data } = await http.post<TokenResponse>("Autenticacao/login", credenciais);
 
+  console.log(data)
+
   if (!data?.token) {
     throw new ApiError("server", "Token de autenticação não retornado pelo servidor.");
   }

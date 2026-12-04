@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
     borderColor: Brand.borda,
     backgroundColor: Brand.white,
     color: Brand.azulEscuro,
-    fontSize: FontSize.lg,
+    fontSize: FontSize.xl,
   },
   erroTexto: {
     color: Brand.atrasados,

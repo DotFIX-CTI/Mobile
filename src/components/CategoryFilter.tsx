@@ -1,7 +1,6 @@
 import {
   CircleAlert,
   CircleCheck,
-  History,
   Hourglass,
   List,
   type LucideIcon,
@@ -42,18 +41,11 @@ const CATEGORIAS: {
     Icon: List,
   },
   {
-    key: "agendados",
-    label: "Agendados",
+    key: "anteriores",
+    label: "Concluídos",
     color: Brand.agendados,
     tint: Brand.verdeClaro,
     Icon: CircleCheck,
-  },
-  {
-    key: "anteriores",
-    label: "Anteriores",
-    color: Brand.anteriores,
-    tint: Brand.azulTint,
-    Icon: History,
   },
   {
     key: "pendentes",
@@ -71,7 +63,7 @@ const CATEGORIAS: {
   },
 ];
 
-const SIZE = 44;
+const SIZE = 48;
 
 type ChipProps = {
   item: (typeof CATEGORIAS)[number];
@@ -113,7 +105,7 @@ function Chip({ item, active, onPress }: ChipProps) {
         accessibilityState={{ selected: active }}
         accessibilityLabel={item.label}
       >
-        <item.Icon color={iconColor} size={22} strokeWidth={2.2} />
+        <item.Icon color={iconColor} size={24} strokeWidth={2.2} />
         <Animated.Text numberOfLines={1} style={[styles.label, labelStyle]}>
           {item.label}
         </Animated.Text>
@@ -168,7 +160,7 @@ const styles = StyleSheet.create({
   },
   label: {
     color: Brand.white,
-    fontSize: FontSize.xl,
+    fontSize: FontSize["2xl"],
     fontWeight: FontWeight.bold,
   },
 });

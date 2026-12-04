@@ -27,8 +27,8 @@ export type SessionStatus = "restoring" | "authenticated" | "anonymous";
 interface SessionContextValue {
   status: SessionStatus;
   usuario: Funcionario | null;
-  entrar: (credenciais: LoginRequest) => Promise<void>;
-  entrarComGoogle: () => Promise<boolean>;
+  entrar: (credenciais: LoginRequest) => Promise<Funcionario | null>;
+  entrarComGoogle: () => Promise<Funcionario | null>;
   sair: () => Promise<void>;
   /** Atualiza os dados do usuário logado (após editar o perfil, por exemplo). */
   atualizarUsuario: (usuario: Funcionario) => Promise<void>;
@@ -97,10 +97,11 @@ export function SessionProvider({ children }: PropsWithChildren) {
   }, []);
 
   const entrar = useCallback(
-    async (credenciais: LoginRequest) => {
+    async (credenciais: LoginRequest): Promise<Funcionario | null> => {
       try {
         const sessao = await login(credenciais);
         await aplicarSessao(sessao);
+        return sessao.usuario;
       } catch (error) {
         throw toApiError(error);
       }
@@ -108,7 +109,7 @@ export function SessionProvider({ children }: PropsWithChildren) {
     [aplicarSessao],
   );
 
-  const entrarComGoogle = useCallback(async (): Promise<boolean> => {
+  const entrarComGoogle = useCallback(async (): Promise<Funcionario | null> => {
     try {
       if (!GOOGLE_WEB_CLIENT_ID) {
         throw new Error(
@@ -120,12 +121,12 @@ export function SessionProvider({ children }: PropsWithChildren) {
       const response = await GoogleSignin.signIn();
 
       if (response.type !== "success" || !response.data.idToken) {
-        return false;
+        return null;
       }
 
       const sessao = await loginComGoogle(response.data.idToken);
       await aplicarSessao(sessao);
-      return true;
+      return sessao.usuario;
     } catch (error: unknown) {
       const googleError = error as { code?: string; message?: string };
 
@@ -133,7 +134,7 @@ export function SessionProvider({ children }: PropsWithChildren) {
         googleError?.code === statusCodes.SIGN_IN_CANCELLED ||
         googleError?.code === statusCodes.IN_PROGRESS
       ) {
-        return false;
+        return null;
       }
 
       if (googleError?.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {

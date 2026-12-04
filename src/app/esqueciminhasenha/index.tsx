@@ -86,23 +86,26 @@ export default function EsqueciMinhaSenha() {
       </Text>
       <View style={estilos.viewDeRecuperar}>
         <Text style={estilos.label}>Email do Colaborador</Text>
-        <Image
-          style={estilos.imagemTextInput}
-          source={require("@/assets/imgs/arroba.png")}
-        />
-        <TextInput
-          style={estilos.input}
-          placeholder="Digite seu email..."
-          value={email}
-          onChangeText={(text) => {
-            setEmail(text);
-            if (erro) setErro(null);
-          }}
-          keyboardType="email-address"
-          autoCapitalize="none"
-          autoCorrect={false}
-          editable={!carregando}
-        />
+        <View style={estilos.inputWrapper}>
+          <Image
+            style={estilos.imagemTextInput}
+            source={require("@/assets/imgs/arroba.png")}
+          />
+          <TextInput
+            style={estilos.input}
+            placeholder="Digite seu email..."
+            placeholderTextColor={Brand.cinza}
+            value={email}
+            onChangeText={(text) => {
+              setEmail(text);
+              if (erro) setErro(null);
+            }}
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoCorrect={false}
+            editable={!carregando}
+          />
+        </View>
         {erro ? <Text style={estilos.textoErro}>{erro}</Text> : null}
         <Pressable
           style={[
@@ -156,24 +159,25 @@ const estilos = StyleSheet.create({
   },
 
   titulo: {
-    fontSize: FontSize["5xl"],
+    fontSize: FontSize["4xl"],
     fontWeight: FontWeight.bold,
     color: Brand.azulEscuro,
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.md,
+    textAlign: "center",
   },
 
   subtitulo: {
-    fontSize: FontSize.lg,
+    fontSize: FontSize.base,
     textAlign: "center",
     color: Brand.azulEscuro,
     opacity: 0.75,
-    marginBottom: 92,
+    marginBottom: Spacing["6xl"],
+    lineHeight: 20,
   },
 
   viewDeRecuperar: {
     backgroundColor: Brand.white,
     width: Layout.cardWidth,
-    minHeight: 141,
     padding: Spacing["2xl"],
     borderWidth: 0.3,
     borderColor: Brand.bordaForte,
@@ -186,34 +190,47 @@ const estilos = StyleSheet.create({
   label: {
     color: Brand.azulPrincipal,
     fontWeight: FontWeight.semibold,
-    fontSize: FontSize.xs,
+    fontSize: FontSize.md,
     marginBottom: Spacing.sm,
+  },
+
+  inputWrapper: {
+    position: "relative",
+    justifyContent: "center",
+    width: Layout.inputWidth,
+    height: Layout.inputHeight,
+    marginBottom: Spacing.xl,
   },
 
   imagemTextInput: {
     position: "absolute",
-    left: 21,
-    top: 42,
+    left: Spacing.xl,
+    top: 15,
+    width: 18,
+    height: 18,
+    zIndex: 1,
   },
 
   input: {
     borderColor: Brand.bordaSuave,
-    borderWidth: 0.7,
-    borderRadius: Radius.sm,
+    borderWidth: 1.5,
+    borderRadius: Radius.md,
     paddingBottom: 0,
     paddingTop: 0,
-    paddingLeft: 25,
-    fontSize: FontSize.xxs,
+    paddingLeft: 40,
+    paddingRight: Spacing.xl,
+    fontSize: FontSize.base,
+    color: Brand.azulEscuro,
+    backgroundColor: Brand.white,
     width: Layout.inputWidth,
-    height: 29,
-    marginBottom: Spacing.xl,
+    height: Layout.inputHeight,
   },
 
   textoErro: {
     width: Layout.inputWidth,
     marginBottom: Spacing.md,
     color: Brand.atrasados,
-    fontSize: FontSize.xs,
+    fontSize: FontSize.sm,
     fontWeight: FontWeight.semibold,
     textAlign: "center",
   },
@@ -224,39 +241,39 @@ const estilos = StyleSheet.create({
 
   botaoEsqueceu: {
     width: Layout.inputWidth,
-    height: 39,
+    height: Layout.buttonHeight,
     backgroundColor: Brand.azulPrincipal,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.md,
     justifyContent: "center",
     alignItems: "center",
     flexDirection: "row",
   },
 
   imagemBotaoEsqueceu: {
-    width: 17,
-    height: 17,
+    width: 18,
+    height: 18,
     marginRight: Spacing.sm,
   },
 
   textoBotaoEsqueceu: {
-    fontSize: FontSize.md,
+    fontSize: FontSize.lg,
     fontWeight: FontWeight.semibold,
     color: Brand.white,
   },
 
   viewBotaoVoltar: {
     width: Layout.cardWidth,
-    height: 40,
+    height: 48,
     flexDirection: "row",
     justifyContent: "flex-start",
   },
 
   botaoVoltar: {
-    width: 145,
-    height: 39,
+    width: 155,
+    height: 48,
     borderWidth: 1.4,
     borderColor: Brand.azulPrincipal,
-    borderRadius: Radius.sm,
+    borderRadius: Radius.md,
     backgroundColor: Brand.white,
     alignItems: "center",
     justifyContent: "center",
@@ -264,13 +281,13 @@ const estilos = StyleSheet.create({
   },
 
   imagemBotaoVoltar: {
-    width: 17,
-    height: 17,
+    width: 18,
+    height: 18,
     marginRight: Spacing.xs,
   },
 
   textoBotaoVoltar: {
-    fontSize: FontSize.xs,
+    fontSize: FontSize.base,
     fontWeight: FontWeight.bold,
     color: Brand.azulPrincipal,
   },

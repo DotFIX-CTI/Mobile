@@ -188,11 +188,11 @@ const estilos = StyleSheet.create({
   },
 
   titulo: {
-    fontSize: FontSize["5xl"],
+    fontSize: FontSize["4xl"],
     fontWeight: FontWeight.bold,
     color: Brand.azulEscuro,
     textAlign: "center",
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.md,
   },
 
   subtitulo: {
@@ -200,17 +200,17 @@ const estilos = StyleSheet.create({
     color: Brand.azulEscuro,
     opacity: 0.75,
     textAlign: "center",
-    marginBottom: 64,
+    marginBottom: Spacing["6xl"],
+    lineHeight: 20,
   },
 
   viewCodigo: {
     width: Layout.cardWidth,
-    minHeight: 151,
     backgroundColor: Brand.white,
     borderRadius: Radius.lg,
     borderWidth: 0.3,
     borderColor: Brand.bordaForte,
-    padding: Spacing.xl,
+    padding: Spacing["2xl"],
     justifyContent: "center",
     marginBottom: Spacing["4xl"],
     ...Shadows.soft,
@@ -218,44 +218,45 @@ const estilos = StyleSheet.create({
 
   label: {
     color: Brand.azulPrincipal,
-    fontSize: FontSize.xs,
+    fontSize: FontSize.md,
     fontWeight: FontWeight.semibold,
     marginBottom: Spacing.sm,
   },
 
   inputs: {
     width: Layout.inputWidth,
-    height: 39,
     flexDirection: "row",
     justifyContent: "space-between",
     marginBottom: Spacing["2xl"],
   },
 
   input: {
-    width: 39,
-    height: 39,
-    borderRadius: Radius.sm,
-    borderWidth: 0.7,
+    width: 44,
+    height: 48,
+    borderRadius: Radius.md,
+    borderWidth: 1.5,
     borderColor: Brand.bordaSuave,
     paddingBottom: 0,
     paddingTop: 0,
     paddingHorizontal: 0,
-    fontSize: FontSize.xl,
+    fontSize: FontSize["2xl"],
+    fontWeight: FontWeight.semibold,
     color: Brand.azulEscuro,
+    backgroundColor: Brand.white,
   },
 
   textoErro: {
     marginBottom: Spacing.lg,
     color: Brand.atrasados,
-    fontSize: FontSize.xs,
+    fontSize: FontSize.sm,
     fontWeight: FontWeight.semibold,
     textAlign: "center",
   },
 
   botaoValidar: {
     width: Layout.inputWidth,
-    height: 39,
-    borderRadius: Radius.sm,
+    height: Layout.buttonHeight,
+    borderRadius: Radius.md,
     backgroundColor: Brand.azulPrincipal,
     flexDirection: "row",
     alignItems: "center",
@@ -263,27 +264,28 @@ const estilos = StyleSheet.create({
   },
 
   imagemBotaoValidar: {
-    width: 17,
-    height: 17,
+    width: 18,
+    height: 18,
     marginRight: Spacing.sm,
   },
 
   textoBotaoValidar: {
-    fontSize: FontSize.md,
+    fontSize: FontSize.lg,
+    fontWeight: FontWeight.semibold,
     color: Brand.white,
   },
 
   viewBotoes: {
     width: Layout.cardWidth,
-    height: 40,
+    height: 48,
     flexDirection: "row",
     justifyContent: "space-between",
   },
 
   botaoVoltarLogin: {
-    width: 145,
-    height: 39,
-    borderRadius: Radius.sm,
+    width: 148,
+    height: 48,
+    borderRadius: Radius.md,
     borderWidth: 1.5,
     borderColor: Brand.azulPrincipal,
     flexDirection: "row",
@@ -293,36 +295,36 @@ const estilos = StyleSheet.create({
   },
 
   imagemBotaoVoltarLogin: {
-    width: 17,
-    height: 17,
+    width: 18,
+    height: 18,
     marginRight: Spacing.xs,
   },
 
   textoBotaoVoltarLogin: {
-    fontSize: FontSize.xs,
+    fontSize: FontSize.base,
     fontWeight: FontWeight.bold,
     color: Brand.azulPrincipal,
   },
 
   botaoReenviarCodigo: {
-    width: 145,
-    height: 39,
+    width: 148,
+    height: 48,
     flexDirection: "row",
-    borderRadius: Radius.sm,
+    borderRadius: Radius.md,
     backgroundColor: Brand.azulPrincipal,
     alignItems: "center",
     justifyContent: "center",
   },
 
   imagemBotaoReenviarCodigo: {
-    width: 17,
-    height: 17,
+    width: 18,
+    height: 18,
     marginRight: Spacing.xs,
   },
 
   textoBotaoReenviarCodigo: {
     color: Brand.white,
     fontWeight: FontWeight.bold,
-    fontSize: FontSize.xs,
+    fontSize: FontSize.base,
   },
 });

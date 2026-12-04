@@ -1,4 +1,4 @@
-import * as Location from "expo-location";
+﻿import * as Location from "expo-location";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { CalendarSync, CircleCheck } from "lucide-react-native";
 import { useCallback, useEffect, useState } from "react";
@@ -28,13 +28,13 @@ import {
 } from "@/constants/theme";
 import { corDoStatus } from "@/service/agenda-status";
 import { getApiErrorMessage } from "@/service/api-error";
-import { formatarHora } from "@/service/dates";
 import {
   atualizarAgendamento,
   obterAgendamento,
 } from "@/service/endpoints/agendamentos";
 import { listarStatusAgendamento } from "@/service/endpoints/catalogos";
 import { distanciaKm, formatarDistancia } from "@/service/geo";
+import { formatarDataHora } from "@/service/dates";
 import type { Agendamento } from "@/types/dominio";
 import React from "react";
 
@@ -58,7 +58,7 @@ export default function OrdemDetalheScreen() {
 
   const carregar = useCallback(async () => {
     if (!Number.isFinite(agendamentoID)) {
-      setErro("Ordem de serviço inválida.");
+      setErro("Ordem de serviÃ§o invÃ¡lida.");
       setCarregando(false);
       return;
     }
@@ -73,7 +73,7 @@ export default function OrdemDetalheScreen() {
       setErro(
         getApiErrorMessage(
           error,
-          "Não foi possível carregar a ordem de serviço.",
+          "NÃ£o foi possÃ­vel carregar a ordem de serviÃ§o.",
         ),
       );
     } finally {
@@ -119,7 +119,7 @@ export default function OrdemDetalheScreen() {
           ),
         );
       } catch {
-        // Distância é apenas informativa; falhas silenciosas são aceitáveis.
+        // DistÃ¢ncia Ã© apenas informativa; falhas silenciosas sÃ£o aceitÃ¡veis.
       }
     })();
 
@@ -134,8 +134,8 @@ export default function OrdemDetalheScreen() {
     const equipeID = agendamento.equipe?.equipeID;
     if (!equipeID) {
       Alert.alert(
-        "Equipe não definida",
-        "Não é possível concluir uma ordem de serviço sem equipe.",
+        "Equipe nÃ£o definida",
+        "NÃ£o Ã© possÃ­vel concluir uma ordem de serviÃ§o sem equipe.",
       );
       return;
     }
@@ -154,7 +154,7 @@ export default function OrdemDetalheScreen() {
         ) ?? status.find((item) => item.statusAgendamentoID === 1);
 
       if (!concluido) {
-        throw new Error("Status 'Concluído' não cadastrado na API.");
+        throw new Error("Status 'ConcluÃ­do' nÃ£o cadastrado na API.");
       }
 
       await atualizarAgendamento(agendamento.agendamentoID, {
@@ -175,11 +175,11 @@ export default function OrdemDetalheScreen() {
         statusAgendamentoID: concluido.statusAgendamentoID,
       });
 
-      Alert.alert("Ordem concluída", "A ordem de serviço foi concluída.");
+      Alert.alert("Ordem concluÃ­da", "A ordem de serviÃ§o foi concluÃ­da.");
       router.navigate("/(tabs)/agenda");
     } catch (error) {
       Alert.alert(
-        "Não foi possível concluir",
+        "NÃ£o foi possÃ­vel concluir",
         getApiErrorMessage(error, "Tente novamente."),
       );
     } finally {
@@ -195,7 +195,7 @@ export default function OrdemDetalheScreen() {
 
     Alert.alert(
       "Concluir ordem",
-      "Deseja realmente marcar esta ordem de serviço como concluída?",
+      "Deseja realmente marcar esta ordem de serviÃ§o como concluÃ­da?",
       [
         { text: "Cancelar", style: "cancel" },
         { text: "Concluir", onPress: () => void concluir() },
@@ -210,7 +210,7 @@ export default function OrdemDetalheScreen() {
       {carregando ? (
         <View style={styles.estado}>
           <ActivityIndicator color={Brand.azulPrincipal} size="large" />
-          <Text style={styles.estadoTexto}>Carregando ordem de serviço...</Text>
+          <Text style={styles.estadoTexto}>Carregando ordem de serviÃ§o...</Text>
         </View>
       ) : erro ? (
         <View style={styles.estado}>
@@ -231,10 +231,10 @@ export default function OrdemDetalheScreen() {
 
           <ServiceCard
             categoria={
-              agendamento.equipe?.nomeEquipe ?? "Serviço técnico especializado"
+              agendamento.equipe?.nomeEquipe ?? "ServiÃ§o tÃ©cnico especializado"
             }
             titulo={agendamento.nomeServico}
-            horaInicio={formatarHora(agendamento.dataAgendamento)}
+            dataHora={formatarDataHora(agendamento.dataAgendamento)}
             prazo={agendamento.statusAgendamento?.nomeStatus ?? "Agendado"}
             prazoColor={corDoStatus(agendamento.statusAgendamento?.nomeStatus)}
           />
@@ -247,7 +247,7 @@ export default function OrdemDetalheScreen() {
 
           <DescriptionCard
             descricao={
-              agendamento.descricao?.trim() || "Sem descrição informada."
+              agendamento.descricao?.trim() || "Sem descriÃ§Ã£o informada."
             }
           />
 
@@ -317,14 +317,15 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   botaoTentar: {
-    paddingHorizontal: Spacing["4xl"],
-    paddingVertical: Spacing.lg,
+    minHeight: 48,
+    justifyContent: "center",
+    paddingHorizontal: Spacing["5xl"],
     borderRadius: Radius.md,
     backgroundColor: Brand.azulPrincipal,
   },
   botaoTentarTexto: {
     color: Brand.white,
-    fontSize: FontSize.base,
+    fontSize: FontSize.lg,
     fontWeight: FontWeight.bold,
   },
   justificativa: {
@@ -350,3 +351,6 @@ const styles = StyleSheet.create({
     marginTop: Spacing.md,
   },
 });
+
+
+

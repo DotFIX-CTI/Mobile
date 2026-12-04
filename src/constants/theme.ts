@@ -82,18 +82,18 @@ export const Radius = {
  */
 export const FontSize = {
   xxs: 10,
-  xs: 11,
-  sm: 12,
-  md: 13,
-  base: 14,
-  lg: 15,
-  xl: 16,
-  "2xl": 17,
-  "3xl": 18,
-  "4xl": 20,
-  "5xl": 23,
-  "6xl": 26,
-  "7xl": 29,
+  xs: 12,
+  sm: 13,
+  md: 14,
+  base: 15,
+  lg: 16,
+  xl: 17,
+  "2xl": 18,
+  "3xl": 19,
+  "4xl": 22,
+  "5xl": 26,
+  "6xl": 28,
+  "7xl": 30,
   "8xl": 34,
 } as const;
 
@@ -177,7 +177,11 @@ export const Shadows = {
 export const Layout = {
   maxContentWidth: 800,
   screenPadding: Spacing["4xl"],
-  authPadding: 29,
+  authPadding: 24,
   cardWidth: 335,
   inputWidth: 306,
+  /** Altura mínima confortável para toque em inputs (mobile). */
+  inputHeight: 48,
+  /** Altura mínima confortável para toque em botões (mobile). */
+  buttonHeight: 48,
 } as const;

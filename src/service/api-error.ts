@@ -93,6 +93,7 @@ export function toApiError(error: unknown): ApiError {
     }
 
     const response = error.response;
+    console.log(error)
     if (!response) {
       const message = __DEV__
         ? `Não foi possível conectar ao servidor (${getApiBaseUrl()}). Verifique a rede e se a API está rodando.`

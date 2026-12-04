@@ -21,7 +21,7 @@ export default function SearchBar({
 
   return (
     <View style={styles.container}>
-      <Search color={iconColor} size={26} strokeWidth={2.2} />
+      <Search color={iconColor} size={20} strokeWidth={2.2} />
 
       <TextInput
         value={value}
@@ -43,9 +43,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: Spacing.md,
-    height: 52,
+    height: 48,
     paddingLeft: Spacing["3xl"],
-    paddingRight: Spacing.xs,
+    paddingRight: Spacing.md,
     borderRadius: Radius.pill,
     borderWidth: 1,
     borderColor: Brand.borda,
@@ -54,8 +54,9 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    fontSize: FontSize.xl,
+    fontSize: FontSize.base,
     color: Brand.azulEscuro,
+    paddingVertical: 0,
     ...({ outlineStyle: "none" } as object),
   },
 });

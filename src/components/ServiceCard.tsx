@@ -1,4 +1,4 @@
-import { Clock } from "lucide-react-native";
+﻿import { Clock } from "lucide-react-native";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
@@ -14,7 +14,7 @@ import {
 type ServiceCardProps = {
   categoria: string;
   titulo: string;
-  horaInicio: string;
+  dataHora: string;
   prazo: string;
   prazoColor?: string;
 };
@@ -22,7 +22,7 @@ type ServiceCardProps = {
 export default function ServiceCard({
   categoria,
   titulo,
-  horaInicio,
+  dataHora,
   prazo,
   prazoColor = Brand.pendentes,
 }: ServiceCardProps) {
@@ -42,9 +42,13 @@ export default function ServiceCard({
       </View>
 
       <View style={styles.timeBox}>
-        <Text style={styles.timeLabel}>Hora de Início do serviço:</Text>
-        <Text style={styles.time}>{horaInicio}</Text>
-        <Clock color={Brand.azulPrincipal} size={32} strokeWidth={2.2} />
+        <View style={styles.timeIconWrap}>
+          <Clock color={Brand.azulPrincipal} size={22} strokeWidth={2.2} />
+        </View>
+        <View style={styles.timeTextWrap}>
+          <Text style={styles.timeLabel}>Data e hora do serviço</Text>
+          <Text style={styles.time}>{dataHora}</Text>
+        </View>
       </View>
     </View>
   );
@@ -94,19 +98,33 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: Spacing.lg,
     marginTop: Spacing.lg,
-    padding: Spacing.lg,
+    paddingVertical: Spacing.lg,
+    paddingHorizontal: Spacing.xl,
     borderRadius: Radius.lg,
-    borderWidth: 2,
+    borderWidth: 1.5,
     borderColor: Brand.azulClaro,
+    backgroundColor: Brand.fundoAzulado,
+  },
+  timeIconWrap: {
+    width: 40,
+    height: 40,
+    borderRadius: Radius.md,
+    backgroundColor: Brand.white,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  timeTextWrap: {
+    flex: 1,
+    gap: 2,
   },
   timeLabel: {
-    color: Brand.azulEscuro,
-    fontSize: FontSize.lg,
+    color: Brand.textoSecundario,
+    fontSize: FontSize.sm,
     fontWeight: FontWeight.semibold,
   },
   time: {
     color: Brand.azulPrincipal,
-    fontSize: FontSize["6xl"],
-    fontWeight: FontWeight.semibold,
+    fontSize: FontSize["2xl"],
+    fontWeight: FontWeight.bold,
   },
 });

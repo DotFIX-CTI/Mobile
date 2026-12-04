@@ -10,7 +10,10 @@ import {
   Radius,
   Spacing,
 } from "@/constants/theme";
-import { classificarAgendamento } from "@/service/agenda-status";
+import {
+  classificarAgendamento,
+  isAgendamentoCancelado,
+} from "@/service/agenda-status";
 import { getApiErrorMessage } from "@/service/api-error";
 import {
   listarAgendamentos,
@@ -54,7 +57,7 @@ export default function AgendaScreen() {
   const { usuario } = useSession();
 
   const [search, setSearch] = useState("");
-  const [categoria, setCategoria] = useState<Categoria>("agendados");
+  const [categoria, setCategoria] = useState<Categoria>("todos");
   const [agendamentos, setAgendamentos] = useState<Agendamento[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [atualizando, setAtualizando] = useState(false);
@@ -101,6 +104,8 @@ export default function AgendaScreen() {
 
     return agendamentos
       .filter((agendamento) => {
+        if (isAgendamentoCancelado(agendamento)) return false;
+
         if (
           categoria !== "todos" &&
           classificarAgendamento(agendamento) !== categoria
@@ -217,14 +222,15 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   botaoTentar: {
-    paddingHorizontal: Spacing["4xl"],
-    paddingVertical: Spacing.lg,
+    minHeight: 48,
+    justifyContent: "center",
+    paddingHorizontal: Spacing["5xl"],
     borderRadius: Radius.md,
     backgroundColor: Brand.azulPrincipal,
   },
   botaoTentarTexto: {
     color: Brand.white,
-    fontSize: FontSize.base,
+    fontSize: FontSize.lg,
     fontWeight: FontWeight.bold,
   },
 });

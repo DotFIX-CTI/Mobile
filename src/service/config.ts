@@ -60,3 +60,4 @@ export function getApiBaseUrl(): string {
   }
   return `${resolveLanOrigin()}/api/`;
 }
+

@@ -16,21 +16,25 @@ function normalizar(value: string | null | undefined): string {
     .toLowerCase();
 }
 
+export function isAgendamentoCancelado(agendamento: Agendamento): boolean {
+  return normalizar(agendamento.statusAgendamento?.nomeStatus).includes(
+    "cancel",
+  );
+}
+
 /** Traduz o status textual da API para as categorias exibidas na agenda. */
 export function classificarAgendamento(
   agendamento: Agendamento,
 ): Exclude<CategoriaAgenda, "todos"> {
   const status = normalizar(agendamento.statusAgendamento?.nomeStatus);
 
-  if (
-    status.includes("conclu") ||
-    status.includes("finaliz") ||
-    status.includes("cancel")
-  ) {
+  if (status.includes("conclu") || status.includes("finaliz")) {
     return "anteriores";
   }
 
-  if (status.includes("atras")) return "atrasados";
+  if (status.includes("cancel") || status.includes("atras")) {
+    return "atrasados";
+  }
 
   if (
     status.includes("reagend") ||
@@ -52,7 +56,7 @@ export function corDaCategoria(
 ): string {
   switch (categoria) {
     case "anteriores":
-      return Brand.anteriores;
+      return Brand.agendados;
     case "pendentes":
       return Brand.pendentes;
     case "atrasados":

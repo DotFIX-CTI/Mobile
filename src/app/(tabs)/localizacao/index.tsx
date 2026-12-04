@@ -1,4 +1,4 @@
-import * as Location from "expo-location";
+﻿import * as Location from "expo-location";
 import { useFocusEffect } from "expo-router";
 import React, {
   useCallback,
@@ -27,7 +27,11 @@ import {
   Radius,
   Spacing,
 } from "@/constants/theme";
-import { corDoStatus } from "@/service/agenda-status";
+import {
+  classificarAgendamento,
+  corDaCategoria,
+  isAgendamentoCancelado,
+} from "@/service/agenda-status";
 import { getApiErrorMessage } from "@/service/api-error";
 import { formatarDataHora } from "@/service/dates";
 import {
@@ -81,7 +85,7 @@ export default function Local() {
   const { usuario } = useSession();
   const mapaRef = useRef<MapView>(null);
 
-  // Garante que o enquadramento inicial aconteça apenas uma vez.
+  // Garante que o enquadramento inicial aconteÃ§a apenas uma vez.
   const enquadrouRef = useRef(false);
 
   const [localizacao, setLocalizacao] = useState<Regiao | null>(null);
@@ -105,7 +109,7 @@ export default function Local() {
       setAgendamentos(listaAgendamentos);
       setSedes(listaSedes);
     } catch (error) {
-      setErro(getApiErrorMessage(error, "Não foi possível carregar o mapa."));
+      setErro(getApiErrorMessage(error, "NÃ£o foi possÃ­vel carregar o mapa."));
     } finally {
       setCarregando(false);
     }
@@ -117,23 +121,38 @@ export default function Local() {
     }, [carregarMapa]),
   );
 
-  // Busca a localização do aparelho ao abrir a tela.
+  // Busca a localizaÃ§Ã£o do aparelho ao abrir a tela.
   useFocusEffect(
     useCallback(() => {
       let ativo = true;
 
       void (async () => {
         try {
-          const { status } = await Location.requestForegroundPermissionsAsync();
-
-          if (status !== "granted") {
-            Alert.alert("Atenção", "Permissão de localização negada!");
+          const servicosAtivos = await Location.hasServicesEnabledAsync();
+          if (!servicosAtivos) {
+            Alert.alert(
+              "LocalizaÃ§Ã£o desativada",
+              "Ative o GPS/localizaÃ§Ã£o do celular para mostrar sua posiÃ§Ã£o no mapa.",
+            );
             return;
           }
 
-          const posicao = await Location.getCurrentPositionAsync({
-            accuracy: Location.Accuracy.High,
-          });
+          const { status } = await Location.requestForegroundPermissionsAsync();
+
+          if (status !== "granted") {
+            Alert.alert(
+              "PermissÃ£o necessÃ¡ria",
+              "Permita o acesso Ã  localizaÃ§Ã£o para mostrar sua posiÃ§Ã£o no mapa.",
+            );
+            return;
+          }
+
+          const ultimaPosicao = await Location.getLastKnownPositionAsync();
+          const posicao =
+            ultimaPosicao ??
+            (await Location.getCurrentPositionAsync({
+              accuracy: Location.Accuracy.Balanced,
+            }));
 
           if (!ativo) return;
 
@@ -144,7 +163,7 @@ export default function Local() {
             longitudeDelta: 0.01,
           });
         } catch {
-          // Mantém a região padrão caso o GPS não esteja disponível.
+          // MantÃ©m a regiÃ£o padrÃ£o caso o GPS nÃ£o esteja disponÃ­vel.
         } finally {
           if (ativo) setGpsResolvido(true);
         }
@@ -158,10 +177,30 @@ export default function Local() {
 
   const agendamentosNoMapa = useMemo(
     () =>
-      agendamentos.filter((item) =>
-        coordenadaValida(item.latitude, item.longitude),
-      ),
+      agendamentos.filter((item) => {
+        if (!coordenadaValida(item.latitude, item.longitude)) return false;
+        if (isAgendamentoCancelado(item)) return false;
+
+        const categoria = classificarAgendamento(item);
+        return categoria === "pendentes" || categoria === "atrasados";
+      }),
     [agendamentos],
+  );
+
+  const totalAtrasados = useMemo(
+    () =>
+      agendamentosNoMapa.filter(
+        (item) => classificarAgendamento(item) === "atrasados",
+      ).length,
+    [agendamentosNoMapa],
+  );
+
+  const totalPendentes = useMemo(
+    () =>
+      agendamentosNoMapa.filter(
+        (item) => classificarAgendamento(item) === "pendentes",
+      ).length,
+    [agendamentosNoMapa],
   );
 
   const sedesNoMapa = useMemo(
@@ -176,9 +215,9 @@ export default function Local() {
     [sedes],
   );
 
-  // Enquadramento inicial, executado UMA única vez:
-  // 1) se achou a localização do usuário, foca nela;
-  // 2) senão, enquadra as sedes e ordens (quando já carregadas).
+  // Enquadramento inicial, executado UMA Ãºnica vez:
+  // 1) se achou a localizaÃ§Ã£o do usuÃ¡rio, foca nela;
+  // 2) senÃ£o, enquadra as sedes e ordens (quando jÃ¡ carregadas).
   useEffect(() => {
     if (!mapaPronto || !gpsResolvido || enquadrouRef.current) return;
 
@@ -219,16 +258,31 @@ export default function Local() {
 
   async function centralizarLocalizacao() {
     try {
-      const { status } = await Location.requestForegroundPermissionsAsync();
-
-      if (status !== "granted") {
-        Alert.alert("Atenção", "Permissão de localização negada!");
+      const servicosAtivos = await Location.hasServicesEnabledAsync();
+      if (!servicosAtivos) {
+        Alert.alert(
+          "LocalizaÃ§Ã£o desativada",
+          "Ative o GPS/localizaÃ§Ã£o do celular e tente novamente.",
+        );
         return;
       }
 
-      const posicao = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.High,
-      });
+      const { status } = await Location.requestForegroundPermissionsAsync();
+
+      if (status !== "granted") {
+        Alert.alert(
+          "PermissÃ£o necessÃ¡ria",
+          "Permita o acesso Ã  localizaÃ§Ã£o para centralizar o mapa.",
+        );
+        return;
+      }
+
+      const ultimaPosicao = await Location.getLastKnownPositionAsync();
+      const posicao =
+        ultimaPosicao ??
+        (await Location.getCurrentPositionAsync({
+          accuracy: Location.Accuracy.Balanced,
+        }));
 
       const novaLocalizacao: Regiao = {
         latitude: posicao.coords.latitude,
@@ -237,10 +291,13 @@ export default function Local() {
         longitudeDelta: 0.01,
       };
 
-      // Não altera o estado: apenas move a câmera, sem disparar outros efeitos.
+      setLocalizacao(novaLocalizacao);
       mapaRef.current?.animateToRegion(novaLocalizacao, 800);
     } catch {
-      Alert.alert("Erro", "Não foi possível atualizar sua localização.");
+      Alert.alert(
+        "Erro",
+        "NÃ£o foi possÃ­vel obter sua localizaÃ§Ã£o. Verifique se o GPS estÃ¡ ativo e tente em um local com sinal.",
+      );
     }
   }
 
@@ -267,21 +324,26 @@ export default function Local() {
             pinColor={Brand.azulPrincipal}
           />
         ))}
+        {agendamentosNoMapa.map((agendamento) => {
+          const categoria = classificarAgendamento(agendamento) as
+            | "pendentes"
+            | "atrasados";
 
-        {agendamentosNoMapa.map((agendamento) => (
-          <Marker
-            key={`agendamento-${agendamento.agendamentoID}`}
-            coordinate={{
-              latitude: Number(agendamento.latitude),
-              longitude: Number(agendamento.longitude),
-            }}
-            title={`FIX-${agendamento.agendamentoID} • ${agendamento.nomeCliente}`}
-            description={`${agendamento.nomeServico} • ${formatarDataHora(
-              agendamento.dataAgendamento,
-            )}`}
-            pinColor={corDoStatus(agendamento.statusAgendamento?.nomeStatus)}
-          />
-        ))}
+          return (
+            <Marker
+              key={`agendamento-${agendamento.agendamentoID}`}
+              coordinate={{
+                latitude: Number(agendamento.latitude),
+                longitude: Number(agendamento.longitude),
+              }}
+              title={`FIX-${agendamento.agendamentoID} – ${agendamento.nomeCliente}`}
+              description={`${agendamento.nomeServico} – ${formatarDataHora(
+                agendamento.dataAgendamento,
+              )}`}
+              pinColor={corDaCategoria(categoria)}
+            />
+          );
+        })}
       </MapView>
 
       {carregando ? (
@@ -303,19 +365,24 @@ export default function Local() {
       ) : null}
 
       <View style={estilos.legenda}>
+        <Text style={estilos.legendaTitulo}>Ordens no mapa</Text>
         <View style={estilos.legendaItem}>
           <View
             style={[estilos.bolinha, { backgroundColor: Brand.azulPrincipal }]}
           />
-          <Text style={estilos.legendaTexto}>Sede</Text>
+          <Text style={estilos.legendaTexto}>Sedes ({sedesNoMapa.length})</Text>
         </View>
         <View style={estilos.legendaItem}>
           <View
-            style={[estilos.bolinha, { backgroundColor: Brand.agendados }]}
+            style={[estilos.bolinha, { backgroundColor: Brand.pendentes }]}
           />
-          <Text style={estilos.legendaTexto}>
-            Ordens ({agendamentosNoMapa.length})
-          </Text>
+          <Text style={estilos.legendaTexto}>Pendentes ({totalPendentes})</Text>
+        </View>
+        <View style={estilos.legendaItem}>
+          <View
+            style={[estilos.bolinha, { backgroundColor: Brand.atrasados }]}
+          />
+          <Text style={estilos.legendaTexto}>Atrasados ({totalAtrasados})</Text>
         </View>
       </View>
 
@@ -323,7 +390,7 @@ export default function Local() {
         style={estilos.botao}
         onPress={() => void centralizarLocalizacao()}
         accessibilityRole="button"
-        accessibilityLabel="Centralizar mapa na minha localização"
+        accessibilityLabel="Centralizar mapa na minha localizaÃ§Ã£o"
       >
         <Image
           source={require("@/assets/imgs/iconeLocalizacao.png")}
@@ -393,6 +460,12 @@ const estilos = StyleSheet.create({
     height: 10,
     borderRadius: Radius.xs,
   },
+  legendaTitulo: {
+    color: Brand.azulEscuro,
+    fontSize: FontSize.sm,
+    fontWeight: FontWeight.bold,
+    marginBottom: Spacing.xs,
+  },
   legendaTexto: {
     color: Brand.azulEscuro,
     fontSize: FontSize.sm,
@@ -415,3 +488,5 @@ const estilos = StyleSheet.create({
     height: 30,
   },
 });
+
+

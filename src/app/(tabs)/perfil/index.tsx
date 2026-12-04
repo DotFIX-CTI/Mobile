@@ -273,8 +273,8 @@ const estilos = StyleSheet.create({
 
   botaoSair: {
     width: Layout.inputWidth,
-    height: 39,
-    borderRadius: Radius.sm,
+    height: Layout.buttonHeight,
+    borderRadius: Radius.md,
     justifyContent: "center",
     alignItems: "center",
     backgroundColor: Brand.atrasados,
@@ -283,14 +283,14 @@ const estilos = StyleSheet.create({
   },
 
   imagemBotaoSair: {
-    height: 17,
-    width: 17,
+    height: 20,
+    width: 20,
     marginRight: Spacing.sm,
   },
 
   textoBotaoSair: {
     color: Brand.white,
-    fontSize: FontSize.md,
+    fontSize: FontSize.xl,
     fontWeight: FontWeight.semibold,
   },
 });
