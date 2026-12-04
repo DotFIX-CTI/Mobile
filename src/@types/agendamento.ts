@@ -12,12 +12,17 @@ export interface agendamento{
     estado: string;
     complemento: string;
     numero: string;
-    equipeID: number;
+    equipe: Equipe;
     dataAgendamento: Date; 
-    statusAgendamento: statusAgendamento;
+    statusAgendamento: StatusAgendamento;
 }
 
-export interface statusAgendamento{
+export interface StatusAgendamento{
     statusID: number;
     nomeStatus: string;
+}
+
+export interface Equipe {
+  equipeID: number;
+  nomeEquipe: string;
 }

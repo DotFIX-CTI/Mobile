@@ -10,5 +10,13 @@ async listar(): Promise<agendamento[]> {
         return resposta.data;
     },
 
-async solicitarReagendamento(agendamentoID: number): Promise<void> {
+  async solicitarReagendamento(
+    agendamentoID: number,
+    justificativa: string,
+  ): Promise<void> {
+    await api.patch(`agendamento/${agendamentoID}/solicitar-reagendamento`, {
+      justificativa,
+    });
+  },
+
 }

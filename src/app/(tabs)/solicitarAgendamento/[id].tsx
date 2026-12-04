@@ -1,21 +1,62 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { ArrowLeft, BoxSelect, Check } from "lucide-react-native";
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Check } from "lucide-react-native";
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 
 import { Brand } from "@/constants/theme";
 import OrderStatusBar from "@/components/OrderStatusBar";
 import ServiceCard from "@/components/ServiceCard";
 import Card from "@/components/Card";
 import { useState } from "react";
+import { agendamentoService } from "@/service/agendamentoService";
 
 export default function SolicitarAgendamentoScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [checked, setChecked] = useState(false);
+  const [justificativa, setJustificativa] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  async function handleSubmit() {
+    const agendamentoID = Number(id);
+    const motivo = justificativa.trim();
+
+    if (!Number.isInteger(agendamentoID) || agendamentoID <= 0) {
+      setErrorMessage("Não foi possível identificar o agendamento.");
+      return;
+    }
+
+    if (!motivo || !checked || isSubmitting) {
+      return;
+    }
+
+    setIsSubmitting(true);
+    setErrorMessage("");
+
+    try {
+      await agendamentoService.solicitarReagendamento(agendamentoID, motivo);
+      router.replace("/(tabs)/agenda/");
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Não foi possível solicitar o reagendamento. Tente novamente.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <OrderStatusBar protocolo={`FIX-${id}`} status="Em execução" />
+      <OrderStatusBar agendamentoID={Number(id)} status="Em execução" />
       <ServiceCard
         categoria="Serviço Técnico Especializado"
         titulo="Link Dedicado 10Gbps"
@@ -24,7 +65,14 @@ export default function SolicitarAgendamentoScreen() {
       />
     <Card>
       <Text style={styles.labelCardJustificativa}>Justificativa</Text>
-      <TextInput placeholder="Digite a justificativa aqui..." style={styles.textInput} multiline/>
+      <TextInput
+        accessibilityLabel="Justificativa do reagendamento"
+        placeholder="Digite a justificativa aqui..."
+        style={styles.textInput}
+        value={justificativa}
+        onChangeText={setJustificativa}
+        multiline
+      />
     </Card>
 
     <Card>
@@ -47,17 +95,26 @@ export default function SolicitarAgendamentoScreen() {
     <Pressable
         accessibilityRole="button"
         accessibilityLabel="Solicitar reagendamento"
-        disabled={!checked} // Desabilitar o botão se não estiver marcado
-        onPress={() =>
-          router.push("/(tabs)/agenda/")}
+        disabled={!checked || !justificativa.trim() || isSubmitting}
+        onPress={handleSubmit}
         style={({ pressed }) => [
           styles.button,
-          {opacity: checked ? 1 : 0.5} ,// Diminuir a opacidade se não estiver marcado
+          {
+            opacity:
+              checked && justificativa.trim() && !isSubmitting ? 1 : 0.5,
+          },
           pressed && styles.buttonPressed,
         ]}
       >
-        <Text style={styles.buttonText}>Confirmar Solicitacao</Text>
+        <Text style={styles.buttonText}>
+          {isSubmitting ? "Enviando..." : "Confirmar solicitação"}
+        </Text>
       </Pressable>
+      {errorMessage ? (
+        <Text accessibilityRole="alert" style={styles.errorText}>
+          {errorMessage}
+        </Text>
+      ) : null}
 
     </ScrollView>
   );
@@ -136,5 +193,9 @@ const styles = StyleSheet.create({
   descriptionCard: {
     fontSize: 14,
     color: Brand.textoSecundario,
+  },
+  errorText: {
+    color: Brand.atrasados,
+    fontSize: 14,
   },
 });

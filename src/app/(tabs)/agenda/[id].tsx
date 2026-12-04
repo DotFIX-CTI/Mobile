@@ -35,7 +35,7 @@ export default function OrdemDetalheScreen() {
    onPress={() => {
      router.push({
      pathname: "/(tabs)/solicitarAgendamento/[id]",
-     params: { id: "9482" },
+     params: { id },
    });
   }}
 

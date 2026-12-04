@@ -1,20 +1,33 @@
 import { Info } from 'lucide-react-native';
 import { StyleSheet, Text, View } from 'react-native';
-
 import { Brand } from '@/constants/theme';
-import { agendamento } from '@/@types/agendamento';
 
-export default function OrderStatusBar({ agendamentoID, statusAgendamento }: agendamento) {
+interface OrderStatusBarProps {
+  agendamentoID?: number;
+  statusAgendamento?: { nomeStatus: string };
+  protocolo?: string;
+  status?: string;
+}
+
+export default function OrderStatusBar({
+  agendamentoID,
+  statusAgendamento,
+  protocolo,
+  status,
+}: OrderStatusBarProps) {
+  const protocoloLabel = protocolo ?? (agendamentoID ? `OS #${agendamentoID}` : '');
+  const statusLabel = statusAgendamento?.nomeStatus ?? status ?? '';
+
   return (
     <View style={styles.container}>
       <View style={styles.left}>
         <Info color={Brand.white} size={28} strokeWidth={2} />
-        <Text style={styles.protocolo}>OS #{agendamentoID}</Text>
+        <Text style={styles.protocolo}>{protocoloLabel}</Text>
       </View>
 
       <View style={styles.statusPill}>
         {/* toUpperCase: o design mostra "EM EXECUÇÃO" em maiúsculas */}
-        <Text style={styles.statusText}>{status.toUpperCase()}</Text>
+        <Text style={styles.statusText}>{statusLabel.toUpperCase()}</Text>
       </View>
     </View>
   );
