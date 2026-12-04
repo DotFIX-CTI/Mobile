@@ -41,7 +41,7 @@ export default function TelaNotificacao({
   // [DADOS DE TESTE] Enquanto não há integração com a API, usa as notificações
   // mock definidas acima para que a lista não apareça vazia.
   // Original: notificacoes = [],
-  notificacoes = NOTIFICACOES_TESTE,
+  notificacoes = [],
 }: TelaNotificacaoProps) {
   const router = useRouter();
 

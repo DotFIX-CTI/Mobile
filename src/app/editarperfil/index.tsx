@@ -1,4 +1,3 @@
-import { Picker } from "@react-native-picker/picker";
 import * as ImagePicker from "expo-image-picker";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
@@ -18,6 +17,7 @@ import {
 import { useSession } from "@/auth/session";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import Select from "@/components/Select";
 import {
   Brand,
   FontSize,
@@ -210,7 +210,7 @@ export default function EditarPerfil() {
             <Text style={estilos.tituloMudarDados}>Editar Perfil</Text>
 
             <View style={estilos.ViewInput}>
-              <Text style={estilos.label}>Nome do funcionÃ¡rio</Text>
+              <Text style={estilos.label}>Nome do funcionario</Text>
               <TextInput
                 style={estilos.input}
                 value={nome}
@@ -244,35 +244,18 @@ export default function EditarPerfil() {
 
             <View style={estilos.ViewInput}>
               <Text style={estilos.label}>Especialidade</Text>
-              <View style={estilos.select}>
-                {carregando ? (
-                  <ActivityIndicator color={Brand.azulPrincipal} size="small" />
-                ) : (
-                  <Picker
-                    selectedValue={tipoFuncionarioID}
-                    onValueChange={(value) =>
-                      setTipoFuncionarioID(String(value))
-                    }
-                    enabled={!salvando}
-                    style={estilos.picker}
-                    dropdownIconColor={Brand.azulPrincipal}
-                  >
-                    <Picker.Item
-                      label="Selecione a especialidade"
-                      value=""
-                      color={Brand.cinza}
-                    />
-                    {tipos.map((tipo) => (
-                      <Picker.Item
-                        key={tipo.tipoFuncionarioID}
-                        label={tipo.nomeTipo}
-                        value={String(tipo.tipoFuncionarioID)}
-                        color={Brand.azulEscuro}
-                      />
-                    ))}
-                  </Picker>
-                )}
-              </View>
+              <Select
+                value={tipoFuncionarioID}
+                onChange={(value) => setTipoFuncionarioID(value)}
+                options={tipos.map((tipo) => ({
+                  label: tipo.nomeTipo,
+                  value: String(tipo.tipoFuncionarioID),
+                }))}
+                placeholder="Selecione a especialidade"
+                disabled={salvando}
+                loading={carregando}
+                accessibilityLabel="Especialidade"
+              />
             </View>
           </View>
 
@@ -323,7 +306,7 @@ export default function EditarPerfil() {
                   source={require("@/assets/imgs/SalvarAlteracao.png")}
                 />
                 <Text style={estilos.textoBotaoSalvarAlteracao}>
-                  Salvar alteraÃ§Ãµes
+                  Salvar alteração
                 </Text>
               </>
             )}
@@ -429,22 +412,6 @@ const estilos = StyleSheet.create({
     paddingBottom: 0,
     paddingHorizontal: Spacing.xl,
     fontSize: FontSize.base,
-    color: Brand.azulEscuro,
-    backgroundColor: Brand.white,
-  },
-  select: {
-    borderWidth: 1,
-    borderColor: Brand.bordaForte,
-    borderRadius: Radius.md,
-    width: Layout.inputWidth,
-    minHeight: Layout.inputHeight,
-    justifyContent: "center",
-    backgroundColor: Brand.white,
-    overflow: "hidden",
-  },
-  picker: {
-    width: "100%",
-    height: Layout.inputHeight,
     color: Brand.azulEscuro,
     backgroundColor: Brand.white,
   },
