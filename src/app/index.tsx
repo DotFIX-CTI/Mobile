@@ -195,8 +195,13 @@ export default function Login() {
         <View style={estilo.viewTextoInput}>
           <Text style={estilo.textoInput}>
             {tipoAcesso === "colaborador"
+<<<<<<< HEAD
               ? "Email do Colaborador"
               : "Email do TÃ©cnico"}
+=======
+              ? "E-mail do Colaborador"
+              : "E-mail do Técnico"}
+>>>>>>> e6d5f06 (feat:AcabouSoSubirParaMain)
           </Text>
         </View>
         <View style={estilo.inputContainer}>
@@ -206,7 +211,11 @@ export default function Login() {
           />
           <TextInput
             style={estilo.Input}
+<<<<<<< HEAD
             placeholder="Digite seu email..."
+=======
+            placeholder="Digite seu e-mail..."
+>>>>>>> e6d5f06 (feat:AcabouSoSubirParaMain)
             placeholderTextColor={Brand.cinza}
             value={email}
             onChangeText={(text) => {

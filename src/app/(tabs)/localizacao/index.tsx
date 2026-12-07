@@ -131,8 +131,13 @@ export default function Local() {
           const servicosAtivos = await Location.hasServicesEnabledAsync();
           if (!servicosAtivos) {
             Alert.alert(
+<<<<<<< HEAD
               "LocalizaÃ§Ã£o desativada",
               "Ative o GPS/localizaÃ§Ã£o do celular para mostrar sua posiÃ§Ã£o no mapa.",
+=======
+              "Localização desativada",
+              "Ative o GPS/localização do celular para mostrar sua posição no mapa.",
+>>>>>>> e6d5f06 (feat:AcabouSoSubirParaMain)
             );
             return;
           }
@@ -141,8 +146,13 @@ export default function Local() {
 
           if (status !== "granted") {
             Alert.alert(
+<<<<<<< HEAD
               "PermissÃ£o necessÃ¡ria",
               "Permita o acesso Ã  localizaÃ§Ã£o para mostrar sua posiÃ§Ã£o no mapa.",
+=======
+              "Permissão necessária",
+              "Permita o acesso à localização para mostrar sua posição no mapa.",
+>>>>>>> e6d5f06 (feat:AcabouSoSubirParaMain)
             );
             return;
           }
@@ -261,8 +271,13 @@ export default function Local() {
       const servicosAtivos = await Location.hasServicesEnabledAsync();
       if (!servicosAtivos) {
         Alert.alert(
+<<<<<<< HEAD
           "LocalizaÃ§Ã£o desativada",
           "Ative o GPS/localizaÃ§Ã£o do celular e tente novamente.",
+=======
+          "Localização desativada",
+          "Ative o GPS/localização do celular e tente novamente.",
+>>>>>>> e6d5f06 (feat:AcabouSoSubirParaMain)
         );
         return;
       }
@@ -271,8 +286,13 @@ export default function Local() {
 
       if (status !== "granted") {
         Alert.alert(
+<<<<<<< HEAD
           "PermissÃ£o necessÃ¡ria",
           "Permita o acesso Ã  localizaÃ§Ã£o para centralizar o mapa.",
+=======
+          "Permissão necessária",
+          "Permita o acesso à localização para centralizar o mapa.",
+>>>>>>> e6d5f06 (feat:AcabouSoSubirParaMain)
         );
         return;
       }
@@ -296,7 +316,11 @@ export default function Local() {
     } catch {
       Alert.alert(
         "Erro",
+<<<<<<< HEAD
         "NÃ£o foi possÃ­vel obter sua localizaÃ§Ã£o. Verifique se o GPS estÃ¡ ativo e tente em um local com sinal.",
+=======
+        "Não foi possível obter sua localização. Verifique se o GPS está ativo e tente em um local com sinal.",
+>>>>>>> e6d5f06 (feat:AcabouSoSubirParaMain)
       );
     }
   }

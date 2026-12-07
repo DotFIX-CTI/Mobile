@@ -10,17 +10,22 @@ import {
   Radius,
   Spacing,
 } from "@/constants/theme";
+<<<<<<< HEAD
 import {
   classificarAgendamento,
   isAgendamentoCancelado,
 } from "@/service/agenda-status";
 import { getApiErrorMessage } from "@/service/api-error";
+=======
+>>>>>>> e6d5f06 (feat:AcabouSoSubirParaMain)
 import {
-  listarAgendamentos,
-  listarAgendamentosPorEquipe,
-  listarAgendamentosPorFuncionario,
-} from "@/service/endpoints/agendamentos";
-import type { Agendamento, Funcionario } from "@/types/dominio";
+  classificarAgendamento,
+  isAgendamentoCancelado,
+} from "@/service/agenda-status";
+import { getApiErrorMessage } from "@/service/api-error";
+import { listarAgendamentosDoUsuario } from "@/service/endpoints/agendamentos";
+import { sincronizarNotificacoes } from "@/service/notificacoes";
+import type { Agendamento } from "@/types/dominio";
 import { useFocusEffect, useRouter } from "expo-router";
 import React, { useCallback, useMemo, useState } from "react";
 import {
@@ -32,25 +37,6 @@ import {
   Text,
   View,
 } from "react-native";
-
-async function buscarAgendamentos(
-  usuario: Funcionario,
-): Promise<Agendamento[]> {
-  if (usuario.equipeID != null) {
-    return listarAgendamentosPorEquipe(usuario.equipeID);
-  }
-
-  const tipo = usuario.tipoFuncionario?.nomeTipo?.toLowerCase() ?? "";
-  if (
-    tipo.includes("admin") ||
-    tipo.includes("colaborador") ||
-    tipo.includes("gestor")
-  ) {
-    return listarAgendamentos();
-  }
-
-  return listarAgendamentosPorFuncionario(usuario.funcionarioID);
-}
 
 export default function AgendaScreen() {
   const router = useRouter();
@@ -71,8 +57,11 @@ export default function AgendaScreen() {
       setErro(null);
 
       try {
-        const lista = await buscarAgendamentos(usuario);
+        const lista = await listarAgendamentosDoUsuario(usuario);
         setAgendamentos(lista);
+
+        // Agendamentos novos (criados no web) viram cards de notificação.
+        void sincronizarNotificacoes(usuario, lista).catch(() => undefined);
       } catch (error) {
         setErro(
           getApiErrorMessage(

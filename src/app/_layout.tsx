@@ -1,8 +1,7 @@
 import { Stack, useRouter, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import React from "react";
 
 import { SessionProvider, useSession } from "@/auth/session";
 
@@ -52,6 +51,8 @@ function RootNavigator() {
       <Stack.Screen name="mudarsenha/index" />
 
       <Stack.Screen name="(tabs)" />
+
+      <Stack.Screen name="TelaNotificacao/index" />
 
       <Stack.Screen name="editarperfil/index" />
     </Stack>

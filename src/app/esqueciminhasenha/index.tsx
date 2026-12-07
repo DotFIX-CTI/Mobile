@@ -82,10 +82,14 @@ export default function EsqueciMinhaSenha() {
       />
       <Text style={estilos.titulo}>Esqueci minha senha</Text>
       <Text style={estilos.subtitulo}>
-        Informe seu email corporativo para receber um código de recuperação
+        Informe seu e-mail corporativo para receber um código de recuperação.
       </Text>
       <View style={estilos.viewDeRecuperar}>
+<<<<<<< HEAD
         <Text style={estilos.label}>Email do Colaborador</Text>
+=======
+        <Text style={estilos.label}>E-mail do Colaborador</Text>
+>>>>>>> e6d5f06 (feat:AcabouSoSubirParaMain)
         <View style={estilos.inputWrapper}>
           <Image
             style={estilos.imagemTextInput}
@@ -93,7 +97,11 @@ export default function EsqueciMinhaSenha() {
           />
           <TextInput
             style={estilos.input}
+<<<<<<< HEAD
             placeholder="Digite seu email..."
+=======
+            placeholder="Digite seu e-mail..."
+>>>>>>> e6d5f06 (feat:AcabouSoSubirParaMain)
             placeholderTextColor={Brand.cinza}
             value={email}
             onChangeText={(text) => {

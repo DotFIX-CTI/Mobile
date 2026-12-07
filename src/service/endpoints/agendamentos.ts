@@ -5,6 +5,7 @@ import type {
   ConfirmarReagendamentoRequest,
   ConsultaCepResponse,
   CriarAgendamentoRequest,
+  Funcionario,
   SolicitarReagendamentoRequest,
   SugestaoRequest,
   SugestaoResponse,
@@ -34,6 +35,30 @@ export async function listarAgendamentosPorFuncionario(
     { signal },
   );
   return data;
+}
+
+/**
+ * Lista os agendamentos visíveis para o usuário logado:
+ * equipe do funcionário, todos (perfis de gestão) ou apenas os do próprio funcionário.
+ */
+export async function listarAgendamentosDoUsuario(
+  usuario: Funcionario,
+  signal?: AbortSignal,
+): Promise<Agendamento[]> {
+  if (usuario.equipeID != null) {
+    return listarAgendamentosPorEquipe(usuario.equipeID, signal);
+  }
+
+  const tipo = usuario.tipoFuncionario?.nomeTipo?.toLowerCase() ?? "";
+  if (
+    tipo.includes("admin") ||
+    tipo.includes("colaborador") ||
+    tipo.includes("gestor")
+  ) {
+    return listarAgendamentos(signal);
+  }
+
+  return listarAgendamentosPorFuncionario(usuario.funcionarioID, signal);
 }
 
 export async function listarReagendamentosPendentes(

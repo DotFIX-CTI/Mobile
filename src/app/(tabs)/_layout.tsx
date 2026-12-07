@@ -22,7 +22,6 @@ export default function TabsLayout() {
       <Tabs.Screen name="perfil" options={{ title: "Equipe" }} />
 
       <Tabs.Screen name="localizacao" options={{ title: "Local" }} />
-
     </Tabs>
   );
 }

@@ -111,7 +111,7 @@ export default function CodigoRecuperarSenha() {
       <Text style={estilos.subtitulo}>
         {email
           ? `Enviamos o código para ${email}. Verifique também a caixa de spam.`
-          : "O envio pode demorar até dois minutos, verifique a caixa de spam."}
+          : "O envio pode demorar até dois minutos. Verifique também a caixa de spam."}
       </Text>
       <View style={estilos.viewCodigo}>
         <Text style={estilos.label}>Código</Text>

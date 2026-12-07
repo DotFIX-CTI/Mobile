@@ -20,8 +20,8 @@ export function distanciaKm(
   return R * c;
 }
 
-/** Formata a distância para exibição (`12,4 Km`). */
+/** Formata a distância para exibição (`12,4 km`). */
 export function formatarDistancia(distancia: number | null): string {
-  if (distancia === null || !Number.isFinite(distancia)) return "-- Km";
-  return `${distancia.toFixed(1).replace(".", ",")} Km`;
+  if (distancia === null || !Number.isFinite(distancia)) return "-- km";
+  return `${distancia.toFixed(1).replace(".", ",")} km`;
 }

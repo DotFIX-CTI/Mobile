@@ -84,8 +84,8 @@ export default function MudarSenha() {
       />
       <Text style={estilos.titulo}>Crie sua nova senha</Text>
       <Text style={estilos.subtitulo}>
-        Sua senha deve ter ao menos 8 dígitos e pelo menos um símbolo (!,@,#...)
-        e um número (1,2,3...)
+        Sua senha deve ter ao menos 8 caracteres, incluindo pelo menos um símbolo
+        (!, @, #...) e um número (1, 2, 3...).
       </Text>
       <View style={estilos.view}>
         <Text style={estilos.labelNovaSenha}>Nova Senha</Text>

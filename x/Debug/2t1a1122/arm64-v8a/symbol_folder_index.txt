@@ -1,0 +1,1 @@
+C:\Mobile\android\app\build\intermediates\cxx\Debug\2t1a1122\obj\arm64-v8a

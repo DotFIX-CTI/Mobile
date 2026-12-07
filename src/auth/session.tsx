@@ -15,6 +15,7 @@ import {
 import { toApiError } from "@/service/api-error";
 import { login, loginComGoogle } from "@/service/endpoints/autenticacao";
 import { setAuthToken, setUnauthorizedHandler } from "@/service/http";
+import { limparNotificacoes } from "@/service/notificacoes";
 import {
   clearSession,
   readSession,
@@ -87,7 +88,10 @@ export function SessionProvider({ children }: PropsWithChildren) {
     setToken(null);
     setUsuario(null);
     setStatus("anonymous");
-    await clearSession().catch(() => undefined);
+    await Promise.all([
+      clearSession().catch(() => undefined),
+      limparNotificacoes().catch(() => undefined),
+    ]);
 
     try {
       await GoogleSignin.signOut();
