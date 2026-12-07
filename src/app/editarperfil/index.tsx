@@ -81,7 +81,7 @@ export default function EditarPerfil() {
           setErro(
             getApiErrorMessage(
               error,
-              "NÃ£o foi possÃ­vel carregar os dados do perfil.",
+              "Não foi possível carregar os dados do perfil.",
             ),
           );
         }
@@ -100,8 +100,8 @@ export default function EditarPerfil() {
 
     if (!permissao.granted) {
       Alert.alert(
-        "PermissÃ£o necessÃ¡ria",
-        "Autorize o acesso Ã s fotos para trocar a imagem do perfil.",
+        "Permissão necessária",
+        "Autorize o acesso às fotos para trocar a imagem do perfil.",
       );
       return;
     }
@@ -135,7 +135,7 @@ export default function EditarPerfil() {
     }
 
     if (!emailLimpo.includes("@")) {
-      setErro("Informe um e-mail vÃ¡lido.");
+      setErro("Informe um e-mail válido.");
       return;
     }
 
@@ -160,7 +160,7 @@ export default function EditarPerfil() {
       router.back();
     } catch (error) {
       setErro(
-        getApiErrorMessage(error, "NÃ£o foi possÃ­vel salvar as alteraÃ§Ãµes."),
+        getApiErrorMessage(error, "Não foi possível salvar as alterações."),
       );
     } finally {
       setSalvando(false);
@@ -181,7 +181,7 @@ export default function EditarPerfil() {
           contentContainerStyle={estilos.scrollContent}
           showsVerticalScrollIndicator={false}
         >
-          <Text style={estilos.nome}>{usuario?.nome ?? "FuncionÃ¡rio"}</Text>
+          <Text style={estilos.nome}>{usuario?.nome ?? "Funcionário"}</Text>
           <Text style={estilos.email}>{usuario?.email ?? ""}</Text>
 
           <View style={estilos.viewMudarDados}>
@@ -210,7 +210,7 @@ export default function EditarPerfil() {
             <Text style={estilos.tituloMudarDados}>Editar Perfil</Text>
 
             <View style={estilos.ViewInput}>
-              <Text style={estilos.label}>Nome do funcionario</Text>
+              <Text style={estilos.label}>Nome do funcionário</Text>
               <TextInput
                 style={estilos.input}
                 value={nome}
@@ -281,7 +281,7 @@ export default function EditarPerfil() {
                   source={require("@/assets/imgs/Mapa.png")}
                 />
                 <Text style={estilos.textoLocalizacao} numberOfLines={2}>
-                  {equipe?.enderecoAtual?.trim() || "EndereÃ§o nÃ£o informado"}
+                  {equipe?.enderecoAtual?.trim() || "Endereço não informado"}
                 </Text>
               </View>
             </View>

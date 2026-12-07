@@ -67,7 +67,7 @@ export default function Login() {
 
     const emailLimpo = email.trim();
     if (!emailLimpo || !senha) {
-      const mensagem = "Preencha seu email e senha para continuar.";
+      const mensagem = "Preencha seu e-mail e senha para continuar.";
       setErro(mensagem);
       if (Platform.OS !== "web") {
         Alert.alert("Campos obrigatórios", mensagem);
@@ -159,7 +159,7 @@ export default function Login() {
       />
       <Text style={estilo.titulo}>Acesso ao Sistema</Text>
       <Text style={estilo.subtitulo}>
-        GestÃ£o Integrada de Campo e Agendamentos TÃ©cnicos CTI
+        Gestão Integrada de Campo e Agendamentos Técnicos CTI
       </Text>
       <View style={estilo.opcao}>
         <Pressable
@@ -188,20 +188,15 @@ export default function Login() {
             style={estilo.imagemTecnico}
             source={require("@/assets/imgs/iconeOpcaoTecnico.png")}
           />
-          <Text style={estilo.textoTecnico}>TÃ©cnico de Campo</Text>
+          <Text style={estilo.textoTecnico}>Técnico de Campo</Text>
         </Pressable>
       </View>
       <View style={estilo.login}>
         <View style={estilo.viewTextoInput}>
           <Text style={estilo.textoInput}>
             {tipoAcesso === "colaborador"
-<<<<<<< HEAD
-              ? "Email do Colaborador"
-              : "Email do TÃ©cnico"}
-=======
               ? "E-mail do Colaborador"
               : "E-mail do Técnico"}
->>>>>>> e6d5f06 (feat:AcabouSoSubirParaMain)
           </Text>
         </View>
         <View style={estilo.inputContainer}>
@@ -211,11 +206,7 @@ export default function Login() {
           />
           <TextInput
             style={estilo.Input}
-<<<<<<< HEAD
-            placeholder="Digite seu email..."
-=======
             placeholder="Digite seu e-mail..."
->>>>>>> e6d5f06 (feat:AcabouSoSubirParaMain)
             placeholderTextColor={Brand.cinza}
             value={email}
             onChangeText={(text) => {

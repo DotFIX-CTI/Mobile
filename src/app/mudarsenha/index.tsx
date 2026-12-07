@@ -49,7 +49,7 @@ export default function MudarSenha() {
 
     if (!/\d/.test(novaSenha) || !/[^A-Za-z0-9]/.test(novaSenha)) {
       setErro(
-        "A senha deve conter ao menos um número e um símbolo (!,@,#...).",
+        "A senha deve conter ao menos um número e um símbolo (!, @, #...).",
       );
       return;
     }

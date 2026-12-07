@@ -58,7 +58,7 @@ export default function OrdemDetalheScreen() {
 
   const carregar = useCallback(async () => {
     if (!Number.isFinite(agendamentoID)) {
-      setErro("Ordem de serviÃ§o invÃ¡lida.");
+      setErro("Ordem de serviço inválida.");
       setCarregando(false);
       return;
     }
@@ -73,7 +73,7 @@ export default function OrdemDetalheScreen() {
       setErro(
         getApiErrorMessage(
           error,
-          "NÃ£o foi possÃ­vel carregar a ordem de serviÃ§o.",
+          "Não foi possível carregar a ordem de serviço.",
         ),
       );
     } finally {
@@ -119,7 +119,7 @@ export default function OrdemDetalheScreen() {
           ),
         );
       } catch {
-        // DistÃ¢ncia Ã© apenas informativa; falhas silenciosas sÃ£o aceitÃ¡veis.
+        // Distância é apenas informativa; falhas silenciosas são aceitáveis.
       }
     })();
 
@@ -134,8 +134,8 @@ export default function OrdemDetalheScreen() {
     const equipeID = agendamento.equipe?.equipeID;
     if (!equipeID) {
       Alert.alert(
-        "Equipe nÃ£o definida",
-        "NÃ£o Ã© possÃ­vel concluir uma ordem de serviÃ§o sem equipe.",
+        "Equipe não definida",
+        "Não é possível concluir uma ordem de serviço sem equipe.",
       );
       return;
     }
@@ -154,7 +154,7 @@ export default function OrdemDetalheScreen() {
         ) ?? status.find((item) => item.statusAgendamentoID === 1);
 
       if (!concluido) {
-        throw new Error("Status 'ConcluÃ­do' nÃ£o cadastrado na API.");
+        throw new Error("Status 'Concluído' não cadastrado na API.");
       }
 
       await atualizarAgendamento(agendamento.agendamentoID, {
@@ -175,11 +175,11 @@ export default function OrdemDetalheScreen() {
         statusAgendamentoID: concluido.statusAgendamentoID,
       });
 
-      Alert.alert("Ordem concluÃ­da", "A ordem de serviÃ§o foi concluÃ­da.");
+      Alert.alert("Ordem concluída", "A ordem de serviço foi concluída.");
       router.navigate("/(tabs)/agenda");
     } catch (error) {
       Alert.alert(
-        "NÃ£o foi possÃ­vel concluir",
+        "Não foi possível concluir",
         getApiErrorMessage(error, "Tente novamente."),
       );
     } finally {
@@ -195,7 +195,7 @@ export default function OrdemDetalheScreen() {
 
     Alert.alert(
       "Concluir ordem",
-      "Deseja realmente marcar esta ordem de serviÃ§o como concluÃ­da?",
+      "Deseja realmente marcar esta ordem de serviço como concluída?",
       [
         { text: "Cancelar", style: "cancel" },
         { text: "Concluir", onPress: () => void concluir() },
@@ -210,7 +210,7 @@ export default function OrdemDetalheScreen() {
       {carregando ? (
         <View style={styles.estado}>
           <ActivityIndicator color={Brand.azulPrincipal} size="large" />
-          <Text style={styles.estadoTexto}>Carregando ordem de serviÃ§o...</Text>
+          <Text style={styles.estadoTexto}>Carregando ordem de serviço...</Text>
         </View>
       ) : erro ? (
         <View style={styles.estado}>
@@ -231,7 +231,7 @@ export default function OrdemDetalheScreen() {
 
           <ServiceCard
             categoria={
-              agendamento.equipe?.nomeEquipe ?? "ServiÃ§o tÃ©cnico especializado"
+              agendamento.equipe?.nomeEquipe ?? "Serviço técnico especializado"
             }
             titulo={agendamento.nomeServico}
             dataHora={formatarDataHora(agendamento.dataAgendamento)}
@@ -247,7 +247,7 @@ export default function OrdemDetalheScreen() {
 
           <DescriptionCard
             descricao={
-              agendamento.descricao?.trim() || "Sem descriÃ§Ã£o informada."
+              agendamento.descricao?.trim() || "Sem descrição informada."
             }
           />
 

@@ -26,42 +26,7 @@ import type { Notificacao } from "@/types/dominio";
 /** Intervalo de atualização enquanto a tela está aberta. */
 const INTERVALO_ATUALIZACAO_MS = 60_000;
 
-<<<<<<< HEAD
-// ============================================================================
-// [DADOS DE TESTE] Notificações mock criadas apenas para visualizar a tela.
-// Criado em: src/app/TelaNotificacao/index.tsx
-//
-// Para remover: apague esta constante e troque o valor padrão do parâmetro
-// `notificacoes` (logo abaixo) de `NOTIFICACOES_TESTE` de volta para `[]`.
-// Quando a tela passar a receber os dados reais da API, este bloco inteiro
-// pode ser excluído.
-// ============================================================================
-const NOTIFICACOES_TESTE: Notificacao[] = [
-  {
-    notificacaoID: 1,
-    // [INTEGRAÇÃO] ID do agendamento aberto ao tocar nesta notificação.
-    // Ajuste para um agendamento que exista no seu banco, se necessário.
-    agendamentoID: 1,
-    dataCriado: "2026-12-03T09:15:00",
-  },
-  {
-    notificacaoID: 2,
-    // [INTEGRAÇÃO] ID do agendamento aberto ao tocar nesta notificação.
-    // Ajuste para um agendamento que exista no seu banco, se necessário.
-    agendamentoID: 2,
-    dataCriado: "2026-12-02T16:40:00",
-  },
-];
-
-export default function TelaNotificacao({
-  // [DADOS DE TESTE] Enquanto não há integração com a API, usa as notificações
-  // mock definidas acima para que a lista não apareça vazia.
-  // Original: notificacoes = [],
-  notificacoes = [],
-}: TelaNotificacaoProps) {
-=======
 export default function TelaNotificacao() {
->>>>>>> e6d5f06 (feat:AcabouSoSubirParaMain)
   const router = useRouter();
   const { usuario } = useSession();
 
@@ -216,7 +181,7 @@ export default function TelaNotificacao() {
               <BellOff color={Brand.cinza} size={40} strokeWidth={1.8} />
               <Text style={estilos.vazioTitulo}>Nenhuma notificação</Text>
               <Text style={estilos.vazioTexto}>
-                Quando o web cadastrar um novo agendamento, ele aparecerá aqui.
+                Quando um novo agendamento for cadastrado no sistema web, ele aparecerá aqui.
               </Text>
             </View>
           }

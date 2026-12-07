@@ -10,14 +10,6 @@ import {
   Radius,
   Spacing,
 } from "@/constants/theme";
-<<<<<<< HEAD
-import {
-  classificarAgendamento,
-  isAgendamentoCancelado,
-} from "@/service/agenda-status";
-import { getApiErrorMessage } from "@/service/api-error";
-=======
->>>>>>> e6d5f06 (feat:AcabouSoSubirParaMain)
 import {
   classificarAgendamento,
   isAgendamentoCancelado,

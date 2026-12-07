@@ -85,7 +85,7 @@ export default function Local() {
   const { usuario } = useSession();
   const mapaRef = useRef<MapView>(null);
 
-  // Garante que o enquadramento inicial aconteÃ§a apenas uma vez.
+  // Garante que o enquadramento inicial aconteça apenas uma vez.
   const enquadrouRef = useRef(false);
 
   const [localizacao, setLocalizacao] = useState<Regiao | null>(null);
@@ -109,7 +109,7 @@ export default function Local() {
       setAgendamentos(listaAgendamentos);
       setSedes(listaSedes);
     } catch (error) {
-      setErro(getApiErrorMessage(error, "NÃ£o foi possÃ­vel carregar o mapa."));
+      setErro(getApiErrorMessage(error, "Não foi possível carregar o mapa."));
     } finally {
       setCarregando(false);
     }
@@ -121,7 +121,7 @@ export default function Local() {
     }, [carregarMapa]),
   );
 
-  // Busca a localizaÃ§Ã£o do aparelho ao abrir a tela.
+  // Busca a localização do aparelho ao abrir a tela.
   useFocusEffect(
     useCallback(() => {
       let ativo = true;
@@ -131,13 +131,8 @@ export default function Local() {
           const servicosAtivos = await Location.hasServicesEnabledAsync();
           if (!servicosAtivos) {
             Alert.alert(
-<<<<<<< HEAD
-              "LocalizaÃ§Ã£o desativada",
-              "Ative o GPS/localizaÃ§Ã£o do celular para mostrar sua posiÃ§Ã£o no mapa.",
-=======
               "Localização desativada",
               "Ative o GPS/localização do celular para mostrar sua posição no mapa.",
->>>>>>> e6d5f06 (feat:AcabouSoSubirParaMain)
             );
             return;
           }
@@ -146,13 +141,8 @@ export default function Local() {
 
           if (status !== "granted") {
             Alert.alert(
-<<<<<<< HEAD
-              "PermissÃ£o necessÃ¡ria",
-              "Permita o acesso Ã  localizaÃ§Ã£o para mostrar sua posiÃ§Ã£o no mapa.",
-=======
               "Permissão necessária",
               "Permita o acesso à localização para mostrar sua posição no mapa.",
->>>>>>> e6d5f06 (feat:AcabouSoSubirParaMain)
             );
             return;
           }
@@ -173,7 +163,7 @@ export default function Local() {
             longitudeDelta: 0.01,
           });
         } catch {
-          // MantÃ©m a regiÃ£o padrÃ£o caso o GPS nÃ£o esteja disponÃ­vel.
+          // Mantém a região padrão caso o GPS não esteja disponível.
         } finally {
           if (ativo) setGpsResolvido(true);
         }
@@ -225,9 +215,9 @@ export default function Local() {
     [sedes],
   );
 
-  // Enquadramento inicial, executado UMA Ãºnica vez:
-  // 1) se achou a localizaÃ§Ã£o do usuÃ¡rio, foca nela;
-  // 2) senÃ£o, enquadra as sedes e ordens (quando jÃ¡ carregadas).
+  // Enquadramento inicial, executado UMA única vez:
+  // 1) se achou a localização do usuário, foca nela;
+  // 2) senão, enquadra as sedes e ordens (quando já carregadas).
   useEffect(() => {
     if (!mapaPronto || !gpsResolvido || enquadrouRef.current) return;
 
@@ -271,13 +261,8 @@ export default function Local() {
       const servicosAtivos = await Location.hasServicesEnabledAsync();
       if (!servicosAtivos) {
         Alert.alert(
-<<<<<<< HEAD
-          "LocalizaÃ§Ã£o desativada",
-          "Ative o GPS/localizaÃ§Ã£o do celular e tente novamente.",
-=======
           "Localização desativada",
           "Ative o GPS/localização do celular e tente novamente.",
->>>>>>> e6d5f06 (feat:AcabouSoSubirParaMain)
         );
         return;
       }
@@ -286,13 +271,8 @@ export default function Local() {
 
       if (status !== "granted") {
         Alert.alert(
-<<<<<<< HEAD
-          "PermissÃ£o necessÃ¡ria",
-          "Permita o acesso Ã  localizaÃ§Ã£o para centralizar o mapa.",
-=======
           "Permissão necessária",
           "Permita o acesso à localização para centralizar o mapa.",
->>>>>>> e6d5f06 (feat:AcabouSoSubirParaMain)
         );
         return;
       }
@@ -316,11 +296,7 @@ export default function Local() {
     } catch {
       Alert.alert(
         "Erro",
-<<<<<<< HEAD
-        "NÃ£o foi possÃ­vel obter sua localizaÃ§Ã£o. Verifique se o GPS estÃ¡ ativo e tente em um local com sinal.",
-=======
         "Não foi possível obter sua localização. Verifique se o GPS está ativo e tente em um local com sinal.",
->>>>>>> e6d5f06 (feat:AcabouSoSubirParaMain)
       );
     }
   }
@@ -414,7 +390,7 @@ export default function Local() {
         style={estilos.botao}
         onPress={() => void centralizarLocalizacao()}
         accessibilityRole="button"
-        accessibilityLabel="Centralizar mapa na minha localizaÃ§Ã£o"
+        accessibilityLabel="Centralizar mapa na minha localização"
       >
         <Image
           source={require("@/assets/imgs/iconeLocalizacao.png")}
