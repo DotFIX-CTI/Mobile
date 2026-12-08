@@ -26,7 +26,7 @@ import {
   Radius,
   Spacing,
 } from "@/constants/theme";
-import { corDoStatus } from "@/service/agenda-status";
+import { classificarAgendamento, corDoStatus } from "@/service/agenda-status";
 import { getApiErrorMessage } from "@/service/api-error";
 import {
   atualizarAgendamento,
@@ -203,6 +203,10 @@ export default function OrdemDetalheScreen() {
     );
   }, [concluir]);
 
+  const concluido = agendamento
+    ? classificarAgendamento(agendamento) === "anteriores"
+    : false;
+
   return (
     <View style={styles.screen}>
       <Header variant="back" />
@@ -262,26 +266,28 @@ export default function OrdemDetalheScreen() {
             </View>
           ) : null}
 
-          <View style={styles.actions}>
-            <ActionButton
-              label="Concluir"
-              Icon={CircleCheck}
-              onPress={pedirConfirmacao}
-              loading={salvando}
-            />
-            <ActionButton
-              label="Reagendar"
-              Icon={CalendarSync}
-              variant="warning"
-              disabled={salvando}
-              onPress={() =>
-                router.push({
-                  pathname: "/(tabs)/agenda/reagendar",
-                  params: { id: String(agendamento.agendamentoID) },
-                })
-              }
-            />
-          </View>
+          {!concluido ? (
+            <View style={styles.actions}>
+              <ActionButton
+                label="Concluir"
+                Icon={CircleCheck}
+                onPress={pedirConfirmacao}
+                loading={salvando}
+              />
+              <ActionButton
+                label="Reagendar"
+                Icon={CalendarSync}
+                variant="warning"
+                disabled={salvando}
+                onPress={() =>
+                  router.push({
+                    pathname: "/(tabs)/agenda/reagendar",
+                    params: { id: String(agendamento.agendamentoID) },
+                  })
+                }
+              />
+            </View>
+          ) : null}
         </ScrollView>
       ) : null}
     </View>

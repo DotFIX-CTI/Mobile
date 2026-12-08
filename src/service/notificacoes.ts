@@ -51,6 +51,10 @@ function paraNotificacao(agendamento: Agendamento): Notificacao {
   };
 }
 
+function isNotificacaoPendente(agendamento: Agendamento): boolean {
+  return classificarAgendamento(agendamento) === "pendentes";
+}
+
 async function lerEstado(usuarioID: number): Promise<EstadoNotificacoes> {
   try {
     const bruto = await AsyncStorage.getItem(STORAGE_KEY);
@@ -134,10 +138,11 @@ export function sincronizarNotificacoes(
       ativos.map((agendamento) => [agendamento.agendamentoID, agendamento]),
     );
 
-    // Descarta cards de agendamentos cancelados depois da notificação.
+    // Mantém apenas notificações de agendamentos ativos e pendentes.
     const mantidas = estado.notificacoes.filter((notificacao) => {
-      if (notificacao.agendamentoID == null) return true;
-      return ativosPorID.has(notificacao.agendamentoID);
+      if (notificacao.agendamentoID == null) return false;
+      const agendamento = ativosPorID.get(notificacao.agendamentoID);
+      return !!agendamento && isNotificacaoPendente(agendamento);
     });
 
     const jaNotificados = new Set(
@@ -149,7 +154,7 @@ export function sincronizarNotificacoes(
       const jaConhecido = conhecidos.has(agendamento.agendamentoID);
       conhecidos.add(agendamento.agendamentoID);
 
-      if (primeiraSincronizacao || !jaConhecido) {
+      if ((primeiraSincronizacao || !jaConhecido) && isNotificacaoPendente(agendamento)) {
         if (!jaNotificados.has(agendamento.agendamentoID)) {
           novas.push(paraNotificacao(agendamento));
         }

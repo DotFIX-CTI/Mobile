@@ -119,3 +119,11 @@
 43	9829	0	rngesturehandler_codegen_autolinked_build/CMakeFiles/react_codegen_rngesturehandler_codegen.dir/C_/Mobile/node_modules/react-native-gesture-handler/shared/shadowNodes/react/renderer/components/rngesturehandler_codegen/RNGestureHandlerDetectorShadowNode.cpp.o	465beeb407ecb909
 9829	10187	8183648157446611	C:/Mobile/android/app/build/intermediates/cxx/Debug/2t1a1122/obj/arm64-v8a/libreact_codegen_rngesturehandler_codegen.so	a779182b9deb210f
 10187	10723	8183648162284628	C:/Mobile/android/app/build/intermediates/cxx/Debug/2t1a1122/obj/arm64-v8a/libappmodules.so	3f3bbd2944b401b6
+11	132	0	C:/Mobile/x/Debug/2t1a1122/arm64-v8a/CMakeFiles/cmake.verify_globs	2fb45f582b041a32
+42	10403	0	rngesturehandler_codegen_autolinked_build/CMakeFiles/react_codegen_rngesturehandler_codegen.dir/C_/Mobile/node_modules/react-native-gesture-handler/shared/shadowNodes/react/renderer/components/rngesturehandler_codegen/RNGestureHandlerDetectorShadowNode.cpp.o	465beeb407ecb909
+10404	10832	8184310714121040	C:/Mobile/android/app/build/intermediates/cxx/Debug/2t1a1122/obj/arm64-v8a/libreact_codegen_rngesturehandler_codegen.so	a779182b9deb210f
+10832	11430	8184310719731496	C:/Mobile/android/app/build/intermediates/cxx/Debug/2t1a1122/obj/arm64-v8a/libappmodules.so	3f3bbd2944b401b6
+12	175	0	C:/Mobile/x/Debug/2t1a1122/arm64-v8a/CMakeFiles/cmake.verify_globs	2fb45f582b041a32
+76	19275	0	rngesturehandler_codegen_autolinked_build/CMakeFiles/react_codegen_rngesturehandler_codegen.dir/C_/Mobile/node_modules/react-native-gesture-handler/shared/shadowNodes/react/renderer/components/rngesturehandler_codegen/RNGestureHandlerDetectorShadowNode.cpp.o	465beeb407ecb909
+19276	20366	8184429823501218	C:/Mobile/android/app/build/intermediates/cxx/Debug/2t1a1122/obj/arm64-v8a/libreact_codegen_rngesturehandler_codegen.so	a779182b9deb210f
+20366	21459	8184429834095809	C:/Mobile/android/app/build/intermediates/cxx/Debug/2t1a1122/obj/arm64-v8a/libappmodules.so	3f3bbd2944b401b6
