@@ -15,6 +15,7 @@ import {
 } from "react-native";
 
 import { useSession } from "@/auth/session";
+import Avatar from "@/components/Avatar";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Select from "@/components/Select";
@@ -185,14 +186,12 @@ export default function EditarPerfil() {
           <Text style={estilos.email}>{usuario?.email ?? ""}</Text>
 
           <View style={estilos.viewMudarDados}>
-            {fotoUri ? (
-              <Image style={estilos.foto} source={{ uri: fotoUri }} />
-            ) : (
-              <Image
-                style={estilos.foto}
-                source={require("@/assets/imgs/Foto.png")}
-              />
-            )}
+            <Avatar
+              nome={nome || usuario?.nome}
+              foto={fotoUri}
+              size={145}
+              style={estilos.foto}
+            />
 
             <Pressable
               style={estilos.botaoMudarFoto}
@@ -345,14 +344,10 @@ const estilos = StyleSheet.create({
     top: 180,
   },
   foto: {
-    width: 145,
-    height: 145,
-    borderRadius: Radius.sm,
     borderWidth: 0.3,
     borderColor: Brand.bordaForte,
     position: "absolute",
     top: -70,
-    backgroundColor: Brand.azulClaro,
   },
   botaoMudarFoto: {
     backgroundColor: Brand.azulPrincipal,

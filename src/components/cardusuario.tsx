@@ -2,6 +2,7 @@ import { useRouter } from "expo-router";
 import React from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
+import Avatar from "@/components/Avatar";
 import { Brand, FontSize, Layout, Radius, Spacing } from "@/constants/theme";
 
 interface CardUsuarioProps {
@@ -21,13 +22,12 @@ export default function Cardusuario({
   onEdit,
 }: CardUsuarioProps) {
   const router = useRouter();
-  const source = foto ? { uri: foto } : require("@/assets/imgs/Foto.png");
 
   const editar = onEdit ?? (() => router.push("/editarperfil"));
 
   return (
     <View style={estilos.card}>
-      <Image style={estilos.imagemFuncionario} source={source} />
+      <Avatar nome={nome} foto={foto} size={87} style={estilos.imagemFuncionario} />
 
       <View style={estilos.informacaoFuncionario}>
         <Text style={estilos.nomeFuncionario} numberOfLines={1}>
@@ -69,12 +69,8 @@ const estilos = StyleSheet.create({
   },
 
   imagemFuncionario: {
-    width: 87,
-    borderRadius: Radius.sm,
-    height: 87,
     marginTop: Spacing["2xl"],
     marginRight: Spacing.lg,
-    backgroundColor: Brand.azulClaro,
   },
 
   informacaoFuncionario: {
