@@ -46,7 +46,7 @@ const FOOTER_STATE_EQUIPE = {
 
 export default function EditarPerfil() {
   const router = useRouter();
-  const { usuario, atualizarUsuario } = useSession();
+  const { usuario, atualizarUsuario, sair } = useSession();
 
   const [nome, setNome] = useState(usuario?.nome ?? "");
   const [email, setEmail] = useState(usuario?.email ?? "");
@@ -140,6 +140,13 @@ export default function EditarPerfil() {
       return;
     }
 
+    const especialidadeOriginal =
+      usuario.tipoFuncionario?.tipoFuncionarioID ?? null;
+    const especialidadeNova = tipoFuncionarioID
+      ? Number(tipoFuncionarioID)
+      : null;
+    const especialidadeMudou = especialidadeNova !== especialidadeOriginal;
+
     setErro(null);
     setSalvando(true);
 
@@ -152,6 +159,17 @@ export default function EditarPerfil() {
         img: imagem,
         removerImagem: false,
       });
+
+      // Trocar a especialidade troca as permissões do usuário. Por segurança,
+      // encerra a sessão para que ele entre novamente já com o novo perfil.
+      if (especialidadeMudou) {
+        await sair();
+        Alert.alert(
+          "Especialidade alterada",
+          "Sua especialidade foi atualizada. Entre novamente com sua conta.",
+        );
+        return;
+      }
 
       await atualizarUsuario(atualizado);
       Alert.alert(
