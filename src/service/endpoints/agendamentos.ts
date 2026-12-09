@@ -45,8 +45,12 @@ export async function listarAgendamentosDoUsuario(
   usuario: Funcionario,
   signal?: AbortSignal,
 ): Promise<Agendamento[]> {
-  if (usuario.equipeID != null) {
-    return listarAgendamentosPorEquipe(usuario.equipeID, signal);
+  // A equipe do usuário é a fonte da verdade: um usuário de equipe nunca
+  // deve receber agendamentos de outras equipes.
+  const equipeID = usuario.equipeID ?? usuario.equipe?.equipeID ?? null;
+
+  if (equipeID != null) {
+    return listarAgendamentosPorEquipe(equipeID, signal);
   }
 
   const tipo = usuario.tipoFuncionario?.nomeTipo?.toLowerCase() ?? "";

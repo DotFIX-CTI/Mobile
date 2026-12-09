@@ -34,13 +34,9 @@ import {
 } from "@/service/agenda-status";
 import { getApiErrorMessage } from "@/service/api-error";
 import { formatarDataHora } from "@/service/dates";
-import {
-  listarAgendamentos,
-  listarAgendamentosPorEquipe,
-  listarAgendamentosPorFuncionario,
-} from "@/service/endpoints/agendamentos";
+import { listarAgendamentosDoUsuario } from "@/service/endpoints/agendamentos";
 import { listarSedes } from "@/service/endpoints/catalogos";
-import type { Agendamento, Funcionario, SedeDaEmpresa } from "@/types/dominio";
+import type { Agendamento, SedeDaEmpresa } from "@/types/dominio";
 
 type Regiao = {
   latitude: number;
@@ -55,25 +51,6 @@ const REGIAO_PADRAO: Regiao = {
   latitudeDelta: 0.05,
   longitudeDelta: 0.05,
 };
-
-async function buscarAgendamentos(
-  usuario: Funcionario,
-): Promise<Agendamento[]> {
-  if (usuario.equipeID != null) {
-    return listarAgendamentosPorEquipe(usuario.equipeID);
-  }
-
-  const tipo = usuario.tipoFuncionario?.nomeTipo?.toLowerCase() ?? "";
-  if (
-    tipo.includes("admin") ||
-    tipo.includes("colaborador") ||
-    tipo.includes("gestor")
-  ) {
-    return listarAgendamentos();
-  }
-
-  return listarAgendamentosPorFuncionario(usuario.funcionarioID);
-}
 
 function coordenadaValida(latitude: string, longitude: string) {
   const lat = Number(latitude);
@@ -102,7 +79,7 @@ export default function Local() {
 
     try {
       const [listaAgendamentos, listaSedes] = await Promise.all([
-        usuario ? buscarAgendamentos(usuario) : Promise.resolve([]),
+        usuario ? listarAgendamentosDoUsuario(usuario) : Promise.resolve([]),
         listarSedes(),
       ]);
 
