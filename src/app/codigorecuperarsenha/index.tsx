@@ -19,6 +19,8 @@ import {
   Shadows,
   Spacing,
 } from "@/constants/theme";
+import { getApiErrorMessage } from "@/service/api-error";
+import { solicitarCodigoRecuperacao } from "@/service/endpoints/autenticacao";
 import Main from "@/utils/main";
 
 type TextInputHandle = React.ComponentRef<typeof TextInput>;
@@ -27,8 +29,7 @@ const TAMANHO_CODIGO = 6;
 
 export default function CodigoRecuperarSenha() {
   const router = useRouter();
-  const { funcionarioID, email } = useLocalSearchParams<{
-    funcionarioID?: string;
+  const { email } = useLocalSearchParams<{
     email?: string;
   }>();
 
@@ -74,7 +75,7 @@ export default function CodigoRecuperarSenha() {
   }
 
   function validarCodigo() {
-    if (!funcionarioID) {
+    if (!email) {
       setErro("Faça a recuperação novamente a partir da tela de e-mail.");
       return;
     }
@@ -84,19 +85,24 @@ export default function CodigoRecuperarSenha() {
       return;
     }
 
-    // A API do DotFix ainda não expõe endpoints de envio/validação de código.
-    // O fluxo abaixo valida o código localmente e segue para a troca de senha.
+    // A confirmação do código ocorre no Supabase junto com a troca da senha.
     router.push({
       pathname: "/mudarsenha",
-      params: { funcionarioID, email: email ?? "" },
+      params: { email, codigo },
     });
   }
 
-  function reenviarCodigo() {
-    Alert.alert(
-      "Reenviar código",
-      "A API ainda não fornece um endpoint de reenvio de código. Fale com o administrador do sistema.",
-    );
+  async function reenviarCodigo() {
+    if (!email) {
+      Alert.alert("Reenviar código", "Volte e informe seu e-mail novamente.");
+      return;
+    }
+    try {
+      await solicitarCodigoRecuperacao(email);
+      Alert.alert("Código enviado", "Verifique sua caixa de entrada e spam.");
+    } catch (error) {
+      Alert.alert("Não foi possível reenviar", getApiErrorMessage(error));
+    }
   }
 
   return (

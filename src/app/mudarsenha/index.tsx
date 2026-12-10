@@ -21,13 +21,16 @@ import {
   Spacing,
 } from "@/constants/theme";
 import { getApiErrorMessage } from "@/service/api-error";
-import { atualizarSenha } from "@/service/endpoints/funcionarios";
+import { redefinirSenha } from "@/service/endpoints/autenticacao";
 import Main from "@/utils/main";
 import React from "react";
 
 export default function MudarSenha() {
   const router = useRouter();
-  const { funcionarioID } = useLocalSearchParams<{ funcionarioID?: string }>();
+  const { email, codigo } = useLocalSearchParams<{
+    email?: string;
+    codigo?: string;
+  }>();
 
   const [novaSenha, setNovaSenha] = useState("");
   const [confirmarSenha, setConfirmarSenha] = useState("");
@@ -37,7 +40,7 @@ export default function MudarSenha() {
   async function confirmar() {
     if (salvando) return;
 
-    if (!funcionarioID) {
+    if (!email || !codigo || codigo.length !== 6) {
       setErro("Faça a recuperação novamente a partir da tela de e-mail.");
       return;
     }
@@ -63,7 +66,7 @@ export default function MudarSenha() {
     setSalvando(true);
 
     try {
-      await atualizarSenha(Number(funcionarioID), { senha: novaSenha });
+      await redefinirSenha({ email, codigo, novaSenha });
       Alert.alert(
         "Senha atualizada",
         "Sua senha foi alterada com sucesso. Entre novamente.",

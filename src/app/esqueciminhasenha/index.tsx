@@ -20,7 +20,7 @@ import {
   Spacing,
 } from "@/constants/theme";
 import { getApiErrorMessage } from "@/service/api-error";
-import { listarFuncionarios } from "@/service/endpoints/funcionarios";
+import { solicitarCodigoRecuperacao } from "@/service/endpoints/autenticacao";
 import Main from "@/utils/main";
 import React from "react";
 
@@ -45,21 +45,12 @@ export default function EsqueciMinhaSenha() {
     setCarregando(true);
 
     try {
-      const funcionarios = await listarFuncionarios();
-      const encontrado = funcionarios.find(
-        (funcionario) => funcionario.email.toLowerCase() === emailLimpo,
-      );
-
-      if (!encontrado) {
-        setErro("Nenhum funcionário encontrado com este e-mail.");
-        return;
-      }
+      await solicitarCodigoRecuperacao(emailLimpo);
 
       router.push({
         pathname: "/codigorecuperarsenha",
         params: {
-          funcionarioID: String(encontrado.funcionarioID),
-          email: encontrado.email,
+          email: emailLimpo,
         },
       });
     } catch (error) {
